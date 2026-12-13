@@ -14,6 +14,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 ### Choosing models
 
 - [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
+- [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, and why MoE runs faster but needs more memory.
 
 ### Decision models
 
@@ -34,6 +35,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Building an agent with LangChain create_agent](langchain-create-agent.md)
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
   - [x] [The LLM labs landscape](llm-labs-landscape.md)
+  - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)
 
 ### Week 2: AI Architect
 

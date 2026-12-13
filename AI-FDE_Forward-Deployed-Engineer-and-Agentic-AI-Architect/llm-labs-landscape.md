@@ -94,3 +94,4 @@ This is a rule of thumb, not a rule. The right answer comes from testing candida
 
 - [The spectrum of agent frameworks](agent-frameworks.md): the other big choice when building an agent, after picking the model.
 - [Decision models (Jev)](jev-decision-models.md): a small, fast model type, an example of picking a model for speed and cost.
+- [Dense and Mixture of Experts models](dense-vs-moe-models.md): how the open-weight models are built inside, and what that means for speed and memory.
