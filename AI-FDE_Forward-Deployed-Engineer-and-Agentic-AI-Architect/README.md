@@ -19,6 +19,11 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Model file formats and how to read model names](model-formats-and-names.md): safetensors, GGUF and MLX, GGUF codes such as Q4_K_M, and how to decode a model's name.
 - [Distillation and model variants](distillation.md): teacher-student models, how distillation differs from quantization, and Ollama tags.
 
+### Costs and providers
+
+- [OpenRouter and choosing your provider](openrouter-providers.md): why the same model varies by provider, how to pin providers, and when to go direct.
+- [Token pricing and unit economics](token-pricing-and-unit-economics.md): what you pay for, coding-agent cost habits, and thinking in cost per task.
+
 ### Running models yourself
 
 - [Running LLMs on your own machine](running-llms-locally.md): Ollama, LM Studio and vLLM, the OpenAI-compatible API, what size fits your memory, and why bandwidth matters.
@@ -49,6 +54,8 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Distillation and model variants](distillation.md)
   - [x] [Running LLMs on your own machine](running-llms-locally.md)
   - [x] [Choosing hardware for an inference server](inference-server-options.md)
+  - [x] [OpenRouter and choosing your provider](openrouter-providers.md)
+  - [x] [Token pricing and unit economics](token-pricing-and-unit-economics.md)
 
 ### Week 2: AI Architect
 
@@ -72,4 +79,6 @@ These notes come from my learning in Ed Donner's course "AI FDE: The Forward Dep
 
 - One concept per file, named in lowercase kebab-case (`tool-calling.md`).
 - Start with a one-paragraph summary, then explanation, diagrams, common pitfalls and a "Related" section.
+- Skip lab walkthroughs. Where the lecture gives tips, capture them as a "Best practices for an AI FDE or architect" section.
+- Mark anything that is not from the course (my own inference or arithmetic) as such.
 - Add a line to the index above.

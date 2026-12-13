@@ -32,6 +32,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Distillation and model variants
 - Running LLMs on your own machine
 - Choosing hardware for an inference server
+- OpenRouter and choosing your provider
+- Token pricing and unit economics
 
 [Course Resources](https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/) | [Udemy Course](https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect)
 
@@ -55,7 +57,9 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── model-formats-and-names.md
 │   ├── distillation.md
 │   ├── running-llms-locally.md
-│   └── inference-server-options.md
+│   ├── inference-server-options.md
+│   ├── openrouter-providers.md
+│   └── token-pricing-and-unit-economics.md
 └── README.md
 ```
 
