@@ -11,6 +11,10 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [The spectrum of agent frameworks](agent-frameworks.md): from direct LLM calls to batteries-included harnesses, and how to choose.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 
+### Choosing models
+
+- [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
+
 ### Decision models
 
 - [Decision models (Jev)](jev-decision-models.md): a model that returns a choice and a confidence instead of text, and how to route on confidence.
@@ -29,6 +33,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [The spectrum of agent frameworks](agent-frameworks.md)
   - [x] [Building an agent with LangChain create_agent](langchain-create-agent.md)
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
+  - [x] [The LLM labs landscape](llm-labs-landscape.md)
 
 ### Week 2: AI Architect
 
