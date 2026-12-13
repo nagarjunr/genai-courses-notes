@@ -38,6 +38,57 @@ Reading an MoE name such as **35B-A3B**:
 | 35B | 35 billion parameters in total. This is the size of the whole model. |
 | A3B | **A**ctivated 3 billion parameters per token. This is the part that does the work for each token. |
 
+## How the router works
+
+The router is part of the model, not a separate program. It is a small layer of weights that the model **learns during training**, together with everything else. Nobody writes rules such as "send maths to expert 12". The model finds its own routing by training.
+
+An MoE model is built from many stacked **layers**. Each MoE layer has its own router and its own experts, and the whole routing step below repeats in every one of them:
+
+```mermaid
+flowchart LR
+    T["Token"] --> R["Router"]
+    R --> X["8 of 256 experts<br/>plus 1 shared"]
+    X --> B["Blend by weight"]
+    B --> N["Next layer"]
+```
+
+1. The token arrives at the layer.
+2. The router scores all the experts and picks the best few (8 of 256 in Qwen 3.6 35B-A3B), and the shared expert always runs too.
+3. Each picked expert processes the token. The outputs are **blended by weight**: an expert the router scored higher counts for more in the result.
+4. The blended result goes on to the next layer, where a new router makes a new choice.
+
+Qwen 3.6 35B-A3B has 40 layers, so one token goes through this choice 40 times. The experts picked in one layer need not match those picked in another.
+
+What the course says about the parts:
+
+| Part | What it is |
+| --- | --- |
+| The router | A small learned layer in each MoE layer. It runs in the same pass as the rest of the model, with **no extra LLM calls**. |
+| The experts | They pick up small jobs, such as punctuation, numbers, names or closing brackets in LaTeX. They are not big "topic specialists" like a maths expert or a law expert. |
+
+### The same idea in other models
+
+Other MoE models pick a different number of experts out of a different total. The footer of the slide gives three:
+
+| Model | Experts picked per token | Total experts | Share picked |
+| --- | --- | --- | --- |
+| Qwen 3.6 35B-A3B | 8 (plus 1 shared) | 256 | about 3% |
+| Gemma 4 26B A4B | 8 | 128 | about 6% |
+| DeepSeek V4.1 Flash | 6 | 384 | about 2% |
+| Kimi K3 | 16 | 896 | about 2% |
+
+The share is my own arithmetic from the slide's numbers, counting only the experts the router picks. The pattern is that a model uses only a few percent of its experts at a time.
+
+### Not the same as other kinds of routing
+
+"Router" is a common word, so keep this one apart from two other things:
+
+| Thing | What it routes | Where it happens |
+| --- | --- | --- |
+| MoE router | One token to a few experts. | Inside one model, in one forward pass, with no extra LLM calls. |
+| OpenRouter | A request to a model provider. | Outside the model: it chooses which provider serves your call. |
+| Agentic workflows | Work between steps, and they may make separate LLM calls. | In your harness, around the model. See [The agent loop](agent-loop.md). |
+
 ## Side by side: the course's example
 
 The course compares two models from the same family, both from Alibaba Cloud's Qwen 3.6. Speeds were measured on an Apple M1 Max laptop.
@@ -84,6 +135,7 @@ flowchart LR
 - **Total and active are different sizes.** "35B" tells you how much memory you need. "A3B" tells you roughly how fast it will run. Do not compare an MoE's total with a dense model's size as if they were the same measure.
 - **One comparison is not a law.** The numbers are for one pair of models on one laptop. Other pairs and other hardware give other ratios, so measure the models you are considering.
 - **Fast is not always better.** For hard tasks, the small quality drop may matter more than the speed. Test on your own task.
+- **Experts are not topic specialists.** Do not picture a "maths expert" and a "law expert". The slide describes small, low-level jobs such as punctuation, numbers, names or closing brackets.
 - **The router adds complexity.** MoE models are harder to train and to serve, which is one reason you will see them mostly in larger models.
 
 ## Vocabulary
@@ -93,7 +145,9 @@ flowchart LR
 | Dense model | A model where every parameter is used for every token. |
 | Mixture of Experts (MoE) | A model made of many expert groups, where a router picks a few per token. |
 | Expert | One of the separate groups of weights in an MoE model. |
-| Router | The small component that decides which experts handle each token. |
+| Router | The small learned component that decides which experts handle each token. It is part of the model. |
+| Layer | One stage of the model. An MoE model has a router and a set of experts in each layer, and a token passes through all the layers in turn. |
+| Blend by weight | Combining the picked experts' outputs, with higher-scored experts counting for more. |
 | Shared expert | An expert used for every token, in addition to the ones the router picks. |
 | Total parameters | All the weights in the model. This sets the memory needed. |
 | Active parameters | The weights used for one token. This sets the speed. |

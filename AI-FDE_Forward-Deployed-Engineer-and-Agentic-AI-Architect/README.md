@@ -14,7 +14,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 ### Choosing models
 
 - [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
-- [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, and why MoE runs faster but needs more memory.
+- [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, how the router picks experts, and why MoE runs faster but needs more memory.
 
 ### Decision models
 
