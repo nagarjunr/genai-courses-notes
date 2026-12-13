@@ -1,37 +1,39 @@
 # Running LLMs on Your Own Machine
 
-You can run an open-weight model yourself, on a laptop for personal use or on a server for many users. This note covers the tools (Ollama, LM Studio, vLLM), the OpenAI-compatible API that makes them easy to swap in, how to tell what model size fits your memory, and why memory bandwidth matters as much as memory size. Hardware options and prices are in [Choosing hardware for an inference server](inference-server-options.md).
+You can run an open-weight model yourself, on a laptop for personal use or on a server for many users. This note covers the tools (Ollama, LM Studio, llama.cpp, mlx-lm, vLLM, SGLang), the OpenAI-compatible API that makes them easy to swap in, how to tell what model size fits your memory, and why memory bandwidth matters as much as memory size. Hardware options and prices are in [Choosing hardware for an inference server](inference-server-options.md).
 
 ## The tools
 
-| Tool | Best for | Runs on |
-| --- | --- | --- |
-| **Ollama** | Individuals and development. Probably the most popular. | Mac, PC, Linux |
-| **LM Studio** | The same, with a friendly desktop app. | Mac, PC, Linux |
-| **vLLM** | Production: serving many people. | Machines with NVIDIA or AMD GPUs. Not Macs. |
+The tools fall into three layers: apps for one person, engines that do the calculation under the hood, and servers for many users.
 
-Ollama and LM Studio do much the same thing. You can use the small interface they provide, or call them through an API. vLLM is the usual choice for production. The lecture mentions community plugins for running vLLM on a Mac, but the instructor has not tried them. In the course exercise you rent another machine to run vLLM.
-
-### What runs underneath
-
-These tools are wrappers around an engine that does the actual calculation:
-
-- **Ollama and LM Studio** use a C++ library. For Ollama it began as **llama.cpp** (which is why the name nods to Llama, Meta's model that llama.cpp was first built for). The instructor believes Ollama now uses its own similar library.
-- **On a Mac** both also use Apple's **mlx-lm**, Apple's engine for running models efficiently on Apple Silicon.
+| Layer | Tool | What it is | Runs on |
+| --- | --- | --- | --- |
+| **For one person** | **Ollama** | Open-source command line and desktop app. Probably the most popular. | Mac, PC, Linux |
+| | **LM Studio** | A free, closed-source desktop app. | Mac, PC, Linux |
+| **Under the hood** | **llama.cpp** | The original C/C++ engine inside both apps. | CPU and any GPU |
+| | **mlx-lm** | Apple's own engine for Macs. | Apple Silicon only |
+| **For many users** | **vLLM** | The standard for serving many users. | NVIDIA and AMD GPUs |
+| | **SGLang** | vLLM's main rival for serving at scale. | NVIDIA and AMD GPUs |
 
 ```mermaid
 flowchart TD
     C["Your code or chat window"] --> API["OpenAI-compatible API"]
-    API --> O["Ollama or LM Studio<br/>laptop and desktop"]
-    API --> V["vLLM<br/>production servers"]
-    O --> E1["C++ library<br/>llama.cpp or similar"]
-    O --> E2["mlx-lm<br/>Apple Silicon"]
+    API --> O["Ollama or LM Studio<br/>for one person"]
+    API --> V["vLLM or SGLang<br/>for many users"]
+    O --> E1["llama.cpp<br/>CPU and any GPU"]
+    O --> E2["mlx-lm<br/>Apple Silicon only"]
     V --> G["NVIDIA or AMD GPUs"]
 ```
 
+- **For one person:** Ollama and LM Studio do much the same thing. You can use the small interface they provide, or call them through an API. The practical difference on the slide is licensing: Ollama is open source, and LM Studio is free but closed source.
+- **Under the hood:** these apps wrap an engine that does the actual calculation. llama.cpp is the original one. Ollama's name nods to it, and llama.cpp itself was first built for Meta's Llama models. The lecturer believes Ollama has since moved to its own similar C++ library, while the slide still lists llama.cpp as the engine inside both apps. On a Mac both apps also use Apple's **mlx-lm**, which runs models efficiently on Apple Silicon.
+- **For many users:** vLLM is the usual choice for production, and SGLang is its main rival. Both run on NVIDIA and AMD GPUs, so neither runs on a Mac out of the box. The slide notes that vLLM runs on a Mac only through the community **vllm-metal** plugin, which the lecturer has not tried. In the course exercise you rent another machine to run vLLM.
+
+All of them are usually accessed through an OpenAI-compatible API, as the next section shows.
+
 ## Call them like OpenAI
 
-All three offer an API that matches OpenAI's. So code written for OpenAI works with a local model by changing where it points. This is the usual way to use them.
+These tools typically offer an API that matches OpenAI's. So code written for OpenAI works with a local model by changing where it points. This is the usual way to use them.
 
 ```python
 from openai import OpenAI
@@ -116,7 +118,9 @@ Memory size decides whether the model fits at all. The other three decide how fa
 | --- | --- |
 | Ollama / LM Studio | Programs for running models locally, with a small UI and an API. |
 | vLLM | A server for running models in production on NVIDIA or AMD GPUs. |
-| llama.cpp | The C++ engine that Ollama started out on, and the origin of GGUF. |
+| SGLang | vLLM's main rival for serving models at scale, on NVIDIA and AMD GPUs. |
+| vllm-metal | A community plugin that lets vLLM run on a Mac. |
+| llama.cpp | The C/C++ engine inside Ollama and LM Studio. It runs on CPUs and any GPU, and is the origin of GGUF. |
 | mlx-lm | Apple's engine for running models on Apple Silicon. |
 | OpenAI-compatible API | An API with the same shape as OpenAI's, so the same client code works. |
 | VRAM | The memory on a graphics card. |
