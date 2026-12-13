@@ -123,12 +123,45 @@ flowchart TD
 
 A note on the sizes: 27 billion parameters would take about 54 GB at the usual 16 bits each. The 18 GB shown suggests the weights are compressed (quantized) to roughly 5 bits each. This is my own inference from the numbers, and the slide does not say it.
 
+## Choosing: dense or MoE?
+
+The course sums it up in one line: **an MoE model needs enough GPU memory to hold the full model, but then it runs fast.** Everything below follows from that. The reasons come from a comparison of the two Qwen 3.6 models.
+
 ```mermaid
-flowchart LR
-    Q{"What limits you?"} -- "Memory is tight" --> A["Dense is smaller for the same quality"]
-    Q -- "Speed matters most" --> B["MoE generates faster"]
-    Q -- "Best quality at this size" --> C["Dense scored higher here"]
+flowchart TD
+    Q{"What limits you most?"}
+    Q -- "Quality for the memory you have" --> D["Choose dense"]
+    Q -- "Memory is tight,<br/>for example a 24 GB GPU" --> D
+    Q -- "You will fine-tune it" --> D
+    Q -- "Speed" --> M["Choose MoE"]
+    Q -- "Cost per output token<br/>when someone else serves it" --> M
+    Q -- "Lots of memory,<br/>but modest memory bandwidth" --> M
 ```
+
+### Choose dense when
+
+| Reason | What the course shows |
+| --- | --- |
+| **Quality per GB** | The 27B beats the 35B-A3B on every benchmark they share, and its file is smaller. |
+| **Limited memory** | On a 24 GB GPU the 27B leaves room for the context, while the MoE barely fits. |
+| **Fine-tuning** | A LoRA on Qwen 3.5 27B needs 56 GB, against 74 GB for the 35B-A3B. |
+
+- **Context** is the text the model is working on (your prompt and the conversation so far). It takes memory on top of the model's weights, so a model that barely fits has no room left for long inputs.
+- **Fine-tuning** means training an existing model a little more on your own data. **LoRA** is a cheaper way to do it: you train a small set of added weights and leave the original ones alone. Even so, the memory needed grows with the model's total size, which is why the bigger MoE costs more here.
+- The slide's fine-tuning figures are for **Qwen 3.5**, an earlier generation than the 3.6 models used elsewhere. The same pattern is assumed to hold, but the slide does not show it for 3.6.
+
+### Choose MoE when
+
+| Reason | What the course shows |
+| --- | --- |
+| **Speed** | 3.7 times faster on a Mac, and 4.6 times faster on a 16 GB NVIDIA card. |
+| **Serving cost** | Alibaba charges 38% less per output token for the 35B-A3B. |
+| **Big unified memory** | Suits a Mac Studio or a DGX Spark, which have lots of memory but modest bandwidth. |
+
+- The slide's 3.7 times is the course's own figure. My earlier 3.6 came from dividing the two rounded speeds on the previous slide (61 by 17).
+- **Serving cost** is what a provider charges you when you use the model through an API instead of running it. The MoE does less work per token, so it is cheaper to serve.
+- **Unified memory** means the processor and the graphics chip share one large pool of memory, as on Apple Silicon Macs. **Bandwidth** is how fast the chip can read from that memory. Writing each token means reading the active weights once, so a model that reads only 3B of them per token suffers less from slow reads. This explanation is mine, and the slide only lists the benefit.
+- The 23 GB MoE does not fit in a 16 GB card on its own. The slide does not say how the 4.6 times result was run, so treat that number as specific to that setup.
 
 ## Gotchas
 
@@ -151,6 +184,11 @@ flowchart LR
 | Shared expert | An expert used for every token, in addition to the ones the router picks. |
 | Total parameters | All the weights in the model. This sets the memory needed. |
 | Active parameters | The weights used for one token. This sets the speed. |
+| Context | The text the model is working on, such as the prompt and conversation so far. It uses memory on top of the weights. |
+| Fine-tuning | Training an existing model further on your own data. |
+| LoRA | A cheaper fine-tuning method that trains a small set of added weights and leaves the original ones unchanged. |
+| Unified memory | One memory pool shared by the CPU and the GPU, as on Apple Silicon Macs. |
+| Memory bandwidth | How fast a chip can read from memory. |
 | Intelligence Index | A benchmark score used on the course slide to compare model quality. |
 
 ## Related
