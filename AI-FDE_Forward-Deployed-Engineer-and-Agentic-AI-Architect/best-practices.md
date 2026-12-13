@@ -77,6 +77,8 @@ Source: [OpenRouter and choosing your provider](openrouter-providers.md).
 - **Set `require_parameters` when you depend on a feature,** such as structured outputs. Set `quantizations` if precision matters.
 - **Do not budget from list prices.** Routing moved real cost to 3x above list in one test and below list in another. Budget from a measured run.
 - **Plan the production step.** A direct provider account gives control, speed options and no router fee, but you own the fallback logic. Bringing your own key into OpenRouter keeps the routing for free.
+- **Exclude a misbehaving provider.** If one provider ignores a setting such as reasoning effort, add it to `ignore` instead of abandoning the model.
+- **Measure speed per provider too.** The same model can be several times faster on one provider, and sometimes cheaper as well.
 - **Know where your data goes.** Your requests go to whichever provider serves them, so a pinned list also documents that. **(my addition)**
 
 ## 6. Managing cost
@@ -91,6 +93,23 @@ Source: [Token pricing and unit economics](token-pricing-and-unit-economics.md).
 - **Design for caching.** Keep the stable part of a prompt first and the changing part last, so more of it counts as cached input. **(my addition: follows from how prefix caching works)**
 - **Coding-agent habits.** Keep `AGENTS.md` short. Use `/compact` or `/clear` often, and `/clear` when changing topic. Avoid resuming a full session. Compact before you walk away, while the cache is warm.
 - **Compare on quality, cost and speed together,** on the client's own task. This is how you pick a model with a customer.
+
+## 7. Evaluating and comparing models
+
+Source: [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md). Evals are covered in depth in Week 2 of the course.
+
+- **Compare accuracy, cost and speed side by side, on a real task.** This is how you choose a model with a customer. A model that wins on one axis often loses on another.
+- **Know the baseline.** If 12 of 20 cases are "approve", a model that always says "approve" scores 60%. Anything at or below the baseline is useless. Check the class mix before judging a score. Accuracy alone can mislead, and later lectures cover confusion matrices.
+- **Test only answerable cases.** Leave out cases where the model is never given the needed information, because they measure a data gap, not the model. Handle those separately.
+- **Score the whole outcome, not just the label.** In the course test, a model could pick the right decision but the wrong payout (for example 16 right decisions but only 14 with the right amount). Use the stricter score as the headline.
+- **Do not assume price or reputation predicts quality.** In the course run, the priciest model (Kimi K3, 11 cents for 20 calls) did no better than cheaper ones, and DeepSeek V4.1 Flash got more right for less. The strongest-sounding model is not necessarily best on your task.
+- **Decide how much speed and accuracy each matter.** The fastest models in the test (23 to 37 seconds for 20 calls) were less accurate. A model that always reasons took almost ten minutes. Latency-sensitive tasks may accept some accuracy loss, and batch tasks may not.
+- **Check the reasoning setting.** Some models always reason and give you no effort control. Reasoning costs time and money, so verify the provider honors the setting you chose.
+- **Run it more than once.** With only 20 cases, one run can be a fluke. Repeat the test to see whether the results hold.
+- **Keep experiments cheap.** Know the likely spend before you run (the course lab warns it may cost about 25 cents), keep a small mode for fast iterations, and widen the test only when the setup works.
+- **Keep testing new candidates.** Browse the popular and cheap models on the router for ones that get most answers right at a low price.
+- **Tighten the input for smaller models.** Shorter, on-point inputs matter less for input cost than for quality: smaller models do better with more signal and less noise. In the course, the policy text shrank from 1,369 to 808 words and the prompt from 2,694 to 1,055 tokens by splitting the policy into sections and sending only the ones relevant to each case, with a leaner claim record.
+- **Use a coding assistant to tighten prompts.** The lecture suggests asking one to help make a prompt much shorter, then re-testing to confirm quality held.
 
 ## Adding to this page
 

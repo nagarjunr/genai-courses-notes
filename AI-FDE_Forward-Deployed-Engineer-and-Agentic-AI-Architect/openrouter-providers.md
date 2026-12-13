@@ -31,6 +31,8 @@ What can differ between providers behind the same model:
 - **Precision.** Different providers use different [quantization](quantization.md), so you may get slightly different answers each time. This can add instability.
 - **Features.** Some providers do not support **structured outputs** (replies in a fixed format such as JSON). Code that works one day can fail the next because the request was routed to a provider without that feature. Some providers also ignore settings you pass in.
 - **Price.** The cost per token varies, as the table shows (the cheapest GLM provider is about twelve times cheaper than the most expensive).
+- **Speed.** The same model on two providers can differ a lot in response time. In one course test, a single call took 15.7 seconds on one provider and 4.4 seconds on another, and the faster one also cost a little less.
+- **Honoring your settings.** A provider can ignore a setting you send. In the course lab, one provider did not respect a low reasoning-effort setting, so it was excluded.
 - **Limits.** For example, the maximum number of output tokens can differ.
 - **Reliability.** A provider can be down or slow.
 
@@ -67,7 +69,8 @@ client.chat.completions.create(
 | `order` | The providers to try, in this order. |
 | `quantizations` | Only use providers serving the model at these precisions. |
 | `allow_fallbacks` | When `False`, OpenRouter may not move to a provider outside your list if these are unavailable. |
-| `require_parameters` | When `True`, only use providers that support every parameter in the request, such as structured outputs. |
+| `require_parameters` | When `True`, only route to providers that support everything in the request. If you ask for structured outputs, that means only providers that support them. |
+| `ignore` | Providers never to use, for example one that misbehaves or ignores your settings. |
 
 The names `parasail` and `baseten` are examples from the slide, not a recommendation.
 
