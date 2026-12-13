@@ -145,7 +145,7 @@ flowchart TD
 - **Quality can lag a little.** The MoE model scored 18 against 21 on the Intelligence Index, a benchmark score from the course slide. Here the dense model is smarter and the MoE model is faster.
 - **Both are small enough for a laptop.** Both fit in the memory of a high-end laptop, which is what makes running a model locally possible.
 
-A note on the sizes: 27 billion parameters would take about 54 GB at the usual 16 bits each. The 18 GB shown suggests the weights are compressed (quantized) to roughly 5 bits each. This is my own inference from the numbers, and the slide does not say it.
+A note on the sizes: 27 billion parameters would take about 54 GB at the usual 16 bits each. The 18 GB shown suggests the weights are compressed (quantized) to roughly 5 bits each, which matches Q4_K_M at 4.9 bits. This is my own inference from the numbers, and the slide does not say it. See [Quantization](quantization.md).
 
 ## Choosing: dense or MoE?
 
@@ -223,4 +223,6 @@ If memory is your constraint and you must pick one, the lecture's rule of thumb 
 
 ## Related
 
+- [Quantization](quantization.md): the other way to make a model smaller and faster, by using fewer bits per weight.
+- [Model file formats and how to read model names](model-formats-and-names.md): what `a4b`, `a55b` and similar labels in model names mean.
 - [The LLM labs landscape](llm-labs-landscape.md): the labs that release these models, including open-weight ones you can run yourself.

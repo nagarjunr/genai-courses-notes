@@ -15,6 +15,8 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
 - [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, how the router picks experts, and when to choose dense or MoE.
+- [Quantization](quantization.md): storing weights in fewer bits, the size formula, and what you gain and lose.
+- [Model file formats and how to read model names](model-formats-and-names.md): safetensors, GGUF and MLX, GGUF codes such as Q4_K_M, and how to decode a model's name.
 
 ### Decision models
 
@@ -36,6 +38,8 @@ What the course covers, by week. Ticked items have notes.
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
   - [x] [The LLM labs landscape](llm-labs-landscape.md)
   - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)
+  - [x] [Quantization](quantization.md)
+  - [x] [Model file formats and how to read model names](model-formats-and-names.md)
 
 ### Week 2: AI Architect
 

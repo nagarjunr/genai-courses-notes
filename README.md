@@ -27,6 +27,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Decision models (Jev)
 - The LLM labs landscape
 - Dense and Mixture of Experts models
+- Quantization
+- Model file formats and how to read model names
 
 [Course Resources](https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/) | [Udemy Course](https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect)
 
@@ -45,7 +47,9 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── langchain-create-agent.md
 │   ├── jev-decision-models.md
 │   ├── llm-labs-landscape.md
-│   └── dense-vs-moe-models.md
+│   ├── dense-vs-moe-models.md
+│   ├── quantization.md
+│   └── model-formats-and-names.md
 └── README.md
 ```
 

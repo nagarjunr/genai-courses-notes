@@ -92,6 +92,7 @@ This is a rule of thumb, not a rule. The right answer comes from testing candida
 
 ## Related
 
+- [Quantization](quantization.md) and [Model file formats and how to read model names](model-formats-and-names.md): how open-weight models are shrunk and packaged so you can run them yourself.
 - [The spectrum of agent frameworks](agent-frameworks.md): the other big choice when building an agent, after picking the model.
 - [Decision models (Jev)](jev-decision-models.md): a small, fast model type, an example of picking a model for speed and cost.
 - [Dense and Mixture of Experts models](dense-vs-moe-models.md): how the open-weight models are built inside, and what that means for speed and memory.
