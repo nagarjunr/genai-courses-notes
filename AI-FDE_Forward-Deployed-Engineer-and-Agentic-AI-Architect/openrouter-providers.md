@@ -107,6 +107,14 @@ The slide's example is **Cerebras**, which serves Qwen 3.8 27B at about 1,850 to
 | Fee | 5.5% on card top-ups | None |
 | Speed options | Whatever providers offer | Specialist providers such as Cerebras |
 
+When you go direct, **work out the price yourself** from the token counts in the response, because there is no router to report it. Check that your provider counts reasoning tokens in the completion count.
+
+```python
+usage = response.usage
+cost = (usage.prompt_tokens / 1_000_000 * PRICE_PER_M_INPUT
+        + usage.completion_tokens / 1_000_000 * PRICE_PER_M_OUTPUT)
+```
+
 The lecturer hit this himself: Cerebras was sometimes down or returned an overloaded error, and without OpenRouter the rerouting is your job.
 
 There is a middle path. You can **bring your own provider key** into OpenRouter. The lecture says you then get the routing service for free. You pay OpenRouter's 5.5% only when you use its own key and billing.

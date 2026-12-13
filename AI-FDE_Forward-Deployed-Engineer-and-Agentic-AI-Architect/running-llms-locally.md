@@ -55,6 +55,38 @@ The port (11434 for Ollama) and the placeholder key are standard defaults from m
 
 This also means the [agent loop](agent-loop.md) and [tool calling](tool-calling.md) code from the earlier notes can run on a local model without changes, as long as the model supports tool calling.
 
+### Structured output from a local model
+
+Besides the OpenAI-compatible API, Ollama has its own Python client. To get a reply in a fixed shape, pass your Pydantic model's JSON schema as the `format`, then validate the reply with the same model. The course lab uses this pattern. The code below is my generic version, so check the option names against the Ollama client version you have installed.
+
+```python
+import ollama
+from pydantic import BaseModel
+
+
+class TicketDecision(BaseModel):
+    rationale: str
+    decision: str
+
+
+ollama.pull("qwen3.5:4b")  # downloads the model if it is not already on your machine
+
+response = ollama.chat(
+    model="qwen3.5:4b",
+    messages=messages,
+    format=TicketDecision.model_json_schema(),   # ask for JSON in this shape
+    think=False,                                 # turn thinking off where the model allows it
+    options={"num_ctx": 8192},                   # leave headroom in the context window
+)
+decision = TicketDecision.model_validate_json(response.message.content)
+```
+
+Points the lecture makes about it:
+
+- **Leave headroom in the context window,** even though your input is short. Some models cannot turn thinking off and will reason anyway, and that reasoning needs room.
+- **The first call is slow** because the model has to load into memory. Later calls are quicker while it stays loaded.
+- **Check your disk and RAM before pulling.** One of the course's models is a download of almost 10 GB, and it needs roughly 16 GB of RAM to run. If a model does not fit, use a smaller one.
+
 ## What size of model fits?
 
 A frequent question is what size of model your machine can hold. It depends on the memory:

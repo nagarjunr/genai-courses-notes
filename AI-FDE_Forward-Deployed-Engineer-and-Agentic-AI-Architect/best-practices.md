@@ -65,6 +65,14 @@ Source: [Running LLMs on your own machine](running-llms-locally.md), [Choosing h
 - **Leave headroom.** A model that barely fits has no room for the context. Check the real fit with a tool such as `llmfit`.
 - **Choose hardware from the use case, not the biggest model.** A mini PC or Mac mini is enough for a personal coding assistant on a model around 27B. A rented GPU is enough to experiment. A large-memory box or a GPU server is for teams and production. **(my addition: this mapping is my reading of the course table)**
 - **Rent before you buy.** An hour on a rented GPU costs about $2 and lets you try models and a vLLM server first.
+- **Plan for on-premises needs.** Some customers require that data never leaves their hardware. That is when you run models locally with Ollama or vLLM.
+- **Ask a local model for structured output,** by passing a JSON schema as the format and validating the reply with the same Pydantic model.
+- **Leave context headroom locally.** Set a larger context window than your input needs, since some models reason even when told not to.
+- **Check disk and RAM before pulling a model,** and expect the first call to be slow while the model loads.
+- **Local is not free.** There is no API bill, but there are hardware and electricity costs, and the machine is fully loaded while it runs.
+- **Small local models are useful but weaker.** A 4B model is roughly a hundred times smaller than frontier models, which makes it impressive for its size, but it scored lowest in the course comparison. Check the amount or field correctness too, not just the label.
+- **A model with fewer effective parameters can be much faster at similar accuracy.** In the course, a 2B-effective Gemma finished in 73 seconds against 240 for a 4B-effective one, with similar decision accuracy.
+- **Keep your application behind the OpenAI-compatible interface,** so that a local, rented-GPU or hosted model can be swapped in without rewriting it. **(my addition)**
 - **Re-check prices.** The course's hardware prices are a September 2026 snapshot that moves with memory prices. Separate measured speeds from estimates.
 
 ## 5. Using model providers and routers
@@ -77,6 +85,7 @@ Source: [OpenRouter and choosing your provider](openrouter-providers.md).
 - **Set `require_parameters` when you depend on a feature,** such as structured outputs. Set `quantizations` if precision matters.
 - **Do not budget from list prices.** Routing moved real cost to 3x above list in one test and below list in another. Budget from a measured run.
 - **Plan the production step.** A direct provider account gives control, speed options and no router fee, but you own the fallback logic. Bringing your own key into OpenRouter keeps the routing for free.
+- **Compute the cost yourself when you go direct.** Convert the token counts in the response into a price, since no router reports it for you.
 - **Exclude a misbehaving provider.** If one provider ignores a setting such as reasoning effort, add it to `ignore` instead of abandoning the model.
 - **Measure speed per provider too.** The same model can be several times faster on one provider, and sometimes cheaper as well.
 - **Know where your data goes.** Your requests go to whichever provider serves them, so a pinned list also documents that. **(my addition)**
@@ -96,7 +105,14 @@ Source: [Token pricing and unit economics](token-pricing-and-unit-economics.md).
 
 ## 7. Evaluating and comparing models
 
-Source: [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md). Evals are covered in depth in Week 2 of the course.
+Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md), [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md). Evals are covered in depth in Week 2 of the course.
+
+- **Start from the business and non-functional requirements.** Sit with the customer and learn the budget, latency limit and data constraints first. Apply candidates to their problem and do not decide from public benchmarks alone.
+- **Compare per task.** Divide cost and time by the number of cases before comparing runs.
+- **Read results as a Pareto frontier.** Drop models that another model beats on cost and accuracy. Then pick the most accurate model within your budget or time limit. Reusable plotting code is in the linked note.
+- **Plot accuracy against cost and accuracy against speed,** colour the points by where they ran, and use a log scale if prices span a wide range.
+- **More reasoning is not always better.** In the course, high reasoning effort scored slightly lower than low and cost more. It may be noise, so test each setting and repeat the runs.
+- **Run about 20 repeated sets before a final conclusion.** One run of 20 cases is only a first look.
 
 - **Compare accuracy, cost and speed side by side, on a real task.** This is how you choose a model with a customer. A model that wins on one axis often loses on another.
 - **Know the baseline.** If 12 of 20 cases are "approve", a model that always says "approve" scores 60%. Anything at or below the baseline is useless. Check the class mix before judging a score. Accuracy alone can mislead, and later lectures cover confusion matrices.

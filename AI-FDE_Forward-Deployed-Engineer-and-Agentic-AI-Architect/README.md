@@ -23,6 +23,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [OpenRouter and choosing your provider](openrouter-providers.md): why the same model varies by provider, how to pin providers, and when to go direct.
 - [Token pricing and unit economics](token-pricing-and-unit-economics.md): what you pay for, coding-agent cost habits, and thinking in cost per task.
+- [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md): how to read an accuracy, cost and speed comparison, with reusable plotting code.
 
 ### Running models yourself
 
@@ -60,6 +61,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Choosing hardware for an inference server](inference-server-options.md)
   - [x] [OpenRouter and choosing your provider](openrouter-providers.md)
   - [x] [Token pricing and unit economics](token-pricing-and-unit-economics.md)
+  - [x] [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md)
 
 ### Week 2: AI Architect
 
