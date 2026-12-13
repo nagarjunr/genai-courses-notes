@@ -118,6 +118,8 @@ Some terms that appear in names:
 
 ## Related
 
+- [Distillation and model variants](distillation.md): the Ollama tags that carry these labels.
+- [Running LLMs on your own machine](running-llms-locally.md): the tools that read these formats.
 - [Quantization](quantization.md): why fewer bits works, and what you lose.
 - [Dense and Mixture of Experts models](dense-vs-moe-models.md): the meaning of `a4b` and `a55b` in names.
 - [The LLM labs landscape](llm-labs-landscape.md): the labs behind these model families.

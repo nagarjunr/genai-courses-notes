@@ -17,6 +17,12 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, how the router picks experts, and when to choose dense or MoE.
 - [Quantization](quantization.md): storing weights in fewer bits, the size formula, and what you gain and lose.
 - [Model file formats and how to read model names](model-formats-and-names.md): safetensors, GGUF and MLX, GGUF codes such as Q4_K_M, and how to decode a model's name.
+- [Distillation and model variants](distillation.md): teacher-student models, how distillation differs from quantization, and Ollama tags.
+
+### Running models yourself
+
+- [Running LLMs on your own machine](running-llms-locally.md): Ollama, LM Studio and vLLM, the OpenAI-compatible API, what size fits your memory, and why bandwidth matters.
+- [Choosing hardware for an inference server](inference-server-options.md): Mac Studio, DGX Spark, an RTX 5090 tower and Runpod compared, plus cheaper options.
 
 ### Decision models
 
@@ -40,6 +46,9 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)
   - [x] [Quantization](quantization.md)
   - [x] [Model file formats and how to read model names](model-formats-and-names.md)
+  - [x] [Distillation and model variants](distillation.md)
+  - [x] [Running LLMs on your own machine](running-llms-locally.md)
+  - [x] [Choosing hardware for an inference server](inference-server-options.md)
 
 ### Week 2: AI Architect
 
