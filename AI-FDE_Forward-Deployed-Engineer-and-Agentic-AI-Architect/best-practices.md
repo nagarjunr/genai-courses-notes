@@ -1,0 +1,101 @@
+# Best Practices for an AI FDE or Architect
+
+A quick reference of practical rules from the course, in one place. Each section points to the note that explains the reasoning. Items marked **(my addition)** are not from the course. New best practices go here as the notes grow.
+
+## Use this as a design checklist
+
+```mermaid
+flowchart TD
+    A["1. Define the task and the quality bar"] --> B["2. Choose the approach<br/>direct call, agent, decision model"]
+    B --> C["3. Choose the model<br/>and how to run it"]
+    C --> D["4. Choose the provider<br/>or hardware"]
+    D --> E["5. Measure cost per task<br/>quality and speed"]
+    E --> F{"Meets the bar<br/>at acceptable cost?"}
+    F -- "No" --> B
+    F -- "Yes" --> G["Pin the choices and monitor"]
+```
+
+## 1. Designing an agent
+
+Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Building an agent with LangChain create_agent](langchain-create-agent.md).
+
+- **Put controls in the harness.** Every tool call passes through it, so it is the place for limits, checks and logging.
+- **Always set a step limit.** It stops the agent looping forever and burning cost. Add a retry for empty replies.
+- **Return tool failures as text.** Catch exceptions in the handler so the model can retry or change approach instead of the loop crashing.
+- **Make tools enforce their own limits.** For example, a tool that reads web pages should refuse addresses outside the allowed set, with a message saying what is allowed. Do not rely on the model to behave.
+- **Parse and validate arguments.** They arrive as a JSON string. Use closed choices such as `Literal[...]` where the options are fixed.
+- **Write tool names, docstrings and argument descriptions for the model.** They are all the model knows about the tool, and a vague one causes wrong or missing calls.
+- **Treat tool output as untrusted data.** Text returned by a tool can carry hidden instructions. It is data, not commands.
+- **Check results, not the final message.** If the useful output is a side effect (a stored record), verify that. Clear shared stores between runs.
+- **Budget for steps.** Each step is a full model call carrying the whole history, so long runs get slower and costlier. Cost is roughly the number of steps.
+- **Expect smaller models to be less reliable.** They may call a tool when they should answer, or pass bad arguments.
+
+## 2. Choosing the approach
+
+Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision models (Jev)](jev-decision-models.md).
+
+- **Learn the lightweight end first.** Once you have written the loop yourself, you can tell what a framework does for you and hides.
+- **Pick the framework's position deliberately.** Lightweight gives control and visibility. Opinionated gives speed but more defaults to learn.
+- **Use a decision model for narrow choices.** If the job is only to pick an option (route a ticket, approve or refer), a small fast model that returns a choice and a confidence can be cheaper than an agent.
+- **Route by confidence.** Keep the confident answers and send the rest to a stronger model or a person. Choose the threshold by measuring accuracy by confidence band on data where you know the answer.
+- **Put every needed fact in the state,** since a decision model cannot look anything up. The criteria are the specification, so write them precisely.
+
+## 3. Choosing a model
+
+Source: [The LLM labs landscape](llm-labs-landscape.md), [Dense and Mixture of Experts models](dense-vs-moe-models.md), [Quantization](quantization.md), [Distillation and model variants](distillation.md), [Model file formats and how to read model names](model-formats-and-names.md).
+
+- **Weigh four things: intelligence, speed, token cost and privacy.** Frontier models tend to win on the hardest tasks. Open-weight models tend to win on cost and control.
+- **Shortlist two or three candidates per task and test them on your own task.** Do not try to track every release. Names and versions change fast.
+- **Read the license.** Open-weight is not the same as open-source.
+- **Compare on quality, not size.** A larger MoE model is not necessarily smarter, because only the active parameters do the work.
+- **Dense or MoE.** Memory follows total parameters and speed follows active parameters. Dense gives slightly better quality for the memory. MoE gives much better speed if you have the memory. Try both on your task.
+- **Quantization.** 8-bit costs very little quality, so it is a safe default. At 4-bit, test on your own task: benchmarks understate the loss, and coding work shows it most. Prefer a quantization-aware trained (QAT) model if one exists.
+- **Quantize rather than shrink.** Lowering precision costs far less quality than moving to a model with fewer parameters.
+- **A distilled (smaller) model is a weaker model.** Do not expect flagship quality from a small sibling, and do not mix up "4B" (size) with "Q4" (precision).
+- **Check names on the model page.** There is no naming standard, and the same label can mean different things.
+- **Size the memory with the formula.** GB = billions of parameters x bits per weight / 8, plus room for the context.
+
+## 4. Running models yourself
+
+Source: [Running LLMs on your own machine](running-llms-locally.md), [Choosing hardware for an inference server](inference-server-options.md).
+
+- **Use the OpenAI-compatible API.** Ollama, LM Studio, vLLM and SGLang all offer it, so you can switch between local and hosted models by changing the base URL and model name.
+- **Match the tool to the job.** Ollama or LM Studio for one person, vLLM or SGLang for many users on NVIDIA or AMD GPUs.
+- **Look at more than memory size.** Memory decides whether a model fits. Memory bandwidth, active parameters and compute decide how fast it runs. NVIDIA cards are often faster than a Mac.
+- **Leave headroom.** A model that barely fits has no room for the context. Check the real fit with a tool such as `llmfit`.
+- **Choose hardware from the use case, not the biggest model.** A mini PC or Mac mini is enough for a personal coding assistant on a model around 27B. A rented GPU is enough to experiment. A large-memory box or a GPU server is for teams and production. **(my addition: this mapping is my reading of the course table)**
+- **Rent before you buy.** An hour on a rented GPU costs about $2 and lets you try models and a vLLM server first.
+- **Re-check prices.** The course's hardware prices are a September 2026 snapshot that moves with memory prices. Separate measured speeds from estimates.
+
+## 5. Using model providers and routers
+
+Source: [OpenRouter and choosing your provider](openrouter-providers.md).
+
+- **Treat the provider as configuration.** The same model name can mean different precision, features and price depending on who serves it.
+- **Test, then pin.** Try a few providers with your real prompt, and list only the ones that pass on quality, stability and price.
+- **Keep a short ordered list, not one provider.** You need a fallback, but only among vetted providers. Set `allow_fallbacks` to `False` so no untested provider is chosen silently.
+- **Set `require_parameters` when you depend on a feature,** such as structured outputs. Set `quantizations` if precision matters.
+- **Do not budget from list prices.** Routing moved real cost to 3x above list in one test and below list in another. Budget from a measured run.
+- **Plan the production step.** A direct provider account gives control, speed options and no router fee, but you own the fallback logic. Bringing your own key into OpenRouter keeps the routing for free.
+- **Know where your data goes.** Your requests go to whichever provider serves them, so a pinned list also documents that. **(my addition)**
+
+## 6. Managing cost
+
+Source: [Token pricing and unit economics](token-pricing-and-unit-economics.md).
+
+- **Quote cost per business task, not per token.** For example, "one claim costs about $0.00024, so 10,000 claims is about $2.40 a month". Get it from a real test.
+- **Quality first, then cost.** Make the prompt reliably accurate. That may let you move to a smaller, cheaper model, which saves far more than trimming tokens.
+- **Choose the cheapest model that meets the bar** (the Pareto frontier for your task), and re-check as models and prices change.
+- **Rewrite bloated prompts wholesale, and do not wordsmith.** Cut noise and send only what is relevant to the task. Trimming a few words is rarely worth the time.
+- **Budget output and reasoning.** They cost the most. Decide how much reasoning to allow, because more reasoning means more accuracy and more cost.
+- **Design for caching.** Keep the stable part of a prompt first and the changing part last, so more of it counts as cached input. **(my addition: follows from how prefix caching works)**
+- **Coding-agent habits.** Keep `AGENTS.md` short. Use `/compact` or `/clear` often, and `/clear` when changing topic. Avoid resuming a full session. Compact before you walk away, while the cache is warm.
+- **Compare on quality, cost and speed together,** on the client's own task. This is how you pick a model with a customer.
+
+## Adding to this page
+
+Add a bullet in the closest section, with a link to the note that explains it. Keep each item to one or two sentences, and mark anything that does not come from the course.
+
+## Related
+
+- [Index of notes](README.md)

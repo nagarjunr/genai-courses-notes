@@ -101,18 +101,6 @@ flowchart LR
     U --> M
 ```
 
-## Best practices for an AI FDE or architect
-
-- **Report cost per business task.** Tell the client "one claim costs about $0.00024, 10,000 claims is about $2.40 a month", not "$0.05 per million tokens". Get the number from real-world tests.
-- **Compare models on quality, cost and speed together,** on the client's own task. This is how you pick a model with a customer.
-- **Set quality bars before cost goals.** Cost per task only matters at an acceptable quality.
-- **Budget the output side.** Output and reasoning tokens cost the most, so cap output length and choose how much reasoning to allow.
-- **Design prompts for caching.** Keep the stable part first. Avoid changing the start of a prompt between calls.
-- **Rewrite bloated prompts as a whole.** Cut noise, and send only what is relevant for each task.
-- **Recheck the model choice as prices and models change.** A smaller model that now passes the quality bar can save a lot.
-- **Coach the team's coding-agent habits:** short `AGENTS.md`, regular `/compact` or `/clear`, and compact before leaving.
-- **Account for provider variance** when you use a router. See [OpenRouter and choosing your provider](openrouter-providers.md).
-
 ## Common pitfalls
 
 - **Optimizing the wrong thing.** Saving a few input tokens while accuracy is poor loses money on wrong answers.
@@ -137,6 +125,7 @@ flowchart LR
 
 ## Related
 
+- [Best practices for an AI FDE or architect](best-practices.md): the checklist, including the rules from this note.
 - [OpenRouter and choosing your provider](openrouter-providers.md): why the same model can cost different amounts.
 - [The agent loop](agent-loop.md): why every step resends the whole history.
 - [Quantization](quantization.md): another way to cut cost and speed up a model.

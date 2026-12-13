@@ -33,6 +33,10 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [Decision models (Jev)](jev-decision-models.md): a model that returns a choice and a confidence instead of text, and how to route on confidence.
 
+### Quick reference
+
+- [Best practices for an AI FDE or architect](best-practices.md): one checklist of practical rules from all the notes, by topic.
+
 ## Course roadmap
 
 What the course covers, by week. Ticked items have notes.
@@ -79,6 +83,6 @@ These notes come from my learning in Ed Donner's course "AI FDE: The Forward Dep
 
 - One concept per file, named in lowercase kebab-case (`tool-calling.md`).
 - Start with a one-paragraph summary, then explanation, diagrams, common pitfalls and a "Related" section.
-- Skip lab walkthroughs. Where the lecture gives tips, capture them as a "Best practices for an AI FDE or architect" section.
+- Skip lab walkthroughs. Where the lecture gives tips, add them as bullets to [best-practices.md](best-practices.md) with a link to the note that explains them.
 - Mark anything that is not from the course (my own inference or arithmetic) as such.
 - Add a line to the index above.

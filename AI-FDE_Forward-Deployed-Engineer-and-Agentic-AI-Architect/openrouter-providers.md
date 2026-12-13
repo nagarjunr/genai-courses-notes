@@ -108,17 +108,6 @@ The lecturer hit this himself: Cerebras was sometimes down or returned an overlo
 
 There is a middle path. You can **bring your own provider key** into OpenRouter. The lecture says you then get the routing service for free. You pay OpenRouter's 5.5% only when you use its own key and billing.
 
-## Best practices for an AI FDE or architect
-
-- **Treat the provider as part of your configuration.** The same model name can mean different precision, features and price depending on the provider. Record which providers you tested, as you would pin a library version.
-- **Test with your real prompt, then pin.** Try a few providers on your own task, keep only the ones that pass on quality, stability and price, and list only those.
-- **Keep a short ordered list, not one provider.** You need a fallback, but only among providers you have vetted.
-- **Set `require_parameters` when you depend on a feature,** such as structured outputs. Otherwise a routing change can break working code without any code change on your side.
-- **Fix the precision** with `quantizations` when quality is sensitive to it.
-- **Do not trust list prices.** Budget from measured cost on a realistic test run, since routing can move the real cost well above or below the list.
-- **Plan for production.** At some point it makes sense to open a direct account, for speed, control or to avoid the fee. Decide who owns the fallback logic when you do.
-- **Check for compliance and privacy.** Your data goes to whichever provider serves the call, so a pinned list also makes it easier to say where it went. This point is my own addition, and the lecture does not mention it.
-
 ## Common pitfalls
 
 - **Same name does not mean same behavior.** Two providers' versions of one model can answer differently.
@@ -142,6 +131,7 @@ There is a middle path. You can **bring your own provider key** into OpenRouter.
 
 ## Related
 
+- [Best practices for an AI FDE or architect](best-practices.md): the checklist, including the rules from this note.
 - [Token pricing and unit economics](token-pricing-and-unit-economics.md): what you are paying for, and how to measure cost per task.
 - [Quantization](quantization.md): why providers' precisions differ and what that costs in quality.
 - [Running LLMs on your own machine](running-llms-locally.md): the alternative of not using a provider at all.

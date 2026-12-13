@@ -34,6 +34,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Choosing hardware for an inference server
 - OpenRouter and choosing your provider
 - Token pricing and unit economics
+- Best practices for an AI FDE or architect (one checklist)
 
 [Course Resources](https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/) | [Udemy Course](https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect)
 
@@ -59,7 +60,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── running-llms-locally.md
 │   ├── inference-server-options.md
 │   ├── openrouter-providers.md
-│   └── token-pricing-and-unit-economics.md
+│   ├── token-pricing-and-unit-economics.md
+│   └── best-practices.md
 └── README.md
 ```
 
