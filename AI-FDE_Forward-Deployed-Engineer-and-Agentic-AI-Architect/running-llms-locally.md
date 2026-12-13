@@ -104,7 +104,7 @@ flowchart LR
 
 Memory size decides whether the model fits at all. The other three decide how fast it runs once it does.
 
-## Gotchas
+## Common pitfalls
 
 - **The API compatibility is the point.** Use it so you can switch between local and hosted models by changing the URL and model name.
 - **Different tools, different model names.** An Ollama tag such as `qwen3.5:4b` is not the same string as a Hugging Face name. See [Model file formats and how to read model names](model-formats-and-names.md).

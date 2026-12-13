@@ -116,7 +116,7 @@ flowchart LR
     end
 ```
 
-## Gotchas
+## Common pitfalls
 
 - **Smaller is not free.** Even at 8 bits there is a small loss, and at 4 bits it can show up in demanding work such as coding. Test on your own task.
 - **Benchmarks can understate the loss.** The lecture notes that online sources show almost no effect on some benchmarks, while real use shows more.

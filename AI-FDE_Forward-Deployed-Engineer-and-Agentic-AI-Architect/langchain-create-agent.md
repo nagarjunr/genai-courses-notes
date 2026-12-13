@@ -114,7 +114,7 @@ The course uses the same pattern on an insurance claims queue. The agent has two
 
 The course scores the agent by what ended up in the `recorded` dictionary, not by the model's final text. A claim with no recorded decision counts as wrong. It compares the agent with the same model used in a single call, which is a fair test because once the agent has fetched the policy it has the same information.
 
-## Gotchas
+## Common pitfalls
 
 - **The result is a side effect.** The useful output is whatever your tool stored, so check it, not the final message. If the model never calls `record_resolution`, nothing is recorded.
 - **A global store needs clearing.** If tools write to a shared dictionary, clear it between runs or old results will hide a missed call.

@@ -65,7 +65,7 @@ flowchart TD
 
 The mapping is my reading of the table and the lecture's comments, not a rule from the course. The real answer depends on the business requirements: how many users, which models, how fast, and how much it may cost.
 
-## Gotchas
+## Common pitfalls
 
 - **Prices go stale.** These are September 2026 figures during a memory shortage. Check them first.
 - **Biggest model is not the whole story.** Bandwidth and compute decide the speed.

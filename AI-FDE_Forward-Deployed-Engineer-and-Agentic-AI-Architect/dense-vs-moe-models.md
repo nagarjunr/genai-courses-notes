@@ -189,7 +189,7 @@ If memory is your constraint and you must pick one, the lecture's rule of thumb 
 - **Unified memory** means the processor and the graphics chip share one large pool of memory, as on Apple Silicon Macs. **Bandwidth** is how fast the chip can read from that memory. Writing each token means reading the active weights once, so a model that reads only 3B of them per token suffers less from slow reads. This explanation is mine, and the slide only lists the benefit.
 - The 23 GB MoE does not fit in a 16 GB card on its own. The slide does not say how the 4.6 times result was run, so treat that number as specific to that setup.
 
-## Gotchas
+## Common pitfalls
 
 - **Total and active are different sizes.** "35B" tells you how much memory you need. "A3B" tells you roughly how fast it will run. Do not compare an MoE's total with a dense model's size as if they were the same measure.
 - **One comparison is not a law.** The numbers are for one pair of models on one laptop. Other pairs and other hardware give other ratios, so measure the models you are considering.

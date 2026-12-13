@@ -95,7 +95,7 @@ Some terms that appear in names:
 - **`qat`:** quantization-aware trained, so the model was designed to be quantized.
 - **`:free` on OpenRouter:** no charge, but with daily limits.
 
-## Gotchas
+## Common pitfalls
 
 - **No naming standard.** Each provider chooses its own letters, such as Google's `e`. When a label is unfamiliar, check the model's page instead of guessing.
 - **The same model has many files.** One model can appear as safetensors, several GGUF packings and an MLX version. Match the format to the tool you use.

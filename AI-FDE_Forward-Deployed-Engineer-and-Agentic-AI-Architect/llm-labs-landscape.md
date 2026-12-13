@@ -72,7 +72,7 @@ flowchart LR
 
 This is a rule of thumb, not a rule. The right answer comes from testing candidates on your own task, which is what the course's evals in Week 2 are for.
 
-## Gotchas
+## Common pitfalls
 
 - **Names change fast.** New versions appear every few months. Check each lab's current model list before relying on a name from this note.
 - **Open-weight is not the same as open-source.** Open-weight means you can download and run the model. The training data and code are often not released, and the license can limit how you use it. Read the license.

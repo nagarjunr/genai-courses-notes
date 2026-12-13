@@ -71,5 +71,5 @@ These notes come from my learning in Ed Donner's course "AI FDE: The Forward Dep
 ## Adding a note
 
 - One concept per file, named in lowercase kebab-case (`tool-calling.md`).
-- Start with a one-paragraph summary, then explanation, diagrams, gotchas and a "Related" section.
+- Start with a one-paragraph summary, then explanation, diagrams, common pitfalls and a "Related" section.
 - Add a line to the index above.

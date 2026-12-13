@@ -104,7 +104,7 @@ Pick the threshold by measurement, not by guess. Run the model on items where yo
 
 The course uses Jev on an insurance claims queue. For each claim the state holds the policy wording, the customer's policy record and the claim. The question is a choice between `approve`, `decline` and `refer`. The course scores Jev on the decision alone, because it cannot write a rationale or work out a payout. It then splits Jev's answers at a confidence of 0.9 to show the keep-or-escalate idea above.
 
-## Gotchas
+## Common pitfalls
 
 - **It only decides.** No rationale, no calculation, no tool calls. If you need those, use an LLM or an [agent](langchain-create-agent.md).
 - **The state must contain everything.** The model cannot look anything up, so include every fact the decision needs.

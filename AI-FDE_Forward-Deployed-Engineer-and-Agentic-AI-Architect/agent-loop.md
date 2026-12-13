@@ -173,7 +173,7 @@ What the example teaches:
 - **Cost is the number of steps.** One run took about 9 steps, each a full model call. Free tiers have daily request limits, so a lost agent can use up the quota.
 - **Page content is untrusted input.** The maze's first page contains instructions addressed to the AI ("start with the maze now..."). That is how the exercise works, but in real systems text returned by a tool can carry hidden instructions, so treat it as data and not as commands.
 
-## Gotchas
+## Common pitfalls
 
 - **Smaller models are less reliable.** They may call a tool when they should answer, call it with bad arguments, or return an empty reply. A step limit and an empty-reply retry make the loop robust.
 - **Every step costs a full model call.** The whole history is sent each time, so long runs get slower and more expensive as the history grows.

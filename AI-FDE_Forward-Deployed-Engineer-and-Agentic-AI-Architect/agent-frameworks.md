@@ -52,7 +52,7 @@ Read it left to right. The mark on the line is the position, and the names stack
 
 A reasonable habit is to learn the lightweight end first. Once you have written the loop yourself, you can tell what a framework is doing for you and what it hides.
 
-## Gotchas
+## Common pitfalls
 
 - **Position on the spectrum is a rough guide.** Frameworks add features over time, and where one sits is a judgment call.
 - **A framework does not change what an agent is.** Underneath, it is still an LLM calling tools in a loop with a message history.

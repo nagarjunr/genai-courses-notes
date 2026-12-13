@@ -144,7 +144,7 @@ flowchart LR
 
 The model only ever sees the *description* of a tool. The quality of the tool's name, description and argument descriptions largely decides how well the model uses it.
 
-## Gotchas
+## Common pitfalls
 
 - **Failures go back as text.** Catch exceptions in the handler and return the error message as the tool result. The model can then retry or change approach instead of the loop crashing.
 - **Tools should enforce their own limits.** If a tool should only reach certain resources, check that inside the tool and return a helpful message such as "only URLs starting with X are allowed". Do not rely on the model alone to behave.

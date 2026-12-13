@@ -65,7 +65,7 @@ Reading the table:
 - **The Gemma sizes are larger than "4B" suggests.** 16 GB at 16 bits is about 8 billion stored values, while the name says "effective 4B". That is my own calculation. The "E" is Gemma's trick of not using all of its parameters per token (see [Model file formats and how to read model names](model-formats-and-names.md)), so the file holds more than the effective count.
 - **Pick by trying.** The lecture's advice is to experiment: run a few tags on your own task and compare quality and speed.
 
-## Gotchas
+## Common pitfalls
 
 - **Distilled does not mean as good.** A smaller sibling is a different, weaker model. Do not expect flagship quality from it.
 - **Do not mix up the two shrinking methods.** "4B" in a name usually means a smaller model. "Q4" means fewer bits. They can appear together.
