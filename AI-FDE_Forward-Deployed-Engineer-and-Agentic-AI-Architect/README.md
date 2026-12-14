@@ -13,6 +13,8 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 
+- [Building your own harness, and reviewing it](building-your-own-harness.md): the to-do list, per-claim sub-agent, look-up tools and retries built by hand on `create_agent`, and why human code review and process updates matter.
+
 ### Choosing models
 
 - [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
@@ -48,13 +50,14 @@ What the course covers, by week. Ticked items have notes.
 
 - [ ] The skills of an AI Architect and Forward Deployed Engineer (FDE), and the roadmap to get there
 - [ ] Accelerating delivery with Claude Code and the Agentic Development Lifecycle (ADLC) while staying accountable
-- [ ] Harness engineering: building agents with LangChain, Deep Agents and the Claude Agent SDK
+- [x] Harness engineering: building agents with LangChain, Deep Agents and the Claude Agent SDK
   - [x] [Harness engineering](harness-engineering.md)
   - [x] [Tool calling](tool-calling.md)
   - [x] [The agent loop](agent-loop.md)
   - [x] [The spectrum of agent frameworks](agent-frameworks.md)
   - [x] [Building an agent with LangChain create_agent](langchain-create-agent.md)
   - [x] [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md)
+  - [x] [Building your own harness, and reviewing it](building-your-own-harness.md)
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
   - [x] [The LLM labs landscape](llm-labs-landscape.md)
   - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)

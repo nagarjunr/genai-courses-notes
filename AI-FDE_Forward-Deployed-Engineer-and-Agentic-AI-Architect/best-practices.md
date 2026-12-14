@@ -148,6 +148,22 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Tighten the input for smaller models.** Shorter, on-point inputs matter less for input cost than for quality: smaller models do better with more signal and less noise. In the course, the policy text shrank from 1,369 to 808 words and the prompt from 2,694 to 1,055 tokens by splitting the policy into sections and sending only the ones relevant to each case, with a leaner claim record.
 - **Use a coding assistant to tighten prompts.** The lecture suggests asking one to help make a prompt much shorter, then re-testing to confirm quality held.
 
+## 8. Building with a coding agent
+
+Source: [Building your own harness, and reviewing it](building-your-own-harness.md).
+
+- **Write the spec as intent.** Say why you are building it and what you want, and leave the how to the agent. Put it in a file such as `HARNESS.md`.
+- **Plan first, and review the plan.** Ask for a phased plan, read it, and consider asking another LLM to check it before building.
+- **Build in phases and let it test itself,** then try the result on a small real set of cases.
+- **Treat questions the agent raises as business decisions.** For example, what to do when a claim is approved for zero dollars. Take them to the owner.
+- **Passing tests do not mean the code is good.** A human stays accountable and reads the code, even from a strong model.
+- **Raise the standards when a pilot becomes a product.** Pilot code copied forward brings hard-coded values, duplicated helpers, tangled imports and giant functions.
+- **Look for the usual smells.** One way to do each thing, harness code separated from domain code, short functions, a single place for configuration.
+- **Do not script the agent.** Long step-by-step prompts are a sign you want plain code. Give a goal and tools.
+- **Turn each review finding into a process change.** Confirm, fix, search for the same problem elsewhere, retest, then update the process file, the code standards and the status notes.
+- **Add a fresh reviewer.** A sub-agent that did not write the code checks the change against the standards.
+- **Compact the context before a big follow-up task.** Check usage with `/context` first. (my addition: the lecture did it before the fix; it is the same cost habit as section 6)
+
 ## Adding to this page
 
 Add a bullet in the closest section, with a link to the note that explains it. Keep each item to one or two sentences, and mark anything that does not come from the course.

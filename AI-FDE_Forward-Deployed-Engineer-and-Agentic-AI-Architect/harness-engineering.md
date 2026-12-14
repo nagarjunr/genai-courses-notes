@@ -217,4 +217,5 @@ flowchart LR
 - [The agent loop](agent-loop.md): the core of any harness, and why every tool call passes through it.
 - [The spectrum of agent frameworks](agent-frameworks.md): the full list of frameworks and how to choose.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): a harness built with a framework.
+- [Building your own harness, and reviewing it](building-your-own-harness.md): the product built by hand, and a self-improvement example.
 - [Best practices for an AI FDE or architect](best-practices.md): the checklist, including section 1 on designing an agent.
