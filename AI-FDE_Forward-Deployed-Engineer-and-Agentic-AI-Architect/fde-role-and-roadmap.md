@@ -68,9 +68,9 @@ The lecturer reviewed **316 job postings from 184 employers** worldwide:
 | Needs solving real-world business problems | 88% |
 | Needs delivery to end customers or internal customers | 78% |
 | Needs **all five** areas | 41% |
-| Needs **at least four** | 48% |
+| Needs **exactly four** | 48% |
 
-Note on the last two rows: the transcript says 41% needed all five and 48% at least four, and that only about 10% needed two or three. It is not clear whether the 48% includes the 41% (if it does, about 52% needed fewer than four, which does not match "only 10%"; if it is on top of the 41%, the total is 89%, which does). So 48% most likely means exactly four. Treat the figures as approximate. The point is that these five areas broadly cover what an FDE role asks for.
+Note on the last two rows: the lecture said 41% needed all five and 48% "at least four". The course resources page later corrected this: **48% needed four of the five areas and 41% needed all five**, so the two figures do not overlap (about 89% need four or more). Treat the figures as approximate. The point is that these five areas broadly cover what an FDE role asks for.
 
 ## Common pitfalls
 
