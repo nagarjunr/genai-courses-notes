@@ -20,6 +20,8 @@ Comprehensive notes covering:
 Instructor: Edward Donner
 
 One concept per note, written to stand alone. Start with the [index](AI-FDE_Forward-Deployed-Engineer-and-Agentic-AI-Architect/README.md). So far:
+- What is an FDE? The role and the roadmap
+- Reading AI benchmarks (Artificial Analysis, METR)
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -51,6 +53,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   └── Notes.docx
 ├── AI-FDE_Forward-Deployed-Engineer-and-Agentic-AI-Architect/
 │   ├── README.md
+│   ├── fde-role-and-roadmap.md
+│   ├── reading-ai-benchmarks.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
 │   ├── harness-engineering.md

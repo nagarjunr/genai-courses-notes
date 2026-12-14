@@ -66,6 +66,8 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 Source: [The LLM labs landscape](llm-labs-landscape.md), [Dense and Mixture of Experts models](dense-vs-moe-models.md), [Quantization](quantization.md), [Distillation and model variants](distillation.md), [Model file formats and how to read model names](model-formats-and-names.md).
 
 - **Weigh four things: intelligence, speed, token cost and privacy.** Frontier models tend to win on the hardest tasks. Open-weight models tend to win on cost and control.
+- **Use leaderboards to shortlist, not to decide.** Artificial Analysis gives a quick view of intelligence, speed and cost. Treat it with a pinch of salt and test the shortlist on your business task. See [Reading AI benchmarks](reading-ai-benchmarks.md).
+- **Do not assume open-weight is cheapest.** Hosting an open model costs money, and a cheap proprietary model can undercut it.
 - **Shortlist two or three candidates per task and test them on your own task.** Do not try to track every release. Names and versions change fast.
 - **Read the license.** Open-weight is not the same as open-source.
 - **Compare on quality, not size.** A larger MoE model is not necessarily smarter, because only the active parameters do the work.
@@ -163,6 +165,15 @@ Source: [Building your own harness, and reviewing it](building-your-own-harness.
 - **Turn each review finding into a process change.** Confirm, fix, search for the same problem elsewhere, retest, then update the process file, the code standards and the status notes.
 - **Add a fresh reviewer.** A sub-agent that did not write the code checks the change against the standards.
 - **Compact the context before a big follow-up task.** Check usage with `/context` first. (my addition: the lecture did it before the fix; it is the same cost habit as section 6)
+
+## 9. Getting ready for the role
+
+Source: [What is an FDE?](fde-role-and-roadmap.md).
+
+- **Build a portfolio.** Solve a real business problem with LLMs or agents, at work if possible, otherwise on your own, and put it on GitHub.
+- **Make a course project your own.** Apply it to a different business area you know, add your own take, and write up what you did and learned.
+- **Show customer partnership.** Gather requirements, build to them, prove it with evaluations, collect feedback and make sure it is adopted. Internal customers count, and it does not have to be an AI project.
+- **Read what FDE means in each job ad.** It can mean a lab-employed engineer placed at a client, or any customer-facing applied AI engineer.
 
 ## Adding to this page
 

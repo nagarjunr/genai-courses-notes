@@ -4,6 +4,10 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 ## Index
 
+### The role
+
+- [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, and what job postings ask for.
+
 ### Agent fundamentals
 
 - [Tool calling](tool-calling.md): how a model asks your code to run a function, and how the result goes back.
@@ -16,6 +20,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 ### Choosing models
 
+- [Reading AI benchmarks: Artificial Analysis and METR](reading-ai-benchmarks.md): the Intelligence Index, the Pareto chart, and the METR time horizon, and how far to trust them.
 - [The LLM labs landscape](llm-labs-landscape.md): the main frontier (proprietary) and open-weight labs, their model families, and what the split means for choosing.
 - [Dense and Mixture of Experts models](dense-vs-moe-models.md): total vs active parameters, how the router picks experts, and when to choose dense or MoE.
 - [Quantization](quantization.md): storing weights in fewer bits, the size formula, and what you gain and lose.
@@ -48,7 +53,8 @@ What the course covers, by week. Ticked items have notes.
 
 ### Week 1: AI Engineer
 
-- [ ] The skills of an AI Architect and Forward Deployed Engineer (FDE), and the roadmap to get there
+- [x] The skills of an AI Architect and Forward Deployed Engineer (FDE), and the roadmap to get there
+  - [x] [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md)
 - [ ] Accelerating delivery with Claude Code and the Agentic Development Lifecycle (ADLC) while staying accountable
 - [x] Harness engineering: building agents with LangChain, Deep Agents and the Claude Agent SDK
   - [x] [Harness engineering](harness-engineering.md)
@@ -59,6 +65,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md)
   - [x] [Building your own harness, and reviewing it](building-your-own-harness.md)
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
+  - [x] [Reading AI benchmarks: Artificial Analysis and METR](reading-ai-benchmarks.md)
   - [x] [The LLM labs landscape](llm-labs-landscape.md)
   - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)
   - [x] [Quantization](quantization.md)

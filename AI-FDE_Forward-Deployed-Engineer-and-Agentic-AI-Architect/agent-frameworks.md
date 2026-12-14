@@ -11,6 +11,19 @@ Frameworks differ in how much of the harness they give you:
 - At the lightweight end they give you building blocks, and you assemble the loop.
 - At the other end they give you a complete harness with built-in tools, planning and conventions, and you configure it.
 
+## Which framework should I pick?
+
+A common question, and the lecturer's answer is that it is **not the most important problem in your project**. Data curation, evaluation, observability and security matter more. Pick the one your team already knows, because they mostly do the same things.
+
+What nearly all of them provide:
+
+- **Tool calling**, so you do not write the JSON, the `if` statement and the loop each time.
+- **An agent loop**, for example `Runner.run` in the OpenAI Agents SDK.
+- **Structured outputs**, so replies conform to a format.
+- **MCP support**, an easy way to use tools written by someone else.
+
+Heavier, batteries-included frameworks add more out of the box: built-in tools, guardrails, observability, sandboxing and human in the loop. The lecturer personally prefers the lightweight end, but sees real benefits at the heavy end. The LangChain family (`create_agent`, LangGraph, Deep Agents) appeared most often in the job postings he reviewed, which is why the course focuses on it. See [What is an FDE?](fde-role-and-roadmap.md).
+
 ## The spectrum
 
 The list below comes from the course. It places each framework from lightweight to opinionated, from left to right.

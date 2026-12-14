@@ -21,6 +21,26 @@ The last three parts, tools, loop and goal, are the **harness**. So the same def
 
 The harness is everything around the model that lets it accomplish a more complex goal than a single reply could.
 
+### How the definition evolved
+
+"Agent" has had many definitions, and people joke that it can mean almost anything. Three that matter:
+
+| When | Source | Definition | Comment |
+| --- | --- | --- | --- |
+| Early | OpenAI (Sam Altman) | AI systems that can do work for you independently. | Easy to grasp but hand-wavy. It describes products such as a browser agent that searches for restaurants on your behalf. |
+| Early 2025 | Anthropic, Hugging Face and others | Systems where **an LLM controls the workflow**. | Tighter. Instead of code that says "do A, then B, then C", you ask the LLM which of A, B or C to do next. |
+| Late 2025 onward | Where the industry converged | **An LLM with tools in a loop to achieve a goal.** | The definition used in this course. |
+
+"An LLM controls the workflow" is shorthand. An LLM only generates tokens. Our code reads those tokens and decides what to do. The phrase is fine as long as you know what it means.
+
+### Tools are not magic
+
+Tool use looks spooky until you see it is plain: the software tells the model "you have these tools, reply `use X` to use one", the model replies with the most likely tokens, and the **software** does the search or database query, then calls the model again.
+
+You can try it in any chat product. Tell it: "you have three special abilities, A, B and C. To use one, reply `use A`. Please use all three." It replies `use A, use B, use C`. Those are just the most likely next tokens. Hook those words up to real functions and the model is "using tools" purely by generating tokens.
+
+That software, the scaffolding that drives the repeated model calls and connects the model to its tools, is the **harness**. See [Harness engineering](harness-engineering.md).
+
 ## The big picture
 
 Strip away the hype and an agent is made of four parts. The user and the model never talk to each other directly. Ordinary software, the **harness**, sits in the middle and does the work:
