@@ -23,6 +23,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Tool calling
 - The agent loop
 - Harness engineering
+- Ready-made harnesses (Claude Agent SDK, Deep Agents)
 - The spectrum of agent frameworks
 - Building an agent with LangChain create_agent
 - Decision models (Jev)
@@ -52,6 +53,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── tool-calling.md
 │   ├── agent-loop.md
 │   ├── harness-engineering.md
+│   ├── claude-agent-sdk-and-deep-agents.md
 │   ├── agent-frameworks.md
 │   ├── langchain-create-agent.md
 │   ├── jev-decision-models.md

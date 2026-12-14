@@ -10,6 +10,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [The agent loop](agent-loop.md): the big picture (user, harness, LLM, tools), tool calling in a loop, the message history as memory, and a worked maze example.
 - [Harness engineering](harness-engineering.md): from prompt to context to harness engineering, the seven parts of an agent harness, and self-improvement.
 - [The spectrum of agent frameworks](agent-frameworks.md): from direct LLM calls to batteries-included harnesses, and how to choose.
+- [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 
 ### Choosing models
@@ -53,6 +54,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [The agent loop](agent-loop.md)
   - [x] [The spectrum of agent frameworks](agent-frameworks.md)
   - [x] [Building an agent with LangChain create_agent](langchain-create-agent.md)
+  - [x] [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md)
 - [ ] Choosing between frontier, open-source and local LLMs on intelligence, speed, token cost and privacy
   - [x] [The LLM labs landscape](llm-labs-landscape.md)
   - [x] [Dense and Mixture of Experts models](dense-vs-moe-models.md)

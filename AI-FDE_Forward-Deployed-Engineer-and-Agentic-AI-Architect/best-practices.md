@@ -38,6 +38,12 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 - **Pick a framework and extend it.** Decide how much harness to build versus reuse. Frameworks that give you the loop, to-do list, file tools and sub-agents save work, and you spend your effort on tools and configuration.
 - **Give a bigger goal, then the means.** To go from one task to a queue of work, add tools to find its own work and information, a to-do list, fresh-context sub-agents, retries, and a human handoff for unsure cases.
 - **Close information gaps with tools.** If an agent keeps failing certain cases because it lacks some document (such as a manual), give it a tool to read it.
+- **Ask whether it should be an agent at all.** If the prompt spells out a fixed step-by-step recipe, write a loop in code and call the model per item. Use autonomy where judgment across items is needed, such as spotting a customer who repeats similar claims.
+- **Give the agent a workspace.** Lay out a folder with inputs, reference documents, limits and an output directory. Let a ready-made harness supply the file tools.
+- **Give each unit of work a fresh context.** A main agent keeps the task list and hands each item to a sub-agent that reports back briefly. Have the main agent write a handover note for people.
+- **Set a spending cap on every agent run.** For example `max_budget_usd`. Agent runs make many calls.
+- **Control ambient settings.** Switch off auto-loaded memory files and default MCP servers so results are repeatable.
+- **Score the output, not the summary.** Compare the decision files with known handler answers. Start with a tiny dataset to keep cost down.
 - **Stay the leader.** Agents execute and humans steer: you approve where judgment matters and you own the outcome.
 - **Aim for incremental self-improvement.** Let the agent review what went wrong and update its own instructions. Treat recursive self-improvement as an idea to watch, not something to rely on yet.
 

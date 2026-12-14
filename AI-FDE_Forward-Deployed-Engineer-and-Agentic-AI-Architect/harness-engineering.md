@@ -182,7 +182,7 @@ flowchart LR
 
 - **Provider support:** the LangChain options work with any model. The Claude Agent SDK is designed, tested and optimized for Anthropic models, though it can be used with others, as Claude Code can.
 - **Trade-off:** on the left you code a lot and configure a little. On the right you configure mostly, with a little engineering still needed.
-- **In the course:** the labs try Deep Agents and the Claude Agent SDK. The product itself goes more to the left, extending `create_agent` with its own harness.
+- **In the course:** the labs try Deep Agents and the Claude Agent SDK (see [Ready-made harnesses](claude-agent-sdk-and-deep-agents.md)). The product itself goes more to the left, extending `create_agent` with its own harness.
 
 ## Common pitfalls
 

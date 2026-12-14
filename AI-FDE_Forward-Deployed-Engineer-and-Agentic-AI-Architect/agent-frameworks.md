@@ -46,7 +46,7 @@ Read it left to right. The mark on the line is the position, and the names stack
 - **LangChain Deep Agents** is built on `create_agent`, which is built on LangGraph. It brings a to-do list tool, a file system tool and sub-agent handling out of the box, so you configure rather than code them.
 - **Claude Agent SDK** lets code drive the same agent that runs in Claude Code, with its tools and permission framework, instead of using the command line. It is designed for Anthropic models, though it can use others. The other frameworks here are provider-agnostic.
 
-For how this choice looks to a harness engineer, see [Harness engineering](harness-engineering.md#build-or-buy-pick-a-framework-and-extend-it).
+Configuration examples are in [Ready-made harnesses](claude-agent-sdk-and-deep-agents.md). For how this choice looks to a harness engineer, see [Harness engineering](harness-engineering.md#build-or-buy-pick-a-framework-and-extend-it).
 
 ## Choosing a point on the line
 
