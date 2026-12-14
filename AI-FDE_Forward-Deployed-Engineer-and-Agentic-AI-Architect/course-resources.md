@@ -1,8 +1,8 @@
 # Course Resources and Further Reading
 
-A map of the links on the course's resource page, grouped by the note they support. Use it to find the original source for a topic, or the official docs when a note says "check the docs".
+A map of the links on the course's resource page, by week and day. Use it to find the original source for a topic, or the official docs when a note says "check the docs".
 
-Source: the course resources post at `edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/`. The page is organised by day. Here the links are regrouped by topic, and only Week 1 is listed in detail because those are the notes written so far. Weeks 2 and 3 are summarised at the end.
+Source: the course resources post at `edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/`. The page is organised by day. Links are listed by day for each week, with a Note column that points to the matching note once one exists.
 
 ## Course material
 
@@ -28,55 +28,69 @@ Source: the course resources post at `edwarddonner.com/2026/10/14/ai-fde-the-for
 
 See [Token pricing and unit economics](token-pricing-and-unit-economics.md) and [OpenRouter and choosing your provider](openrouter-providers.md).
 
-## Week 1 reading, by topic
+## Week 1 links
 
-### The FDE role and agents
+All Week 1 links, by lecture day. The Note column is empty where there is no note yet.
+
+### Day 1: Path to FDE
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| Building Effective Agents (Anthropic) | https://www.anthropic.com/engineering/building-effective-agents | [The agent loop](agent-loop.md) |
-| LangChain agents docs | https://docs.langchain.com/oss/python/langchain/agents | [`create_agent`](langchain-create-agent.md) |
-| Structured outputs on OpenRouter | https://openrouter.ai/docs/guides/features/structured-outputs | [OpenRouter](openrouter-providers.md) |
-| Prompt caching on OpenRouter | https://openrouter.ai/docs/guides/best-practices/prompt-caching | [Token pricing](token-pricing-and-unit-economics.md) |
-| OpenRouter privacy settings and terms | https://openrouter.ai/settings/privacy, https://openrouter.ai/terms | [OpenRouter](openrouter-providers.md) |
+| Maze exercise site | https://maze.edwarddonner.com | [The agent loop](agent-loop.md) |
+| OpenRouter and API keys | https://openrouter.ai, https://openrouter.ai/settings/keys | [OpenRouter](openrouter-providers.md) |
+| OpenRouter privacy settings | https://openrouter.ai/settings/privacy |  |
+| OpenRouter free-model limits | https://openrouter.ai/docs/api_reference/limits |  |
 
-### Benchmarks
+### Day 2: Frontier LLMs and agents
 
 | Topic | Link | Note |
 | --- | --- | --- |
 | Artificial Analysis | https://artificialanalysis.ai | [Reading AI benchmarks](reading-ai-benchmarks.md) |
 | METR time horizons | https://metr.org/time-horizons | [Reading AI benchmarks](reading-ai-benchmarks.md) |
-| The Jev model on OpenRouter | https://openrouter.ai/typesafe/jev-1.13 | [Jev decision models](jev-decision-models.md) |
+| Building Effective Agents (Anthropic) | https://www.anthropic.com/engineering/building-effective-agents | [The agent loop](agent-loop.md) |
+| LangChain agents docs | https://docs.langchain.com/oss/python/langchain/agents | [`create_agent`](langchain-create-agent.md) |
+| Structured outputs on OpenRouter | https://openrouter.ai/docs/guides/features/structured-outputs |  |
+| Prompt caching on OpenRouter | https://openrouter.ai/docs/guides/best-practices/prompt-caching |  |
+| Jev model page | https://openrouter.ai/typesafe/jev-1.13 | [Jev decision models](jev-decision-models.md) |
+| Jev video | https://www.youtube.com/watch?v=kWtheXMA_mE | [Jev decision models](jev-decision-models.md) |
+| OpenRouter terms | https://openrouter.ai/terms |  |
+| Parameters video playlist | https://www.youtube.com/playlist?list=PLWHe-9GP9SMMdl6SLaovUQF2abiLGbMjs | [Dense and MoE](dense-vs-moe-models.md) |
 
-### Coding agents and the ADLC
+### Day 3: Coding agents and the ADLC
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| Karpathy posts on coding with agents | https://x.com/karpathy/status/1886192184808149383, https://x.com/karpathy/status/2004607146781278521 | [Be the boss](coding-agents-be-the-boss.md) |
-| OpenCode and OpenCode Zen | https://opencode.ai, https://opencode.ai/zen | [Be the boss](coding-agents-be-the-boss.md) |
-| Pi (another coding agent) | https://pi.dev | [Be the boss](coding-agents-be-the-boss.md) |
-| Claude Code docs: memory, permission modes, MCP | https://code.claude.com/docs/en/memory, `/permission-modes`, `/mcp` | [Be the boss](coding-agents-be-the-boss.md), [MCP and skills](mcp-and-skills.md) |
+| Karpathy post 1 | https://x.com/karpathy/status/1886192184808149383 | [Be the boss](coding-agents-be-the-boss.md) |
+| Karpathy post 2 | https://x.com/karpathy/status/2004607146781278521 | [Be the boss](coding-agents-be-the-boss.md) |
+| OpenCode and OpenCode Zen | https://opencode.ai, https://opencode.ai/zen |  |
+| OpenCode setup video | https://www.youtube.com/watch?v=Ef5zPm7U7So |  |
+| Pi (another coding agent) | https://pi.dev |  |
+| Claude Code memory docs | https://code.claude.com/docs/en/memory | [Be the boss](coding-agents-be-the-boss.md) |
+| Claude Code permission modes | https://code.claude.com/docs/en/permission-modes | [Be the boss](coding-agents-be-the-boss.md) |
+| Claude Code MCP docs | https://code.claude.com/docs/en/mcp | [MCP and skills](mcp-and-skills.md) |
 | `AGENTS.md` convention | https://agents.md | [Be the boss](coding-agents-be-the-boss.md) |
-| Model Context Protocol | https://modelcontextprotocol.io | [MCP and skills](mcp-and-skills.md) |
 | Playwright MCP | https://github.com/microsoft/playwright-mcp | [MCP and skills](mcp-and-skills.md) |
-| GitHub Spec Kit (spec-driven development) | https://github.com/github/spec-kit | [ADLC and the project brief](adlc-and-the-project-brief.md) |
-| Course ADLC video | https://www.youtube.com/watch?v=ut-ZwrpPb0U | [ADLC and the project brief](adlc-and-the-project-brief.md) |
-| Bench repo | https://github.com/ed-donner/bench | not covered |
+| Model Context Protocol | https://modelcontextprotocol.io | [MCP and skills](mcp-and-skills.md) |
+| ADLC video | https://www.youtube.com/watch?v=ut-ZwrpPb0U | [ADLC and the project brief](adlc-and-the-project-brief.md) |
+| GitHub Spec Kit | https://github.com/github/spec-kit | [ADLC and the project brief](adlc-and-the-project-brief.md) |
+| Bench repo | https://github.com/ed-donner/bench |  |
 
-### Open-weight models, local running and providers
+### Day 4: Open-source, local, token cost
 
 | Topic | Link | Note |
 | --- | --- | --- |
 | Parameters video playlist | https://www.youtube.com/playlist?list=PLWHe-9GP9SMMdl6SLaovUQF2abiLGbMjs | [Dense and MoE](dense-vs-moe-models.md) |
-| Ollama, LM Studio | https://ollama.com, https://lmstudio.ai | [Running LLMs locally](running-llms-locally.md) |
+| Ollama | https://ollama.com | [Running LLMs locally](running-llms-locally.md) |
+| LM Studio | https://lmstudio.ai | [Running LLMs locally](running-llms-locally.md) |
 | vLLM | https://docs.vllm.ai | [Inference server options](inference-server-options.md) |
 | llmfit (will a model fit my machine?) | https://github.com/AlexsJones/llmfit | [Running LLMs locally](running-llms-locally.md) |
 | Runpod (rented GPUs) | https://www.runpod.io | [Inference server options](inference-server-options.md) |
 | OpenRouter provider selection | https://openrouter.ai/docs/guides/routing/provider-selection | [OpenRouter](openrouter-providers.md) |
+| OpenRouter FAQ | https://openrouter.ai/docs/faq |  |
 | OpenRouter bring your own key | https://openrouter.ai/docs/guides/overview/auth/byok | [OpenRouter](openrouter-providers.md) |
-| Bedrock data protection | https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html | not covered |
+| Bedrock data protection | https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html |  |
 
-### Harness engineering
+### Day 5: Harness engineering
 
 | Topic | Link | Note |
 | --- | --- | --- |
@@ -86,7 +100,8 @@ See [Token pricing and unit economics](token-pricing-and-unit-economics.md) and 
 | The anatomy of an agent harness (LangChain) | https://www.langchain.com/blog/the-anatomy-of-an-agent-harness | [Harness engineering](harness-engineering.md) |
 | Claude Agent SDK | https://code.claude.com/docs/en/agent-sdk/overview | [Ready-made harnesses](claude-agent-sdk-and-deep-agents.md) |
 | Deep Agents | https://docs.langchain.com/oss/python/deepagents/overview | [Ready-made harnesses](claude-agent-sdk-and-deep-agents.md) |
-| LangGraph recursion limit | https://docs.langchain.com/oss/python/langgraph/graph-api#recursion-limit | not covered |
+| Anthropic API keys | https://platform.claude.com/settings/keys |  |
+| LangGraph recursion limit | https://docs.langchain.com/oss/python/langgraph/graph-api#recursion-limit |  |
 
 ## Weeks 2 and 3 links
 
