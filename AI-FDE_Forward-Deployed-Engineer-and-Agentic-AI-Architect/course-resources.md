@@ -169,6 +169,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | EU AI Act | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |  |
 | AgentCore overview | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html |  |
 | AWS IAM introduction | https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html |  |
+| Fly.io accident forgiveness | https://fly.io/blog/accident-forgiveness/ |  |
 | Reasoning models do not say what they think | https://www.anthropic.com/research/reasoning-models-dont-say-think |  |
 | Is my data used for training? (Claude privacy) | https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training |  |
 | Entering sensitive data into Claude chats | https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations |  |
