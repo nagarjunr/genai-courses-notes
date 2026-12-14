@@ -40,6 +40,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 ### Quick reference
 
 - [Best practices for an AI FDE or architect](best-practices.md): one checklist of practical rules from all the notes, by topic, including how to evaluate and compare models.
+- [Week 1 summary sheet (PDF)](FDE+Week+1+Summary+Sheet.pdf): the course's own one-page cheat sheet, saved unchanged.
 
 ## Course roadmap
 
