@@ -105,68 +105,113 @@ All Week 1 links, by lecture day. The Note column is empty where there is no not
 
 ## Weeks 2 and 3 links
 
-No notes yet. The Note column stays empty and gets filled in as each lecture is added. Branches follow the same `weekXdayY-start` and `-end` pattern.
+No notes yet. The Note column stays empty and gets filled in as each lecture is added. Setup-only links (sign-ups, installs, pricing pages, free tiers) are left out.
 
-### Week 2: Become an AI architect
+## Week 2: Become an AI architect
+
+### Day 1: Architecture, evals and observability
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| Langfuse Cloud and pricing | https://cloud.langfuse.com, https://langfuse.com/pricing |  |
 | Langfuse with LangChain tracing | https://langfuse.com/integrations/frameworks/langchain |  |
 | Langfuse experiments via SDK | https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk |  |
 | Precision and recall | https://en.wikipedia.org/wiki/Precision_and_recall |  |
 | Cohen's kappa | https://en.wikipedia.org/wiki/Cohen%27s_kappa |  |
-| Agentic RAG, MCP and memory videos | https://www.youtube.com/watch?v=KdKqMfs-8gs, https://www.youtube.com/watch?v=UmGLirGbKTk, https://www.youtube.com/watch?v=XeEzJM1qOL4 |  |
+
+### Day 2: Agentic RAG, MCP and memory
+
+| Topic | Link | Note |
+| --- | --- | --- |
+| Videos | https://www.youtube.com/watch?v=KdKqMfs-8gs, https://www.youtube.com/watch?v=UmGLirGbKTk, https://www.youtube.com/watch?v=XeEzJM1qOL4 |  |
 | MCP architecture | https://modelcontextprotocol.io/docs/learn/architecture |  |
 | Qdrant MCP server | https://github.com/qdrant/mcp-server-qdrant |  |
 | LangChain MCP | https://docs.langchain.com/oss/python/langchain/mcp |  |
-| Context7, Glama MCP directory, A2A | https://context7.com, https://glama.ai/mcp/servers, https://a2a-protocol.org |  |
-| LangGraph overview, graph API, persistence, interrupts, time travel | https://docs.langchain.com/oss/python/langgraph/overview, graph-api, persistence, interrupts, use-time-travel |  |
-| Supabase and its MCP guide | https://supabase.com, https://supabase.com/docs/guides/getting-started/mcp |  |
+| Context7 (docs for coding agents) | https://context7.com |  |
+| Glama MCP server directory | https://glama.ai/mcp/servers |  |
+| A2A (agent-to-agent protocol) | https://a2a-protocol.org |  |
+
+### Day 3: Durable state and human in the loop
+
+| Topic | Link | Note |
+| --- | --- | --- |
+| LangGraph overview, graph API, persistence, interrupts, time travel | https://docs.langchain.com/oss/python/langgraph/overview, https://docs.langchain.com/oss/python/langgraph/graph-api, https://docs.langchain.com/oss/python/langgraph/persistence, https://docs.langchain.com/oss/python/langgraph/interrupts, https://docs.langchain.com/oss/python/langgraph/use-time-travel |  |
+| Supabase MCP guide | https://supabase.com/docs/guides/getting-started/mcp |  |
+
+### Day 4: Agent teams, swarms and fleet
+
+| Topic | Link | Note |
+| --- | --- | --- |
 | Claude Code agent teams | https://code.claude.com/docs/en/agent-teams |  |
 | Kimi Agent Swarm | https://www.kimi.com/blog/agent-swarm |  |
 | LangSmith Fleet | https://www.langchain.com/langsmith/fleet |  |
 | Langfuse scores via SDK | https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk |  |
+
+### Day 5: Self-improvement and RSI
+
+| Topic | Link | Note |
+| --- | --- | --- |
 | Karpathy autoresearch | https://github.com/karpathy/autoresearch |  |
-| Supabase auth | https://supabase.com/docs/guides/auth, https://supabase.com/docs/guides/auth/passwords |  |
+| Supabase auth | https://supabase.com/docs/guides/auth |  |
 | HumanInTheLoopMiddleware | https://docs.langchain.com/oss/python/langchain/human-in-the-loop |  |
 | Langfuse sessions | https://langfuse.com/docs/observability/features/sessions |  |
 | Self-Taught Optimizer paper | https://arxiv.org/abs/2310.02304 |  |
 | scikit-learn cross-validation | https://scikit-learn.org/stable/modules/cross_validation.html |  |
 
-### Week 3: Become an AI FDE
+## Week 3: Become an AI FDE
+
+### Day 1: AI solutions architect
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| AWS advanced sign-up (simplified sign-up will not work) | https://signin.aws.amazon.com/signup?request_type=register |  |
 | LangChain agent development lifecycle | https://langchain.com/blog/the-agent-development-lifecycle |  |
 | Microsoft Foundry agent lifecycle | https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle |  |
 | RICE prioritisation | https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/ |  |
 | EU AI Act | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |  |
 | AgentCore overview | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html |  |
-| AWS root MFA and CLI install | https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html, https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html |  |
-| AWS free-tier plans and IAM | https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html |  |
-| Render free tier, Fly.io accident forgiveness | https://render.com/docs/free, https://fly.io/blog/accident-forgiveness/ |  |
+| AWS IAM introduction | https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html |  |
 | Reasoning models do not say what they think | https://www.anthropic.com/research/reasoning-models-dont-say-think |  |
-| Is my data used for training? (Claude privacy) | https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training, https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations |  |
+| Is my data used for training? (Claude privacy) | https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training |  |
+| Entering sensitive data into Claude chats | https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations |  |
+
+### Day 2: Security, guardrails and API gateways
+
+| Topic | Link | Note |
+| --- | --- | --- |
 | The lethal trifecta | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ |  |
-| GitHub MCP and Supabase MCP vulnerabilities | https://invariantlabs.ai/blog/mcp-github-vulnerability, https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/ |  |
-| AgentCore Gateway, Policy, Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html |  |
+| GitHub MCP vulnerability | https://invariantlabs.ai/blog/mcp-github-vulnerability |  |
+| Supabase MCP and the lethal trifecta | https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/ |  |
+| AgentCore Gateway, Policy and Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html |  |
 | Lambda function URLs | https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html |  |
-| LiteLLM proxy, OpenAPI, Mangum | https://docs.litellm.ai/docs/simple_proxy, https://www.openapis.org, https://mangum.fastapiexpert.com |  |
+| LiteLLM proxy | https://docs.litellm.ai/docs/simple_proxy |  |
+| OpenAPI | https://www.openapis.org |  |
+| Mangum (ASGI on Lambda) | https://mangum.fastapiexpert.com |  |
 | LangChain custom middleware hooks | https://docs.langchain.com/oss/python/langchain/middleware/custom |  |
-| Cedar policy syntax and natural-language policy | https://docs.cedarpolicy.com/policies/syntax-policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html |  |
+| Cedar policy syntax | https://docs.cedarpolicy.com/policies/syntax-policy.html |  |
+| AgentCore natural-language policy | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html |  |
 | Air gap (NIST glossary) | https://csrc.nist.gov/glossary/term/air_gap |  |
+
+### Day 3: Enterprise context layer and integrations
+
+| Topic | Link | Note |
+| --- | --- | --- |
 | Enterprise context layer (Atlan) | https://atlan.com/know/what-is-the-enterprise-context-layer/ |  |
-| Gartner MDM note (registration required) | https://www.gartner.com/doc/reprints?id=00ThR00000GzkBEUAZ&ct=260921&st=sb |  |
 | AgentCore Memory and built-in strategies | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-strategies.html |  |
-| Mem0 and the MCP knowledge-graph memory server | https://github.com/mem0ai/mem0, https://github.com/modelcontextprotocol/servers/tree/main/src/memory |  |
+| Mem0 | https://github.com/mem0ai/mem0 |  |
+| MCP knowledge-graph memory server | https://github.com/modelcontextprotocol/servers/tree/main/src/memory |  |
 | Lambda function URL auth | https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html |  |
+
+### Day 4: Production deployment
+
+| Topic | Link | Note |
+| --- | --- | --- |
 | AgentCore Runtime docs | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html |  |
 | AgentCore CLI and quickstart | https://github.com/aws/agentcore-cli, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html |  |
-| CDK bootstrapping | https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html |  |
-| Copilot graph diagram and source | https://claude.ai/artifact/BrpwPKxuDwHSevJNUt4tJA, https://github.com/ed-donner/undercover/blob/week3day5-end/agent/copilot/graph.py |  |
-| AWS Resource Explorer | https://docs.aws.amazon.com/resource-explorer/latest/userguide/welcome.html |  |
+
+### Day 5: Capstone
+
+| Topic | Link | Note |
+| --- | --- | --- |
+| Copilot graph source | https://github.com/ed-donner/undercover/blob/week3day5-end/agent/copilot/graph.py |  |
 
 ## Common pitfalls
 
