@@ -108,6 +108,34 @@ agent = create_deep_agent(
 | `backend=FilesystemBackend(root_dir=DESK, virtual_mode=True)` | Gives the agent access to the claims desk as its file system. |
 | `model=llm` | Any model through the OpenAI-compatible interface. Here, a cheap model on [OpenRouter](openrouter-providers.md) with low reasoning effort. |
 
+## Running it and reading the result
+
+Both harnesses are run the same way: **iterate over what the agent streams back and print each step**, so you can see which tools it uses.
+
+- **Claude Agent SDK:** `query(prompt=..., options=...)` behaves like a generator, so you write `async for message in query(...)`. Treat it as a normal `for` loop that happens to be async. The final message holds the result and the cost.
+- **Deep Agents:** call `agent.stream(...)` with the user message (here "Please work the queue.") and a limit on how many agent steps it may take (the lecture used 200). Each item it yields tells you which part of the agent produced an update, and you print it.
+- **Printing is optional.** The lecture's helper that describes each tool call only makes the output readable. The loop is the essential part.
+
+While it runs, you can watch the `decisions/` folder fill up as sub-agents finish, then the handover note appear. A visible file system makes the agent easy to monitor.
+
+### What the lecture's runs showed
+
+| | Claude Agent SDK | Deep Agents |
+| --- | --- | --- |
+| Model | Claude Sonnet 5.5 | DeepSeek V4.1 Flash through OpenRouter |
+| Score on 5 claims | 5 of 5 | 5 of 5 |
+| Cost | about 40 cents | just under 4 cents |
+| Handover note | Decisions, items to escalate to a person, and extra observations | A results table and more detail, with some items flagged |
+
+- **Value beyond a loop.** In the handover note the agent flagged that one declined claim would probably lead to a complaint. A plain Python loop would not have produced that. This is the payoff of giving the agent the whole queue.
+- **Not perfectly reliable.** Over six or seven runs the Claude agent scored 5 of 5 every time but once, when it scored 4 of 5. Much of the rest of the course is about making agents more reliable. With only five claims one run proves little, as in [comparing models](comparing-models-pareto-plots.md).
+- **Little engineering for a lot of result.** The lecturer's point: configuring an options object and running the harness did the whole job. That is what a ready-made harness is for.
+- **Names matter a little.** The Deep Agents prompt says "to-do list" and the Claude one says "task list", to match each tool's name. A model would probably cope with either, but being precise is free.
+
+### Experiments the lecture suggests
+
+Different models (smaller or larger), higher or lower reasoning effort, the full 20 claims, tighter prompts, a cheaper or free model, and removing the sub-agent to see how doing everything in one context affects reliability.
+
 ## Side by side
 
 | | Claude Agent SDK | Deep Agents |

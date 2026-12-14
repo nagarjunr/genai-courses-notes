@@ -43,6 +43,10 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 - **Give each unit of work a fresh context.** A main agent keeps the task list and hands each item to a sub-agent that reports back briefly. Have the main agent write a handover note for people.
 - **Set a spending cap on every agent run.** For example `max_budget_usd`. Agent runs make many calls.
 - **Control ambient settings.** Switch off auto-loaded memory files and default MCP servers so results are repeatable.
+- **Make the agent's work visible.** Stream and print each tool call, and have it write results to files you can watch, so you can see what it is doing and where it stalls.
+- **Expect the agent to add value, and verify it.** A whole-queue agent can raise insights a fixed loop would miss, such as a decision likely to cause a complaint. It is also not perfectly reliable (one run in seven slipped from 5 to 4 correct), so measure repeatedly.
+- **Try a cheap model inside a good harness.** The same job cost about 40 cents on a frontier model and under 4 cents on a cheap one, with the same score on five claims. Test whether a cheaper model is enough once the harness does the heavy lifting.
+- **Test the sub-agent choice.** Remove the sub-agent and compare reliability to see what fresh contexts are buying you.
 - **Score the output, not the summary.** Compare the decision files with known handler answers. Start with a tiny dataset to keep cost down.
 - **Stay the leader.** Agents execute and humans steer: you approve where judgment matters and you own the outcome.
 - **Aim for incremental self-improvement.** Let the agent review what went wrong and update its own instructions. Treat recursive self-improvement as an idea to watch, not something to rely on yet.
