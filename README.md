@@ -22,6 +22,7 @@ Instructor: Edward Donner
 One concept per note, written to stand alone. Start with the [index](AI-FDE_Forward-Deployed-Engineer-and-Agentic-AI-Architect/README.md). So far:
 - Tool calling
 - The agent loop
+- Harness engineering
 - The spectrum of agent frameworks
 - Building an agent with LangChain create_agent
 - Decision models (Jev)
@@ -50,6 +51,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── README.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
+│   ├── harness-engineering.md
 │   ├── agent-frameworks.md
 │   ├── langchain-create-agent.md
 │   ├── jev-decision-models.md

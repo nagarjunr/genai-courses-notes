@@ -188,3 +188,4 @@ What the example teaches:
 ## Related
 
 - [Tool calling](tool-calling.md): the single round trip this loop repeats.
+- [Harness engineering](harness-engineering.md): the wider discipline of building the harness around agents.

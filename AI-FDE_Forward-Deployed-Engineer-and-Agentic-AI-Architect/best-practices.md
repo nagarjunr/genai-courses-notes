@@ -17,7 +17,7 @@ flowchart TD
 
 ## 1. Designing an agent
 
-Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Building an agent with LangChain create_agent](langchain-create-agent.md).
+Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Building an agent with LangChain create_agent](langchain-create-agent.md), [Harness engineering](harness-engineering.md).
 
 - **Put controls in the harness.** Every tool call passes through it, so it is the place for limits, checks and logging.
 - **Always set a step limit.** It stops the agent looping forever and burning cost. Add a retry for empty replies.
@@ -29,6 +29,14 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 - **Check results, not the final message.** If the useful output is a side effect (a stored record), verify that. Clear shared stores between runs.
 - **Budget for steps.** Each step is a full model call carrying the whole history, so long runs get slower and costlier. Cost is roughly the number of steps.
 - **Expect smaller models to be less reliable.** They may call a tool when they should answer, or pass bad arguments.
+- **Turn every agent mistake into a harness change.** Do not just correct the one output. Add a check, a tool limit or an instruction so that mistake cannot happen again.
+- **Think beyond the prompt.** Design all seven parts of the harness: context, workflow, state, sub-agents, permissions, observability and self-improvement.
+- **Build checks into the workflow.** For example, run an automatic check after every agent turn, or have a second agent review the first one's work.
+- **Keep state outside the model.** Store what must survive a restart in the repo or another durable place, not only in the conversation.
+- **Set permissions and sandboxes.** Decide what the agent may do alone and where it must ask a human, and run it where a mistake cannot go far.
+- **Make the agent observable.** Keep traces and evaluations so you can show that it achieves the business task, not just assume it.
+- **Stay the leader.** Agents execute and humans steer: you approve where judgment matters and you own the outcome.
+- **Aim for incremental self-improvement.** Let the agent review what went wrong and update its own instructions. Treat recursive self-improvement as an idea to watch, not something to rely on yet.
 
 ## 2. Choosing the approach
 

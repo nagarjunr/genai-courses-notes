@@ -69,5 +69,6 @@ A reasonable habit is to learn the lightweight end first. Once you have written 
 
 ## Related
 
+- [Harness engineering](harness-engineering.md): what a full harness contains and why it matters.
 - [The agent loop](agent-loop.md): the harness that every framework on this spectrum provides in some form.
 - [Tool calling](tool-calling.md): the mechanism underneath all of them.
