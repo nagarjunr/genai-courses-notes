@@ -22,6 +22,7 @@ Instructor: Edward Donner
 One concept per note, written to stand alone. Start with the [index](AI-FDE_Forward-Deployed-Engineer-and-Agentic-AI-Architect/README.md). So far:
 - What is an FDE? The role and the roadmap
 - Reading AI benchmarks (Artificial Analysis, METR)
+- Working with coding agents, MCP and skills, the ADLC, hardening a repo
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -55,6 +56,10 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── README.md
 │   ├── fde-role-and-roadmap.md
 │   ├── reading-ai-benchmarks.md
+│   ├── coding-agents-be-the-boss.md
+│   ├── mcp-and-skills.md
+│   ├── adlc-and-the-project-brief.md
+│   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
 │   ├── harness-engineering.md

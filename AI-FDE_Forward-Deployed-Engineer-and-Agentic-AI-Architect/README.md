@@ -8,6 +8,13 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, and what job postings ask for.
 
+### Coding agents and the ADLC
+
+- [Working with coding agents: be the boss](coding-agents-be-the-boss.md): accountability, `AGENTS.md`, progressive disclosure, permission modes and working habits.
+- [MCP and skills](mcp-and-skills.md): plugging in other people's tools, connecting Playwright, and skills.
+- [The ADLC and the project brief](adlc-and-the-project-brief.md): the two meanings of ADLC, the three Hs, and the set of brief documents.
+- [Hardening a repo with automatic checks](hardening-a-repo.md): formatters, linters, type checks, coverage and commit hooks.
+
 ### Agent fundamentals
 
 - [Tool calling](tool-calling.md): how a model asks your code to run a function, and how the result goes back.
@@ -55,7 +62,11 @@ What the course covers, by week. Ticked items have notes.
 
 - [x] The skills of an AI Architect and Forward Deployed Engineer (FDE), and the roadmap to get there
   - [x] [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md)
-- [ ] Accelerating delivery with Claude Code and the Agentic Development Lifecycle (ADLC) while staying accountable
+- [x] Accelerating delivery with Claude Code and the Agentic Development Lifecycle (ADLC) while staying accountable
+  - [x] [Working with coding agents: be the boss](coding-agents-be-the-boss.md)
+  - [x] [MCP and skills](mcp-and-skills.md)
+  - [x] [The ADLC and the project brief](adlc-and-the-project-brief.md)
+  - [x] [Hardening a repo with automatic checks](hardening-a-repo.md)
 - [x] Harness engineering: building agents with LangChain, Deep Agents and the Claude Agent SDK
   - [x] [Harness engineering](harness-engineering.md)
   - [x] [Tool calling](tool-calling.md)

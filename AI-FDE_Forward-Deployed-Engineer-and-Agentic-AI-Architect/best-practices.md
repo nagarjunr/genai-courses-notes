@@ -152,8 +152,18 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 
 ## 8. Building with a coding agent
 
-Source: [Building your own harness, and reviewing it](building-your-own-harness.md).
+Source: [Building your own harness, and reviewing it](building-your-own-harness.md), [Working with coding agents](coding-agents-be-the-boss.md), [MCP and skills](mcp-and-skills.md), [The ADLC](adlc-and-the-project-brief.md), [Hardening a repo](hardening-a-repo.md).
 
+- **Be the boss of the coding agent.** You are accountable for what ships. Ask hard questions, demand evidence, check the sensitive lines. You do not have to read every line, and "that was Claude" is never an excuse.
+- **Do not get lazy after a few good runs.** Keep digging in.
+- **Keep `AGENTS.md` short and clear.** Say what to do more than what not to do, mark the key rules IMPORTANT, and link to detail files (progressive disclosure). Experiment and adjust.
+- **Use auto permission mode.** Manual mode causes decision fatigue. Keep bypass mode for sandboxes. Add allow and deny rules in `settings.json` for finer control.
+- **Plan in phases with success criteria,** commit often as checkpoints, and ask for a few approaches with pros and cons.
+- **Treat the repo as the memory.** Keep organized markdown records, committed so the team shares them.
+- **Add MCP servers or skills for abilities you do not want to write,** for example Playwright so the agent can test its own work.
+- **Harden the repo.** Enforce formatting, linting, type checks, unit tests with a coverage floor and end-to-end tests on every commit, and forbid skipping them.
+- **Know which ADLC is meant.** Building agents, or building software with agents. Use the three Hs: harness, hardening, humans.
+- **Write the brief for a non-technical reader,** including what is out of scope.
 - **Write the spec as intent.** Say why you are building it and what you want, and leave the how to the agent. Put it in a file such as `HARNESS.md`.
 - **Plan first, and review the plan.** Ask for a phased plan, read it, and consider asking another LLM to check it before building.
 - **Build in phases and let it test itself,** then try the result on a small real set of cases.

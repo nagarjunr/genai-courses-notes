@@ -127,6 +127,7 @@ flowchart LR
 
 - [Best practices for an AI FDE or architect](best-practices.md): the checklist, including the rules from this note.
 - [OpenRouter and choosing your provider](openrouter-providers.md): why the same model can cost different amounts.
+- [Working with coding agents](coding-agents-be-the-boss.md): `AGENTS.md`, progressive disclosure and permission modes.
 - [The agent loop](agent-loop.md): why every step resends the whole history.
 - [Quantization](quantization.md): another way to cut cost and speed up a model.
 - [Running LLMs on your own machine](running-llms-locally.md): running a model yourself instead of paying per token.
