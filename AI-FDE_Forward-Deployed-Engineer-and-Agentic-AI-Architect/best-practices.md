@@ -35,6 +35,9 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 - **Keep state outside the model.** Store what must survive a restart in the repo or another durable place, not only in the conversation.
 - **Set permissions and sandboxes.** Decide what the agent may do alone and where it must ask a human, and run it where a mistake cannot go far.
 - **Make the agent observable.** Keep traces and evaluations so you can show that it achieves the business task, not just assume it.
+- **Pick a framework and extend it.** Decide how much harness to build versus reuse. Frameworks that give you the loop, to-do list, file tools and sub-agents save work, and you spend your effort on tools and configuration.
+- **Give a bigger goal, then the means.** To go from one task to a queue of work, add tools to find its own work and information, a to-do list, fresh-context sub-agents, retries, and a human handoff for unsure cases.
+- **Close information gaps with tools.** If an agent keeps failing certain cases because it lacks some document (such as a manual), give it a tool to read it.
 - **Stay the leader.** Agents execute and humans steer: you approve where judgment matters and you own the outcome.
 - **Aim for incremental self-improvement.** Let the agent review what went wrong and update its own instructions. Treat recursive self-improvement as an idea to watch, not something to rely on yet.
 

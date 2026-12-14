@@ -41,6 +41,13 @@ Read it left to right. The mark on the line is the position, and the names stack
 | General-purpose frameworks | A ready agent loop: give it a model, tools and a prompt. | The tools and the prompt. |
 | LangChain Deep Agents, Claude Agent SDK | A full harness with built-in tools and planning. | Configuration, plus any custom tools. |
 
+### What the opinionated end adds
+
+- **LangChain Deep Agents** is built on `create_agent`, which is built on LangGraph. It brings a to-do list tool, a file system tool and sub-agent handling out of the box, so you configure rather than code them.
+- **Claude Agent SDK** lets code drive the same agent that runs in Claude Code, with its tools and permission framework, instead of using the command line. It is designed for Anthropic models, though it can use others. The other frameworks here are provider-agnostic.
+
+For how this choice looks to a harness engineer, see [Harness engineering](harness-engineering.md#build-or-buy-pick-a-framework-and-extend-it).
+
 ## Choosing a point on the line
 
 | Toward lightweight | Toward opinionated |
