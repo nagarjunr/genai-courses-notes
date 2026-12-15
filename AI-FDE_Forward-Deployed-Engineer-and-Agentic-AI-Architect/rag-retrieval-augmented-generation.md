@@ -29,8 +29,6 @@ flowchart TB
     class L green
     class S,C1,C2,C3 yellow
     class DB grey
-    style TOP fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style HOW fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
@@ -140,8 +138,6 @@ flowchart TB
     class V grey
     class B1,B2,B3 salmon
     MAIN ~~~ B
-    style MAIN fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style B fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
@@ -191,8 +187,6 @@ flowchart TB
     class S1,S2,S3 yellow
     class B1,B2,B3 grey
     MAIN ~~~ B
-    style MAIN fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style B fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
@@ -255,8 +249,6 @@ flowchart TB
     TR ~~~ AG
     class T1,T2,T3,T4 green
     class A1,A2,A3,A4 yellow
-    style TR fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style AG fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
@@ -313,9 +305,6 @@ flowchart TB
     FP --> FC
     class TP,GP,FP green
     class TC,GC,FC salmon
-    style T fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style G fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style F fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00

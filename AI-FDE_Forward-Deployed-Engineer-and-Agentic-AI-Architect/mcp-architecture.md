@@ -78,10 +78,7 @@ flowchart LR
     class C1,C2,C3 blue
     class S1,S2,S3 yellow
     class API grey
-    style PC fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style R1 fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style R2 fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
-    style H fill:#0b2c33,stroke:#1fd1a1,stroke-width:3px,color:#9fe8d0
+    style H stroke:#1fd1a1,stroke-width:3px
     classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
     classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
     classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
