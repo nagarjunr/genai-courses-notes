@@ -10,13 +10,32 @@ A user asks: "What is the price to fly from New York to London?"
 - **With RAG**, your software first searches your database for anything relevant. It then sends the LLM a message like: "The user asked this question. Here is some information from the database that might be relevant. Please answer." The LLM replays the price from that text, because that is the most likely continuation.
 
 ```mermaid
-flowchart LR
-    U["User question<br/>price NY to London?"] --> S["Retrieval step<br/>(semantic search)"]
-    DB[("Your data")] --> S
-    S -->|"relevant chunks (text)"| P["Prompt =<br/>question + chunks"]
-    U --> P
-    P --> L["LLM<br/>(autoregressive)"]
-    L --> A["Answer"]
+flowchart TB
+    subgraph TOP["Search for relevant context and add it to the prompt"]
+        direction LR
+        U["User question<br/>price NY to London?"] --> S["Retrieve context<br/>semantic search"]
+        S -->|"relevant chunks (text)"| L["LLM call<br/>question + chunks"]
+        U -.-> L
+        L --> A["LLM answer"]
+        DB[("Your data")] --> S
+    end
+    subgraph HOW["How semantic search works"]
+        direction LR
+        C1["1 Chunk<br/>split the documents into passages<br/>a few hundred words long"] --> C2["2 Embed<br/>an embedding model turns each chunk<br/>into a vector of numbers"] --> C3["3 Search<br/>embed the question and find the<br/>nearest chunks in a vector database"]
+    end
+    TOP ~~~ HOW
+    class U,A blue
+    class L green
+    class S,C1,C2,C3 yellow
+    class DB grey
+    style TOP fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style HOW fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
 ```
 
 There is no voodoo in the call to the LLM. You could paste the same prompt into ChatGPT by hand ("the ticket price is $699, now answer the question") and it would give the same kind of answer. All the cleverness is in the retrieval step.
@@ -99,11 +118,34 @@ Frameworks added many layers and abstractions around these (the lecturer singles
 Same idea, with an agentic flavour. The question goes to an **agent** instead of straight into a vector search, and the agent gets a **retrieve context tool** that does semantic search (text in, similar chunks out). It can call the tool many times and keeps going until it is ready to answer. That is all it is: simpler, more agentic, and it works well.
 
 ```mermaid
-flowchart LR
-    U["User question"] --> A["Agent"]
-    A --> R["Answer"]
-    A <-->|"tool calls,<br/>as many as needed"| T["Retrieve context<br/>(semantic search)"]
-    T --- V[("Vector database")]
+flowchart TB
+    subgraph MAIN["Agentic RAG"]
+        direction LR
+        U["User<br/>question"] --> A["Agent"]
+        A --> R["Answer"]
+        A <-->|"Tool"| T["Retrieve context<br/>semantic search"]
+        T --- V[("Vector database")]
+    end
+    subgraph B["The agent decides when to search and what to search for"]
+        direction TB
+        B1["Writes its own queries<br/>rephrases the question or splits it into several searches"]
+        B2["Searches as needed<br/>follows up on what it finds, or skips the search"]
+        B3["Checks the results<br/>searches again when the passages miss the point"]
+    end
+    class U,R blue
+    class A green
+    class T yellow
+    class V grey
+    class B1,B2,B3 salmon
+    MAIN ~~~ B
+    style MAIN fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style B fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
 ```
 
 The slide lists three things the agent does that traditional RAG could not:
@@ -125,13 +167,35 @@ It is common to go one step further and move the retrieval into a separate **res
 - It returns a **researched brief** to the main agent.
 
 ```mermaid
-flowchart LR
-    U["User question"] --> M["Main agent"]
-    M --> R["Answer"]
-    M <-->|"tool: do research"| RA["Research agent<br/>(sub-agent)"]
-    RA <-->|tools| S1["SQL query"]
-    RA <-->|tools| S2["Semantic search"]
-    RA <-->|tools| S3["Web search"]
+flowchart TB
+    subgraph MAIN["Agentic RAG with a sub-agent: a research agent searches several sources and reports back"]
+        direction LR
+        U["User<br/>question"] --> M["Agent"]
+        M --> R["Answer"]
+        M <-->|"Tool: do research"| RA["Research agent"]
+        RA <-->|"Tools"| S1["SQL query"]
+        RA <-->|"Tools"| S2["Semantic search"]
+        RA <-->|"Tools"| S3["Web search"]
+    end
+    subgraph B["Why use a research sub-agent"]
+        direction TB
+        B1["Many sources<br/>a database, a vector store and the web"]
+        B2["Context isolation<br/>only the findings come back to the main agent"]
+        B3["Deep research<br/>several research agents can work in parallel"]
+    end
+    class U,R blue
+    class M,RA green
+    class S1,S2,S3 yellow
+    class B1,B2,B3 grey
+    MAIN ~~~ B
+    style MAIN fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style B fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
 ```
 
 | Benefit | Why |
@@ -166,6 +230,36 @@ Start by curating a **test set**: golden questions paired with the chunks that s
 
 For RAG, **recall usually matters more than precision**, which is unusual (normally precision is the one you care about). The LLM does not mind a few irrelevant chunks, it just ignores them. It minds a lot if the relevant data never arrives.
 
+The course slide, as a picture:
+
+```mermaid
+flowchart LR
+    subgraph TR["Traditional RAG"]
+        direction TB
+        T1["Test set<br/>questions paired with the right chunks"]
+        T2["Precision<br/>how many retrieved chunks are relevant"]
+        T3["Recall<br/>how many relevant chunks were found"]
+        T4["Mean Reciprocal Rank (MRR)<br/>how high the first relevant chunk ranks"]
+    end
+    subgraph AG["Agentic RAG"]
+        direction TB
+        A1["Relevant memories retrieved<br/>whether the relevant facts came back"]
+        A2["The agent's searches<br/>what it searched for and how often"]
+        A3["Cost and latency<br/>each extra search adds tokens and time"]
+        A4["In the lab: found_fact<br/>on claims that need a fact"]
+    end
+    class T1,T2,T3,T4 green
+    class A1,A2,A3,A4 yellow
+    style TR fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style AG fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
+```
+
 ### Agentic RAG
 
 Simpler to state, harder to measure:
@@ -187,6 +281,45 @@ Three ways to give a model knowledge of your business:
 | Pros | Simple to build, fast, cheap, easy to evaluate | More powerful retrieval, more accurate, searches several sources | Learns a general skill, cheaper and faster at inference |
 | Cons | Searches only once, can miss the right context, hit and miss | Higher cost and latency, unpredictable output and cost, needs monitoring, harder to evaluate | Costly and slow to train, needs continual retraining |
 
+The course slide as a picture (green is a pro, red is a con):
+
+```mermaid
+flowchart LR
+    subgraph T["Traditional RAG: one search with the user's question"]
+        direction TB
+        TP["Simple to build<br/>Fast and cheap<br/>Easy to evaluate"]
+        TC["Searches only once<br/>Can miss the right context"]
+    end
+    subgraph G["Agentic RAG: the agent searches as often as it needs"]
+        direction TB
+        GP["More powerful retrieval<br/>More accurate results<br/>Searches several sources"]
+        GC["Higher cost<br/>Higher latency"]
+    end
+    subgraph F["Fine-tuning: train the model on your own examples"]
+        direction TB
+        FP["Learns a general skill<br/>Cheaper at inference<br/>Faster at inference"]
+        FC["Costly and slow to train<br/>Needs continual retraining"]
+    end
+    TP --> TC
+    GP --> GC
+    FP --> FC
+    class TP,GP,FP green
+    class TC,GC,FC salmon
+    style T fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style G fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    style F fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
+```
+
+Fine-tuning used to be common but is now rare. When an agentic harness learns from prior runs by adapting its memory, that can loosely be called "training".
+
+My own decision sketch of the lecturer's reasoning (my addition):
+
 ```mermaid
 flowchart TD
     Q["Need the model to know<br/>about your business"] --> F{"A set of facts<br/>to look up?"}
@@ -194,6 +327,16 @@ flowchart TD
     S -->|"yes"| T["Traditional RAG"]
     S -->|"no, several steps or sources"| A["Agentic RAG"]
     F -->|"no, a general skill to learn"| FT["Fine-tuning<br/>(rare today)"]
+    class Q blue
+    class T green
+    class A yellow
+    class FT salmon
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
 ```
 
 ### Why fine-tuning is now rare
