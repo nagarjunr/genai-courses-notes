@@ -30,12 +30,12 @@ flowchart TB
     class P2 yellow
     class P3 salmon
     class P4 blue
-    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
-    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
-    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
-    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
-    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
-    linkStyle default stroke:#5fa8b3,stroke-width:2px
+    classDef blue fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+    classDef green fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef yellow fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef salmon fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    classDef grey fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 The power of MCP is in its adoption.
@@ -78,13 +78,13 @@ flowchart LR
     class C1,C2,C3 blue
     class S1,S2,S3 yellow
     class API grey
-    style H stroke:#1fd1a1,stroke-width:3px
-    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
-    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
-    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
-    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
-    classDef grey fill:#6f8f9c,stroke:#4a6570,color:#ffffff
-    linkStyle default stroke:#5fa8b3,stroke-width:2px
+    style H stroke:#22c55e,stroke-width:3px
+    classDef blue fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+    classDef green fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef yellow fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef salmon fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    classDef grey fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 In the slide's words, the two operations are: (1) list your tools and their natural-language descriptions, (2) call a tool. A server answers only these two kinds of request:
@@ -175,10 +175,10 @@ flowchart TB
     class U2 yellow
     class U3 salmon
     class U4 grey
-    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
-    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
-    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
-    classDef grey fill:#eeeeee,stroke:#999999,color:#222222
+    classDef green fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef yellow fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef salmon fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    classDef grey fill:#f1f5f9,stroke:#64748b,color:#1e293b
 ```
 
 - **Integrations:** connect ChatGPT to Canva to draw diagrams, to Figma to answer questions about your designs or create one, or Claude Desktop to Notion to read and update your notes.

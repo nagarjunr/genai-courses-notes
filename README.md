@@ -45,6 +45,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - When to split into multiple agents
 - Evaluating agents: eval types, metric portfolio, confusion matrices
 - Observability with Langfuse
+- Agent memory: long-term memory with agentic RAG over MCP
 - MCP architecture: host, client, server, stdio and Streamable HTTP
 - RAG and agentic RAG: semantic search, a retrieve tool, research sub-agents, retrieval evals, fine-tuning
 - Best practices for an AI FDE or architect (one checklist)
@@ -91,6 +92,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── observability-with-langfuse.md
 │   ├── rag-retrieval-augmented-generation.md
 │   ├── mcp-architecture.md
+│   ├── agent-memory-with-agentic-rag-over-mcp.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md

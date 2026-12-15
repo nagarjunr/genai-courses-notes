@@ -21,11 +21,11 @@ flowchart LR
     class D green
     class E yellow
     class S salmon
-    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
-    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
-    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
-    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
-    linkStyle default stroke:#5fa8b3,stroke-width:2px
+    classDef blue fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+    classDef green fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef yellow fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef salmon fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 | Feature | What it holds |
@@ -60,11 +60,11 @@ flowchart LR
     class L,TK green
     class EV,RE yellow
     class R salmon
-    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
-    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
-    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
-    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
-    linkStyle default stroke:#5fa8b3,stroke-width:2px
+    classDef blue fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+    classDef green fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef yellow fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef salmon fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 The slide's example call has a run name (`Baseline`), `data=items`, `task=baseline_task`, `evaluators=[score_claim]`, `run_evaluators=[score_run]` and `max_concurrency=1`. It then prints `result.format()`. The lecturer built something similar by hand in his Core Track for comparing models, but here it comes built in.

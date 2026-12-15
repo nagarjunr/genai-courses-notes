@@ -83,6 +83,10 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Use remote MCP servers with OAuth** so the agent never sees your credentials.
 - **Vet an MCP server before use:** maintainer, GitHub stars, open issues and last update (my addition, from the lecture's advice to know how to check).
 - **Treat a local MCP server as third-party code.** It runs on your machine with your permissions, so check the source before running it (my addition).
+- **Start with one type of long-term memory.** Short-term is the conversation history. Add semantic, preference, summary or episodic stores only if they help the business problem, to avoid duplicates and searching the wrong store. See [Agent memory](agent-memory-with-agentic-rag-over-mcp.md).
+- **Give agents memory through tools,** often agentic RAG over an MCP server such as Qdrant, so business knowledge persists between conversations.
+- **Evaluate with read-only memory,** so a rerun cannot cheat from facts the agent stored earlier.
+- **Weigh memory's extra cost against the mistakes it removes.** In the lab it cost about 50% more per run but cut the cost of mistakes to zero.
 - **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
 - **Evaluate retrieval separately from the answer.** For traditional RAG, build a test set of questions with their right chunks and track recall (most important), precision and MRR. For agentic RAG track found facts, the searches made, cost and latency.
 - **Favour recall over precision in RAG.** The LLM ignores a few irrelevant chunks but cannot answer without the relevant one.
