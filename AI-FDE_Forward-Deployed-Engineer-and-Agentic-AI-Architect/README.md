@@ -33,6 +33,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, the confusion matrix with precision and recall, and UnderCover's cost-weighted 3x3 matrix.
 - [Observability with Langfuse](observability-with-langfuse.md): traces, datasets, experiments and scores, `run_experiment`, a worked payout-tool experiment, and showing the agent's log inside your product.
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): why production agents need runs that can stop and resume, what LangGraph is, and how it differs from `create_agent`.
+- [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md): the three parts, fixed and conditional edges, building a claim graph by hand, and what immutable state means.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -113,6 +114,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md)
 - [ ] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
   - [x] [Durable execution and LangGraph](durable-execution-and-langgraph.md) (introduction)
+  - [x] [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md)
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
 
 ### Week 3: AI FDE
