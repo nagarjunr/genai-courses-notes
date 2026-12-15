@@ -10,6 +10,7 @@ A user asks: "What is the price to fly from New York to London?"
 - **With RAG**, your software first searches your database for anything relevant. It then sends the LLM a message like: "The user asked this question. Here is some information from the database that might be relevant. Please answer." The LLM replays the price from that text, because that is the most likely continuation.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
 flowchart TB
     subgraph TOP["Search for relevant context and add it to the prompt"]
         direction LR
@@ -118,6 +119,7 @@ Frameworks added many layers and abstractions around these (the lecturer singles
 Same idea, with an agentic flavour. The question goes to an **agent** instead of straight into a vector search, and the agent gets a **retrieve context tool** that does semantic search (text in, similar chunks out). It can call the tool many times and keeps going until it is ready to answer. That is all it is: simpler, more agentic, and it works well.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
 flowchart TB
     subgraph MAIN["Agentic RAG"]
         direction LR
@@ -167,6 +169,7 @@ It is common to go one step further and move the retrieval into a separate **res
 - It returns a **researched brief** to the main agent.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
 flowchart TB
     subgraph MAIN["Agentic RAG with a sub-agent: a research agent searches several sources and reports back"]
         direction LR
@@ -233,7 +236,8 @@ For RAG, **recall usually matters more than precision**, which is unusual (norma
 The course slide, as a picture:
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart TB
     subgraph TR["Traditional RAG"]
         direction TB
         T1["Test set<br/>questions paired with the right chunks"]
@@ -248,6 +252,7 @@ flowchart LR
         A3["Cost and latency<br/>each extra search adds tokens and time"]
         A4["In the lab: found_fact<br/>on claims that need a fact"]
     end
+    TR ~~~ AG
     class T1,T2,T3,T4 green
     class A1,A2,A3,A4 yellow
     style TR fill:#0b2c33,stroke:#1c4a55,color:#9fe8d0
@@ -284,22 +289,25 @@ Three ways to give a model knowledge of your business:
 The course slide as a picture (green is a pro, red is a con):
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart TB
     subgraph T["Traditional RAG: one search with the user's question"]
-        direction TB
+        direction LR
         TP["Simple to build<br/>Fast and cheap<br/>Easy to evaluate"]
         TC["Searches only once<br/>Can miss the right context"]
     end
     subgraph G["Agentic RAG: the agent searches as often as it needs"]
-        direction TB
+        direction LR
         GP["More powerful retrieval<br/>More accurate results<br/>Searches several sources"]
         GC["Higher cost<br/>Higher latency"]
     end
     subgraph F["Fine-tuning: train the model on your own examples"]
-        direction TB
+        direction LR
         FP["Learns a general skill<br/>Cheaper at inference<br/>Faster at inference"]
         FC["Costly and slow to train<br/>Needs continual retraining"]
     end
+    T ~~~ G
+    G ~~~ F
     TP --> TC
     GP --> GC
     FP --> FC
@@ -321,7 +329,8 @@ Fine-tuning used to be common but is now rare. When an agentic harness learns fr
 My own decision sketch of the lecturer's reasoning (my addition):
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart LR
     Q["Need the model to know<br/>about your business"] --> F{"A set of facts<br/>to look up?"}
     F -->|"yes"| S{"One search enough?"}
     S -->|"yes"| T["Traditional RAG"]

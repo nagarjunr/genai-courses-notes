@@ -14,13 +14,17 @@ The **Model Context Protocol** is an open standard for connecting AI application
 The course slide, as a picture:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
 flowchart TB
     T["Reprise: Model Context Protocol<br/>an open standard for connecting AI applications to tools and data"]
     P1["A standard way to use someone else's tool<br/>the USB-C port for AI applications"]
     P2["A standard way to share your tool with someone else<br/>like making an API, but without needing an API"]
     P3["Tools, resources and prompts<br/>what a server can offer, and tools are by far the most used"]
     P4["An open standard<br/>launched by Anthropic in 2024 and given to the Linux Foundation in 2025"]
-    T --> P1 --> P2 --> P3 --> P4
+    T --> P1
+    T --> P2
+    P1 ~~~ P3
+    P2 ~~~ P4
     class T blue
     class P1 green
     class P2 yellow
@@ -49,6 +53,7 @@ The terms are easy to mix up, because in everyday speech "host" means a computer
 Why a client is needed: you cannot simply import a server's tools into your host. They may be written in another language, started in a way you do not know, or run somewhere else. The client handles launching or reaching the server and speaking the protocol.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
 flowchart LR
     subgraph PC["Your computer"]
         subgraph H["Host: Claude Code or your own agent"]
