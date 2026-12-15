@@ -149,13 +149,24 @@ Instead of just counting errors, each cell gets a **penalty score**: how much th
 A wrongful payment above $1,500 costs more than a wrongful decline, because the penalty is the amount paid. That is very unlikely here, since the agent is meant to refer anything over $1,000, and it is penalised very heavily when it happens.
 
 ```mermaid
-flowchart TD
-    D["Agent decision vs handler decision"] --> Right{"Same?"}
-    Right -->|Yes| Z["Penalty $0<br/>or difference if the amount is wrong"]
-    Right -->|No| W{"What did the agent do?"}
-    W -->|"Declined something that should be<br/>approved or referred"| P1["Wrongful decline: $1,500"]
-    W -->|"Approved something that should be<br/>declined or referred"| P2["Wrongful payment: amount paid"]
-    W -->|"Referred something it could<br/>have decided"| P3["Needless referral: $50"]
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart LR
+    D["Agent decision vs<br/>handler decision"] --> Right{"Same?"}
+    Right -->|Yes| Z["Penalty $0<br/>or the difference if<br/>the amount is wrong"]
+    Right -->|No| W{"What did the<br/>agent do?"}
+    W -->|"Declined something that should<br/>be approved or referred"| P1["Wrongful decline<br/>$1,500"]
+    W -->|"Approved something that should<br/>be declined or referred"| P2["Wrongful payment<br/>the amount paid"]
+    W -->|"Referred something it<br/>could have decided"| P3["Needless referral<br/>$50"]
+    class D blue
+    class Z green
+    class P1 salmon
+    class P2 salmon
+    class P3 yellow
+    classDef blue fill:#0e86a8,stroke:#0a5f78,color:#ffffff
+    classDef green fill:#1fd1a1,stroke:#12997a,color:#06241c
+    classDef yellow fill:#ffc455,stroke:#c99020,color:#2b1d00
+    classDef salmon fill:#f2735a,stroke:#b9472f,color:#ffffff
+    linkStyle default stroke:#5fa8b3,stroke-width:2px
 ```
 
 The average penalty per case is the **business metric**. A score of zero means everything went well, and the model is dinged by the consequences of each error. This is how a false negative being worse than a false positive turns into a number.
