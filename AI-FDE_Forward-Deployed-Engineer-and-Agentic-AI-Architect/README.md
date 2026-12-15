@@ -29,6 +29,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): the agent for X, human-like agents, and plausible versus accurate output, and why to start from a measurable problem and run experiments.
 - [When to split into multiple agents](when-to-use-sub-agents.md): five reasons to use sub-agents, LLM as a judge, code versus agents, and what to prioritise.
+- [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, and the confusion matrix with precision and recall.
 
 ### Choosing models
 
@@ -99,6 +100,7 @@ What the course covers, by week. Ticked items have notes.
 - [ ] Evals and observability in Langfuse to drive architecture decisions and measure business outcomes
   - [x] [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
   - [x] [When to split into multiple agents](when-to-use-sub-agents.md)
+  - [x] [Evaluating agents](evaluating-agents.md)
 - [ ] Long-term memory for agents with agentic RAG over MCP, using vector datastores
 - [ ] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement

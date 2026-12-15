@@ -142,7 +142,7 @@ Source: [Token pricing and unit economics](token-pricing-and-unit-economics.md).
 
 ## 7. Evaluating and comparing models
 
-Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md), [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md). Evals are covered in depth in Week 2 of the course.
+Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md), [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md), [Evaluating agents](evaluating-agents.md).
 
 - **Start from the business and non-functional requirements.** Sit with the customer and learn the budget, latency limit and data constraints first. Apply candidates to their problem and do not decide from public benchmarks alone.
 - **Compare per task.** Divide cost and time by the number of cases before comparing runs.
@@ -152,7 +152,7 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Run about 20 repeated sets before a final conclusion.** One run of 20 cases is only a first look.
 
 - **Compare accuracy, cost and speed side by side, on a real task.** This is how you choose a model with a customer. A model that wins on one axis often loses on another.
-- **Know the baseline.** If 12 of 20 cases are "approve", a model that always says "approve" scores 60%. Anything at or below the baseline is useless. Check the class mix before judging a score. Accuracy alone can mislead, and later lectures cover confusion matrices.
+- **Know the baseline.** If 12 of 20 cases are "approve", a model that always says "approve" scores 60%. Anything at or below the baseline is useless. Check the class mix before judging a score. Accuracy alone can mislead, so use a confusion matrix (see below).
 - **Test only answerable cases.** Leave out cases where the model is never given the needed information, because they measure a data gap, not the model. Handle those separately.
 - **Score the whole outcome, not just the label.** In the course test, a model could pick the right decision but the wrong payout (for example 16 right decisions but only 14 with the right amount). Use the stricter score as the headline.
 - **Do not assume price or reputation predicts quality.** In the course run, the priciest model (Kimi K3, 11 cents for 20 calls) did no better than cheaper ones, and DeepSeek V4.1 Flash got more right for less. The strongest-sounding model is not necessarily best on your task.
@@ -163,6 +163,13 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Keep testing new candidates.** Browse the popular and cheap models on the router for ones that get most answers right at a low price.
 - **Tighten the input for smaller models.** Shorter, on-point inputs matter less for input cost than for quality: smaller models do better with more signal and less noise. In the course, the policy text shrank from 1,369 to 808 words and the prompt from 2,694 to 1,055 tokens by splitting the policy into sections and sending only the ones relevant to each case, with a leaner claim record.
 - **Use a coding assistant to tighten prompts.** The lecture suggests asking one to help make a prompt much shorter, then re-testing to confirm quality held.
+- **Prefer direct measurement for evals.** Compare with a curated golden set, or measure a real outcome such as replies, revenue or profit. Use an LLM judge or a human where code cannot score the output.
+- **Give an LLM judge a rubric with scored examples.** List the dimensions, and show what a 1, 2, 3, 4 and 5 look like for each, so scores are repeatable.
+- **Let the judge verify, not just opine.** Give it tools to check cited sources against the report, or ask it to confirm the output matches a golden answer when wording can differ.
+- **Track a portfolio of metrics.** Pair agent-level metrics you can move directly with business metrics such as profit or alpha. A business metric alone is noisy and has outside causes such as seasonality.
+- **For yes/no decisions, report the confusion matrix.** Count false positives and false negatives separately, and report precision (of the yeses, how many were right) and recall (of the real yeses, how many you found).
+- **Ask the business which error costs more,** then evaluate both and prompt the agent to lean that way on borderline cases. For claims, a wrongly rejected valid claim often does more damage (reputation, appeals) than an occasional wrong approval.
+- **Redraw the matrix instead of memorising precision versus recall.** Precision runs along the predicted-yes column. Recall runs along the actual-yes row.
 
 ## 8. Building with a coding agent
 

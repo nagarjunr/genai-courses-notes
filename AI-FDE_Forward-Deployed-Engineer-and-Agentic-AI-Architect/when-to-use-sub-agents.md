@@ -37,7 +37,7 @@ An evaluator agent works well because:
 - It can use a **rubric**: a framework to score against, covering dimensions such as tone, accuracy and whether the citations match the claims.
 - It can be a **different LLM** from the main agent. The lecturer's example was a main agent on one lab's model and a judge from another lab's, to get diversity of training and an independent second check. The model names he used were illustrative, not a recommendation.
 
-Evaluations are covered further in the next lectures.
+Evaluations are covered in [Evaluating agents](evaluating-agents.md).
 
 ## Agents are not always the answer
 

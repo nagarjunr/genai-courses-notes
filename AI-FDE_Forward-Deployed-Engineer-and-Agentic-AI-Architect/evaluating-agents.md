@@ -1,0 +1,155 @@
+# Evaluating Agents: Three Kinds of Eval, a Metric Portfolio and the Confusion Matrix
+
+An **eval** checks whether an agent's output is good. This note covers the three ways to check it, why you need a portfolio of metrics instead of one, and the confusion matrix with precision and recall for yes/no decisions. It builds on [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md) (plausible is not accurate) and [When to split into multiple agents](when-to-use-sub-agents.md) (the LLM as a judge).
+
+## Three ways to check an agent's output
+
+```mermaid
+flowchart TD
+    E["Agent output"] --> D["1. Direct measurement<br/>code or real-world outcome"]
+    E --> J["2. LLM as a judge<br/>another agent scores it"]
+    E --> H["3. Human grader"]
+    D --> D1["Compare with golden truth<br/>in a curated test set"]
+    D --> D2["Measure a real outcome<br/>replies, revenue, profit"]
+    J --> J1["Score against a rubric"]
+    J --> J2["Verify claims with tools"]
+    J --> J3["Check consistency with<br/>a golden answer"]
+```
+
+| Type | How it works | Strength |
+| --- | --- | --- |
+| **1. Direct measurement** | Use code to validate the result. Either compare against a curated test set with known right answers (the **golden truth**, as in the UnderCover claims data), or measure a **real-world outcome**, such as whether people open and reply to the agent's lead emails, or whether revenue rises. | Usually the very best kind of eval, because it needs no opinion. |
+| **2. LLM as a judge** | Another agent scores the first agent's output with a qualitative, nuanced assessment. | Handles natural language that code cannot score. |
+| **3. Human grader** | A person evaluates the agent's output. | Most trusted for nuance, but slow and costly. |
+
+### Making an LLM judge repeatable
+
+Try to make the judge as quantitative and repeatable as you can:
+
+- Give it **criteria and a rubric**: the exact dimensions to score.
+- For each dimension, give **specific examples** of what a 1, 2, 3, 4 and 5 look like. The more precise the rubric, the more repeatable and grounded the scores.
+
+A judge can do more than give an opinion. There are three flavors:
+
+| Flavor | What the judge does | Example |
+| --- | --- | --- |
+| **Opinion with a rubric** | Scores the output against criteria. | Quality of a report from 1 to 5 on several dimensions. |
+| **Verifier** | Uses tools to check the first agent's conclusions, autonomously. | A research agent cites sources. The judge opens the cited pages and confirms they support the report. |
+| **Consistency check against a golden answer** | Receives both the agent's output and a curated answer (from a human or a past success) and confirms they agree. | Natural language can use different words for the same meaning, so a string match fails. A judge can tell whether the two say the same thing. |
+
+## One metric is not enough: use a portfolio
+
+The best evals tie closely to the business problem. The closer to the commercial objective, the better you see whether the agent moves the needle. But the ideal business metric, such as revenue, is often **noisy**. Many factors drive revenue besides your agent, and some, like seasonality, you cannot control. Saying "revenue rose because of our agent" can be a stretch.
+
+So in practice you track a **portfolio of metrics**. Some sit close to the agent and respond directly when you change it. Others sit close to the business and tie only weakly to the agent. Together they show whether the agent is moving the business goal.
+
+```mermaid
+flowchart LR
+    subgraph Near["Close to the agent: easy to attribute"]
+        A1["Research quality<br/>LLM judge plus some human grading"]
+        A2["Do trades follow<br/>from the research?"]
+    end
+    subgraph Far["Close to the business: noisy but what matters"]
+        B1["Consistent profit"]
+        B2["Alpha: return given<br/>the risk taken"]
+    end
+    A1 --> A2 --> B1 --> B2
+```
+
+The lecturer's example is a financial services agent that does market research and equity trading. You measure research quality with an LLM judge and some human grading, and whether trading decisions follow from the research. These are close to the agent. But the business person wants consistent profit and **alpha**, meaning whether the portfolio does well for the amount of risk it takes. You report all of them and tie the agent-level numbers to the profit.
+
+There is an art and science to choosing the metrics. There is no single right answer.
+
+## The confusion matrix
+
+For any decision with a **yes or no** answer (approve this claim? does this person have COVID?), do not only count right versus wrong. Split the wrong answers into two kinds:
+
+- **False positive:** you said yes, and you were wrong. The person has no COVID, but you said they do.
+- **False negative:** you said no, and you were wrong. The person has COVID, but you said they do not.
+
+The **confusion matrix** is these four numbers in a grid. Rows are reality (the actual state). Columns are what the test or agent said (the prediction).
+
+| | **Predicted yes** | **Predicted no** |
+| --- | --- | --- |
+| **Actually yes** | **True positive (TP):** has COVID, test says COVID | **False negative (FN):** has COVID, test says no |
+| **Actually no** | **False positive (FP):** no COVID, test says COVID | **True negative (TN):** no COVID, test says no |
+
+Read each cell as "was it right?" then "what did it say?". A false negative *falsely* said negative.
+
+### Precision and recall
+
+| Metric | Formula | In plain English (COVID) | In plain English (claims) |
+| --- | --- | --- | --- |
+| **Precision** | TP / (TP + FP) | Of the people the test said have COVID, what proportion really do? | Of the claims the agent approved, what proportion should have been approved? |
+| **Recall** | TP / (TP + FN) | Of the people who really have COVID, what proportion did the test catch? | Of the claims that should have been approved, what proportion did the agent approve? |
+
+Worked numbers from the lecture:
+
+- 100 people test positive and 95 really have COVID: precision is 95%.
+- 100 people really have COVID and 90 test positive: recall is 90%. Ten have it but were missed.
+
+On the grid, precision divides TP by the **predicted yes column**. Recall divides TP by the **actually yes row**.
+
+```mermaid
+flowchart LR
+    P["Precision<br/>TP / (TP + FP)<br/>Look along the predicted yes column"]
+    R["Recall<br/>TP / (TP + FN)<br/>Look along the actually yes row"]
+```
+
+The lecturer's advice on remembering: you will not retain which is which, and that is normal. Redraw the confusion matrix each time. A memory hook is that precision is about *being precise* when you say yes: of those you flagged, how many were right. The lecture also suggests an exercise: say both definitions out loud for COVID tests, then for approving or rejecting a claim.
+
+## Why this matters: false positives and false negatives are not equal
+
+A business usually has **different tolerance** for each kind of error, and that should shape both your evals and your prompts. You evaluate both, and you tell the agent which way to lean on borderline cases: toward yes or toward no.
+
+For UnderCover (the course's insurance claims case), the position is:
+
+| Error | What it means | Cost |
+| --- | --- | --- |
+| **False positive** | Approve a claim that should have been rejected. | Loses money on that claim. |
+| **False negative** | Reject a claim that should have been approved. | Reputational damage and upset customers. An appeals process may later show the claim should have been accepted. |
+
+The lecturer says UnderCover **tolerates false positives more than false negatives**, and that this is common in business. It can feel backwards, since a wrongly approved claim costs money and a wrongly rejected one saves it. But the reputational damage from denying a valid claim is usually worse than paying the occasional bad claim, depending on how large the claim is. This links to the earlier point that rationale and outcomes such as appeal-overturn rates must be measured.
+
+```mermaid
+flowchart TD
+    Q["Borderline claim"] --> T{"Which error<br/>costs the business more?"}
+    T -->|"Wrong rejection<br/>reputation, appeals"| L["Prompt the agent to lean toward approving<br/>accept more false positives"]
+    T -->|"Wrong approval<br/>is the bigger cost"| M["Lean toward rejecting or referring<br/>accept more false negatives"]
+    L --> V["Evaluate both error types<br/>and report precision and recall"]
+    M --> V
+```
+
+## Common pitfalls
+
+- **Reporting only accuracy on a yes/no task.** A single "percent right" hides which kind of error you make. Report the confusion matrix, or precision and recall.
+- **Treating both errors as equal.** The costs are rarely equal. Agree with the business which error is worse before tuning prompts or thresholds.
+- **Assuming false positives are the worse error.** In the UnderCover case, wrongly rejecting a valid claim is the one that does the damage. Check for each business.
+- **Judging with a vague rubric.** Without criteria and examples for each score, an LLM judge's scores drift and cannot be compared across runs.
+- **Chasing only the business metric.** Revenue or profit is noisy and has outside causes. Pair it with agent-level metrics you can move directly.
+- **Using only agent-level metrics.** A high research-quality score does not mean the business gained. Keep the business metric in the portfolio.
+- **String-matching natural language against a golden answer.** Different wording can mean the same thing. Use a judge for consistency checks.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| **Eval** | A check of how good an agent's output is. |
+| **Golden truth / golden answer** | A curated, trusted right answer attached to an input, from a human or a past success. |
+| **LLM as a judge** | An agent that scores another agent's output, ideally with a rubric. |
+| **Rubric** | Criteria, dimensions and scored examples the judge uses. |
+| **Portfolio of metrics** | A set of metrics from agent-level to business-level, read together. |
+| **Alpha** | Return of a portfolio relative to the risk it takes. |
+| **Confusion matrix** | A 2x2 grid of true and false positives and negatives for a yes/no decision. |
+| **False positive** | Said yes, was wrong. |
+| **False negative** | Said no, was wrong. |
+| **Precision** | Of the yeses you gave, the proportion that were right. |
+| **Recall** | Of the real yeses, the proportion you found. |
+
+## Related
+
+- [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): plausible versus accurate, and measuring the business outcome.
+- [When to split into multiple agents](when-to-use-sub-agents.md): the independent evaluator as one reason to add an agent.
+- [Decision models (Jev)](jev-decision-models.md): confidence and accuracy by band for choice-style tasks.
+- [Reading AI benchmarks](reading-ai-benchmarks.md): public benchmarks, which are not a substitute for your own evals.
+- [Best practices](best-practices.md): the evals checklist.
