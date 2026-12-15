@@ -12,6 +12,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [Working with coding agents: be the boss](coding-agents-be-the-boss.md): accountability, `AGENTS.md`, progressive disclosure, permission modes and working habits.
 - [MCP and skills](mcp-and-skills.md): plugging in other people's tools, connecting Playwright, and skills.
+- [MCP architecture: host, client, server and transports](mcp-architecture.md): building your own agent on MCP, stdio versus Streamable HTTP, and why the tool descriptions matter.
 - [The ADLC and the project brief](adlc-and-the-project-brief.md): the two meanings of ADLC, the three Hs, and the set of brief documents.
 - [Hardening a repo with automatic checks](hardening-a-repo.md): formatters, linters, type checks, coverage and commit hooks.
 
@@ -105,6 +106,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Evaluating agents](evaluating-agents.md)
   - [x] [Observability with Langfuse](observability-with-langfuse.md)
 - [ ] Long-term memory for agents with agentic RAG over MCP, using vector datastores
+  - [x] [MCP architecture](mcp-architecture.md)
   - [x] [RAG and agentic RAG](rag-retrieval-augmented-generation.md)
 - [ ] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement

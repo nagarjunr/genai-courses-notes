@@ -77,6 +77,8 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Prefer agentic RAG to stacks of RAG tricks.** Give an agent a retrieve tool and let it rewrite queries, split them and search again, instead of adding query rewriting, re-ranking or graph layers. See [RAG and agentic RAG](rag-retrieval-augmented-generation.md).
 - **Add a research sub-agent only when evals improve.** It brings many sources, context isolation and parallel research, but start simple and measure first.
 - **Delegate to a sub-agent with a tool call.** Describe the sub-agent's job in the tool description. Use MCP for agents run by others (A2A is rarely needed yet).
+- **Know which MCP term is which.** The host is the AI application, the client is its code per server, the server is the tool bundle. Use stdio for local servers (the common case when building agents) and Streamable HTTP for remote ones. See [MCP architecture](mcp-architecture.md).
+- **Treat a local MCP server as third-party code.** It runs on your machine with your permissions, so check the source before running it (my addition).
 - **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
 - **Evaluate retrieval separately from the answer.** For traditional RAG, build a test set of questions with their right chunks and track recall (most important), precision and MRR. For agentic RAG track found facts, the searches made, cost and latency.
 - **Favour recall over precision in RAG.** The LLM ignores a few irrelevant chunks but cannot answer without the relevant one.

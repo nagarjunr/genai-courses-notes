@@ -62,6 +62,7 @@ For many common jobs, such as learning how to make a PowerPoint or a spreadsheet
 
 ## Related
 
+- [MCP architecture: host, client, server and transports](mcp-architecture.md): MCP in your own agent, and the two transports.
 - [Tool calling](tool-calling.md): writing your own tool.
 - [Working with coding agents](coding-agents-be-the-boss.md)
 - [Harness engineering](harness-engineering.md)
