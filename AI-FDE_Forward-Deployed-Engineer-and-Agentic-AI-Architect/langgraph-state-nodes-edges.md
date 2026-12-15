@@ -111,7 +111,7 @@ Nothing here is specific to LLMs. LangGraph is a framework for running **any wor
 
 ## A small correction: reducers
 
-"A node takes the old state and returns a new state" is not quite exact. When you define a state class you also tell LangGraph about a **reducer**: the rule for combining the changes a node returns with the current state. It is what applies one node's updates to the overall state. The slide puts it as: a reducer is a function that tells LangGraph how to combine a new state with the existing state (the end of the line is cut off in the image, so the last words are my reading). The lecture says this is explained next, so a fuller treatment will follow.
+"A node takes the old state and returns a new state" is not quite exact. When you define a state class you also tell LangGraph about a **reducer**: the rule for combining the changes a node returns with the current state. It is what applies one node's updates to the overall state. The slide puts it as: a reducer is a function that tells LangGraph how to combine a new state with the existing state (the end of the line is cut off in the image, so the last words are my reading). See [LangGraph state management: reducers, checkpoints and threads](langgraph-checkpoints-and-threads.md) for the full explanation.
 
 ## Common pitfalls
 
@@ -136,6 +136,7 @@ Nothing here is specific to LLMs. LangGraph is a framework for running **any wor
 
 ## Related
 
+- [LangGraph state management: reducers, checkpoints and threads](langgraph-checkpoints-and-threads.md): the next step.
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): why graphs and durable state matter.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): the wizard that builds a similar graph for you.
 - [The agent loop](agent-loop.md): the agent and tools loop that the `agent` and `tools` nodes implement.

@@ -34,6 +34,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Observability with Langfuse](observability-with-langfuse.md): traces, datasets, experiments and scores, `run_experiment`, a worked payout-tool experiment, and showing the agent's log inside your product.
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): why production agents need runs that can stop and resume, what LangGraph is, and how it differs from `create_agent`.
 - [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md): the three parts, fixed and conditional edges, building a claim graph by hand, and what immutable state means.
+- [LangGraph state management: reducers, checkpoints and threads](langgraph-checkpoints-and-threads.md): combining updates, super-steps, checkpoints, thread IDs, Postgres checkpointer, resuming after a crash, and never paying twice.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -115,6 +116,7 @@ What the course covers, by week. Ticked items have notes.
 - [ ] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
   - [x] [Durable execution and LangGraph](durable-execution-and-langgraph.md) (introduction)
   - [x] [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md)
+  - [x] [LangGraph state management](langgraph-checkpoints-and-threads.md)
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
 
 ### Week 3: AI FDE

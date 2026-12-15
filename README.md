@@ -46,6 +46,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Evaluating agents: eval types, metric portfolio, confusion matrices
 - Observability with Langfuse
 - LangGraph basics: state, nodes, edges
+- LangGraph state management: reducers, checkpoints, threads, never pay twice
 - Durable execution and LangGraph: stateful, long-running agents
 - Agent memory: long-term memory with agentic RAG over MCP
 - MCP architecture: host, client, server, stdio and Streamable HTTP
@@ -97,6 +98,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── agent-memory-with-agentic-rag-over-mcp.md
 │   ├── durable-execution-and-langgraph.md
 │   ├── langgraph-state-nodes-edges.md
+│   ├── langgraph-checkpoints-and-threads.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md

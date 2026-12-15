@@ -88,6 +88,8 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Evaluate with read-only memory,** so a rerun cannot cheat from facts the agent stored earlier.
 - **Weigh memory's extra cost against the mistakes it removes.** In the lab it cost about 50% more per run but cut the cost of mistakes to zero.
 - **Plan for long runs, failures and slow humans before production.** Agents are unreliable and unpredictable, so use a runtime with durable execution (LangGraph is built for it) rather than a bare loop. See [Durable execution and LangGraph](durable-execution-and-langgraph.md).
+- **Use one thread ID per unit of work** (such as a claim ID) and a production checkpointer such as Postgres, so every run resumes independently after a crash. See [LangGraph state management](langgraph-checkpoints-and-threads.md).
+- **Never pay twice.** After a crash the running step restarts, so give every action an idempotency key, check the system of record before acting, save state before moving on with `durability="sync"`, and test by killing a run and counting payments.
 - **Treat LangGraph state as immutable snapshots.** Nodes return changes rather than editing the state, which is what allows rewind and replay. See [LangGraph basics](langgraph-state-nodes-edges.md).
 - **Use `create_agent` until you need control.** Move to a hand-built `StateGraph` when you need explicit steps, routing, approval or payment nodes.
 - **Choose a framework for its core strength.** LangGraph's is durable, stateful workflows with human in the loop. Any framework can be made to do it by hand, with more effort and risk.
