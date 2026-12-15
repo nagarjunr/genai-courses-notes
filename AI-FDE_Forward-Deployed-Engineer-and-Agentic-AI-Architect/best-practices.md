@@ -142,7 +142,7 @@ Source: [Token pricing and unit economics](token-pricing-and-unit-economics.md).
 
 ## 7. Evaluating and comparing models
 
-Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md), [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md), [Evaluating agents](evaluating-agents.md).
+Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md), [OpenRouter and choosing your provider](openrouter-providers.md), [Token pricing and unit economics](token-pricing-and-unit-economics.md), [Evaluating agents](evaluating-agents.md), [Observability with Langfuse](observability-with-langfuse.md).
 
 - **Start from the business and non-functional requirements.** Sit with the customer and learn the budget, latency limit and data constraints first. Apply candidates to their problem and do not decide from public benchmarks alone.
 - **Compare per task.** Divide cost and time by the number of cases before comparing runs.
@@ -174,6 +174,12 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Pair the cost metric with the straight-through rate.** Otherwise an agent that escalates everything looks cheap and does no work.
 - **Use Cohen's kappa when one answer dominates.** Plain accuracy can look good for an agent that always says yes. Kappa scores chance-level as 0.
 - **Use a suite of metrics:** accuracy, kappa, cost of mistakes, straight-through rate, and precision and recall on the key decision.
+- **Trace every model and tool call from the start.** Record inputs, outputs, tokens, cost and time per unit of work (for example per claim), in a platform such as Langfuse or LangSmith.
+- **Keep datasets, experiments and scores together.** Store test inputs with the correct answers, run each agent version over them as a named experiment, and compare runs side by side.
+- **Score per item and per run.** Per-item evaluators (the cost penalty) and whole-run evaluators (average penalty, straight-through rate) answer different questions.
+- **Build a harder dataset when the agent aces the current one.** At full marks you cannot see an improvement.
+- **Surface the agent's log inside the product for power users.** Show the explanation and evaluations beside the business outcome, like an audit trail, so ops teams need not open the tracing tool. Treat how much to show as a business requirement.
+- **Keep keys out of sight and save your `.env`.** Delete any API key that appeared on screen, and save the file or the variables will not load.
 
 ## 8. Building with a coding agent
 
