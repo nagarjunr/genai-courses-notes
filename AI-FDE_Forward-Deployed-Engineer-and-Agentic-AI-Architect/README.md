@@ -12,7 +12,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [Working with coding agents: be the boss](coding-agents-be-the-boss.md): accountability, `AGENTS.md`, progressive disclosure, permission modes and working habits.
 - [MCP and skills](mcp-and-skills.md): plugging in other people's tools, connecting Playwright, and skills.
-- [MCP architecture: host, client, server and transports](mcp-architecture.md): building your own agent on MCP, stdio versus Streamable HTTP, and why the tool descriptions matter.
+- [MCP architecture: host, client, server and transports](mcp-architecture.md): building your own agent on MCP, stdio versus Streamable HTTP, why the tool descriptions matter, server parameters, uses, benefits and downsides.
 - [The ADLC and the project brief](adlc-and-the-project-brief.md): the two meanings of ADLC, the three Hs, and the set of brief documents.
 - [Hardening a repo with automatic checks](hardening-a-repo.md): formatters, linters, type checks, coverage and commit hooks.
 

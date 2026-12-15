@@ -78,6 +78,10 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Add a research sub-agent only when evals improve.** It brings many sources, context isolation and parallel research, but start simple and measure first.
 - **Delegate to a sub-agent with a tool call.** Describe the sub-agent's job in the tool description. Use MCP for agents run by others (A2A is rarely needed yet).
 - **Know which MCP term is which.** The host is the AI application, the client is its code per server, the server is the tool bundle. Use stdio for local servers (the common case when building agents) and Streamable HTTP for remote ones. See [MCP architecture](mcp-architecture.md).
+- **Do not use MCP for your own tools.** Use `@tool` with `create_agent`. MCP is for using or sharing someone else's tools.
+- **Mind MCP's context cost and risks.** Every tool definition uses context, and results can carry injected instructions, so connect only what you need and do a risk review before production. For plain information, a skill may be simpler.
+- **Use remote MCP servers with OAuth** so the agent never sees your credentials.
+- **Vet an MCP server before use:** maintainer, GitHub stars, open issues and last update (my addition, from the lecture's advice to know how to check).
 - **Treat a local MCP server as third-party code.** It runs on your machine with your permissions, so check the source before running it (my addition).
 - **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
 - **Evaluate retrieval separately from the answer.** For traditional RAG, build a test set of questions with their right chunks and track recall (most important), precision and MRR. For agentic RAG track found facts, the searches made, cost and latency.

@@ -124,10 +124,10 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | --- | --- | --- |
 | Videos | https://www.youtube.com/watch?v=KdKqMfs-8gs, https://www.youtube.com/watch?v=UmGLirGbKTk, https://www.youtube.com/watch?v=XeEzJM1qOL4 |  |
 | MCP architecture | https://modelcontextprotocol.io/docs/learn/architecture | [MCP architecture](mcp-architecture.md) |
-| Qdrant MCP server | https://github.com/qdrant/mcp-server-qdrant |  |
-| LangChain MCP | https://docs.langchain.com/oss/python/langchain/mcp |  |
-| Context7 (docs for coding agents) | https://context7.com |  |
-| Glama MCP server directory | https://glama.ai/mcp/servers |  |
+| Qdrant MCP server | https://github.com/qdrant/mcp-server-qdrant | [MCP architecture](mcp-architecture.md) |
+| LangChain MCP | https://docs.langchain.com/oss/python/langchain/mcp | [MCP architecture](mcp-architecture.md) |
+| Context7 (docs for coding agents) | https://context7.com | [MCP architecture](mcp-architecture.md) |
+| Glama MCP server directory | https://glama.ai/mcp/servers | [MCP architecture](mcp-architecture.md) |
 | A2A (agent-to-agent protocol) | https://a2a-protocol.org |  |
 
 ### Day 3: Durable state and human in the loop
