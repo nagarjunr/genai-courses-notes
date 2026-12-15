@@ -45,6 +45,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - When to split into multiple agents
 - Evaluating agents: eval types, metric portfolio, confusion matrices
 - Observability with Langfuse
+- RAG: retrieval-augmented generation, embeddings and semantic search
 - Best practices for an AI FDE or architect (one checklist)
 - Course resources and further reading (links by topic)
 
@@ -87,6 +88,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── when-to-use-sub-agents.md
 │   ├── evaluating-agents.md
 │   ├── observability-with-langfuse.md
+│   ├── rag-retrieval-augmented-generation.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md
