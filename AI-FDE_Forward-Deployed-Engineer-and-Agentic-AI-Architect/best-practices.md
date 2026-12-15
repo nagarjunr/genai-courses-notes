@@ -87,6 +87,8 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Give agents memory through tools,** often agentic RAG over an MCP server such as Qdrant, so business knowledge persists between conversations.
 - **Evaluate with read-only memory,** so a rerun cannot cheat from facts the agent stored earlier.
 - **Weigh memory's extra cost against the mistakes it removes.** In the lab it cost about 50% more per run but cut the cost of mistakes to zero.
+- **Plan for long runs, failures and slow humans before production.** Agents are unreliable and unpredictable, so use a runtime with durable execution (LangGraph is built for it) rather than a bare loop. See [Durable execution and LangGraph](durable-execution-and-langgraph.md).
+- **Choose a framework for its core strength.** LangGraph's is durable, stateful workflows with human in the loop. Any framework can be made to do it by hand, with more effort and risk.
 - **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
 - **Evaluate retrieval separately from the answer.** For traditional RAG, build a test set of questions with their right chunks and track recall (most important), precision and MRR. For agentic RAG track found facts, the searches made, cost and latency.
 - **Favour recall over precision in RAG.** The LLM ignores a few irrelevant chunks but cannot answer without the relevant one.

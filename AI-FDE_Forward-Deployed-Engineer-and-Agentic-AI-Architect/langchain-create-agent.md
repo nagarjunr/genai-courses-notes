@@ -20,7 +20,7 @@ flowchart LR
     F --> G["result with the full<br/>message history"]
 ```
 
-Behind the scenes `create_agent` builds a LangGraph graph. You do not need to know that to use it. LangGraph is covered separately in Week 2 of the course.
+Behind the scenes `create_agent` builds a LangGraph graph. You do not need to know that to use it. LangGraph is covered in [Durable execution and LangGraph](durable-execution-and-langgraph.md).
 
 ## A generic example: an order-support agent
 

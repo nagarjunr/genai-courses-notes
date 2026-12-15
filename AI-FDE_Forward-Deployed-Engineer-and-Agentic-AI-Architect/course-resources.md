@@ -134,7 +134,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| LangGraph overview, graph API, persistence, interrupts, time travel | https://docs.langchain.com/oss/python/langgraph/overview, https://docs.langchain.com/oss/python/langgraph/graph-api, https://docs.langchain.com/oss/python/langgraph/persistence, https://docs.langchain.com/oss/python/langgraph/interrupts, https://docs.langchain.com/oss/python/langgraph/use-time-travel |  |
+| LangGraph overview, graph API, persistence, interrupts, time travel | https://docs.langchain.com/oss/python/langgraph/overview, https://docs.langchain.com/oss/python/langgraph/graph-api, https://docs.langchain.com/oss/python/langgraph/persistence, https://docs.langchain.com/oss/python/langgraph/interrupts, https://docs.langchain.com/oss/python/langgraph/use-time-travel | [Durable execution and LangGraph](durable-execution-and-langgraph.md) |
 | Supabase MCP guide | https://supabase.com/docs/guides/getting-started/mcp |  |
 
 ### Day 4: Agent teams, swarms and fleet
