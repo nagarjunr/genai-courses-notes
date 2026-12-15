@@ -113,10 +113,10 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| Langfuse with LangChain tracing | https://langfuse.com/integrations/frameworks/langchain | [Note](observability-with-langfuse.md) |
-| Langfuse experiments via SDK | https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk | [Note](observability-with-langfuse.md) |
-| Precision and recall | https://en.wikipedia.org/wiki/Precision_and_recall | [Note](evaluating-agents.md) |
-| Cohen's kappa | https://en.wikipedia.org/wiki/Cohen%27s_kappa | [Note](evaluating-agents.md) |
+| Langfuse with LangChain tracing | https://langfuse.com/integrations/frameworks/langchain | [Observability with Langfuse](observability-with-langfuse.md) |
+| Langfuse experiments via SDK | https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk | [Observability with Langfuse](observability-with-langfuse.md) |
+| Precision and recall | https://en.wikipedia.org/wiki/Precision_and_recall | [Evaluating agents](evaluating-agents.md) |
+| Cohen's kappa | https://en.wikipedia.org/wiki/Cohen%27s_kappa | [Evaluating agents](evaluating-agents.md) |
 
 ### Day 2: Agentic RAG, MCP and memory
 
