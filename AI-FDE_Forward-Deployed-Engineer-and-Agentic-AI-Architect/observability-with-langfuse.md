@@ -140,5 +140,5 @@ flowchart LR
 - [Evaluating agents](evaluating-agents.md): the metrics the evaluators compute.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): why to run experiments before adding agents.
 - [When to split into multiple agents](when-to-use-sub-agents.md): evals and observability sit high in the priority list.
-- [The create_agent function in LangChain](langchain-create-agent.md): tools, `parse_docstring` and the agent loop.
+- [Building an Agent with LangChain create_agent](langchain-create-agent.md): tools, `parse_docstring` and the agent loop.
 - [Best practices](best-practices.md): the observability checklist.
