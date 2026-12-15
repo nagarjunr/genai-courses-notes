@@ -21,6 +21,8 @@ flowchart LR
 
 There is no voodoo in the call to the LLM. You could paste the same prompt into ChatGPT by hand ("the ticket price is $699, now answer the question") and it would give the same kind of answer. All the cleverness is in the retrieval step.
 
+The slide shows it as four boxes: user question, retrieve context (semantic search), LLM call, LLM answer. The semantic search box expands into three steps: **chunk**, **embed**, **search** (embed the question and find the nearest chunks in a vector database).
+
 ## The hard part: finding the relevant data
 
 A plain string search fails because people phrase things differently. "Cost to fly to Heathrow", "price of a ticket to the capital of England" and "how much is a flight to London" mean the same thing but share few words. Older fuzzy-search techniques were janky. RAG's breakthrough is **semantic search**: search by meaning.
@@ -40,7 +42,7 @@ Embedding models are trained so that text with a similar meaning lands at nearby
 
 ### Preparing the data (done ahead of time)
 
-1. **Chunk** your documents into pieces. Chunks can be small, medium or large.
+1. **Chunk** your documents into pieces. Chunks can be small, medium or large. The course slide suggests passages a few hundred words long.
 2. **Embed** each chunk: turn it into a vector.
 3. **Store** the vector together with its original text in a **vector database**.
 
@@ -79,7 +81,7 @@ sequenceDiagram
 
 ## Limitation of traditional RAG
 
-Traditional RAG is **one pass**: embed the question, look up, call the LLM once, return the answer. There is no loop and no chance to look again if the first lookup was poor. Agentic RAG removes that limit (covered in the next lecture).
+Traditional RAG is **one pass**: embed the question, look up, call the LLM once, return the answer. As the slide puts it, standard RAG searches once, with the user's question, before the model is called. There is no loop and no chance to look again if the first lookup was poor. Agentic RAG removes that limit (covered in the next lecture).
 
 ## Vocabulary
 
