@@ -29,7 +29,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): the agent for X, human-like agents, and plausible versus accurate output, and why to start from a measurable problem and run experiments.
 - [When to split into multiple agents](when-to-use-sub-agents.md): five reasons to use sub-agents, LLM as a judge, code versus agents, and what to prioritise.
-- [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, and the confusion matrix with precision and recall.
+- [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, the confusion matrix with precision and recall, and UnderCover's cost-weighted 3x3 matrix.
 
 ### Choosing models
 

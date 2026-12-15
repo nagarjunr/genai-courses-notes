@@ -170,6 +170,10 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **For yes/no decisions, report the confusion matrix.** Count false positives and false negatives separately, and report precision (of the yeses, how many were right) and recall (of the real yeses, how many you found).
 - **Ask the business which error costs more,** then evaluate both and prompt the agent to lean that way on borderline cases. For claims, a wrongly rejected valid claim often does more damage (reputation, appeals) than an occasional wrong approval.
 - **Redraw the matrix instead of memorising precision versus recall.** Precision runs along the predicted-yes column. Recall runs along the actual-yes row.
+- **Score multi-outcome decisions by cost.** Build the matrix of agent decision against correct decision, and get a penalty per kind of mistake from the business (for example $1,500 for a wrongful decline, the amount paid for a wrongful payment, $50 for a needless referral). Aim for the lowest average penalty.
+- **Pair the cost metric with the straight-through rate.** Otherwise an agent that escalates everything looks cheap and does no work.
+- **Use Cohen's kappa when one answer dominates.** Plain accuracy can look good for an agent that always says yes. Kappa scores chance-level as 0.
+- **Use a suite of metrics:** accuracy, kappa, cost of mistakes, straight-through rate, and precision and recall on the key decision.
 
 ## 8. Building with a coding agent
 

@@ -43,7 +43,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Comparing models: trade-offs, the Pareto frontier and plots
 - Three traps in designing agentic systems
 - When to split into multiple agents
-- Evaluating agents: eval types, metric portfolio, confusion matrix
+- Evaluating agents: eval types, metric portfolio, confusion matrices
 - Best practices for an AI FDE or architect (one checklist)
 - Course resources and further reading (links by topic)
 

@@ -1,6 +1,6 @@
 # Evaluating Agents: Three Kinds of Eval, a Metric Portfolio and the Confusion Matrix
 
-An **eval** checks whether an agent's output is good. This note covers the three ways to check it, why you need a portfolio of metrics instead of one, and the confusion matrix with precision and recall for yes/no decisions. It builds on [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md) (plausible is not accurate) and [When to split into multiple agents](when-to-use-sub-agents.md) (the LLM as a judge).
+An **eval** checks whether an agent's output is good. This note covers the three ways to check it, why you need a portfolio of metrics instead of one, and the confusion matrix with precision and recall for yes/no decisions, and how UnderCover scores a three-way decision by cost. It builds on [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md) (plausible is not accurate) and [When to split into multiple agents](when-to-use-sub-agents.md) (the LLM as a judge).
 
 ## Three ways to check an agent's output
 
@@ -127,6 +127,62 @@ flowchart TD
     M --> V
 ```
 
+## UnderCover's 3x3 matrix: score by cost
+
+UnderCover is not a plain yes/no problem. There are three possible decisions: **approve**, **decline** or **refer** (escalate to a human handler for further work). So the matrix is 3x3. Rows are what the human handler decided (the truth). Columns are what the agent decided. The diagonal is perfect agreement. Every other cell is a mistake.
+
+Instead of just counting errors, each cell gets a **penalty score**: how much that mistake costs the business. The numbers come from the business, not from the engineer.
+
+| Handler decided \ Agent decided | Approve | Decline | Refer |
+| --- | --- | --- | --- |
+| **Approve** | $0 | $1,500 (wrongful decline) | $50 (needless referral) |
+| **Decline** | Amount paid (wrongful payment) | $0 | $50 (needless referral) |
+| **Refer** | Amount paid (wrongful payment) | $1,500 (wrongful decline) | $0 |
+
+| Mistake | Penalty | Why |
+| --- | --- | --- |
+| **Right decision** | $0, or the difference when the amount is wrong | Nothing went wrong. |
+| **Wrongful decline** | $1,500 | Complaints and lost customers. The claim usually ends up paid after an appeals process, but the hassle costs the company about this much. This is the number the business supplied. |
+| **Wrongful payment** | The amount paid out | The loss that should not have happened. |
+| **Needless referral** | $50 | No customer is upset and no money is wrongly paid, but a handler's time is spent on a case the agent had enough information to decide. |
+
+A wrongful payment above $1,500 costs more than a wrongful decline, because the penalty is the amount paid. That is very unlikely here, since the agent is meant to refer anything over $1,000, and it is penalised very heavily when it happens.
+
+```mermaid
+flowchart TD
+    D["Agent decision vs handler decision"] --> Right{"Same?"}
+    Right -->|Yes| Z["Penalty $0<br/>or difference if the amount is wrong"]
+    Right -->|No| W{"What did the agent do?"}
+    W -->|"Declined something that should be<br/>approved or referred"| P1["Wrongful decline: $1,500"]
+    W -->|"Approved something that should be<br/>declined or referred"| P2["Wrongful payment: amount paid"]
+    W -->|"Referred something it could<br/>have decided"| P3["Needless referral: $50"]
+```
+
+The average penalty per case is the **business metric**. A score of zero means everything went well, and the model is dinged by the consequences of each error. This is how a false negative being worse than a false positive turns into a number.
+
+## A metric suite for UnderCover
+
+No single number is enough, so UnderCover uses a set:
+
+| Metric | What it measures | Watch out for |
+| --- | --- | --- |
+| **Accuracy** | How often the result matched the test data. | Easy to inflate by always saying yes. |
+| **Decision accuracy** | How often the decision alone was right. | Same. See below. |
+| **Cohen's kappa** | Accuracy rescaled so that doing as well as chance scores 0 and perfect scores 1. | Common in practice. Used in the lab. |
+| **Cost of mistakes** (average penalty) | The 3x3 matrix penalties averaged over cases. The real business metric, with 0 as the best. | Can be gamed by refusing to decide, see next row. |
+| **Straight-through rate** | How often the agent answered itself without referring to a handler. | Needed alongside the penalty. |
+| **Precision and recall on approvals** | Precision: of the claims the agent approved, the share that should have been. Recall: of the claims that should have been approved, the share the agent approved. | Treats approve against not-approve only. |
+
+### Why the straight-through rate is needed
+
+If the agent returned "refer" for every claim, its average penalty would be $50 per case. That might beat every other approach, so the penalty alone would call it a success. But the business would be unhappy because the agent is doing nothing and every case goes to a human. The straight-through rate catches this.
+
+### Decision accuracy in the confusion matrix
+
+Accuracy is the simple one-number version: the green diagonal (right answers) divided by the total of all cells. With three outcomes, the course collapses them to two: **approve** versus **not approve** (decline or refer). Then true positives plus true negatives, over all cases, is the decision accuracy. A 50% score means the approve-or-not decision was right half the time.
+
+The weakness is that a model that approves everything still scores well. The lecturer recalled about 56% on the course test data, but said it from memory, so check the figure in the lab. That is why Cohen's kappa rescales it: approving everything gets a kappa of 0, and a good kappa needs you to beat that baseline.
+
 ## Common pitfalls
 
 - **Reporting only accuracy on a yes/no task.** A single "percent right" hides which kind of error you make. Report the confusion matrix, or precision and recall.
@@ -135,6 +191,9 @@ flowchart TD
 - **Judging with a vague rubric.** Without criteria and examples for each score, an LLM judge's scores drift and cannot be compared across runs.
 - **Chasing only the business metric.** Revenue or profit is noisy and has outside causes. Pair it with agent-level metrics you can move directly.
 - **Using only agent-level metrics.** A high research-quality score does not mean the business gained. Keep the business metric in the portfolio.
+- **Counting all mistakes the same in a multi-outcome task.** Where there are more than two decisions, ask the business for a cost per kind of error and score by cost.
+- **Optimising the average penalty alone.** An agent that refers everything gets a low, steady penalty and no value. Always pair it with the straight-through rate.
+- **Trusting accuracy when one answer dominates.** Always saying yes can look decent. Compare with the always-yes baseline, or use Cohen's kappa.
 - **String-matching natural language against a golden answer.** Different wording can mean the same thing. Use a judge for consistency checks.
 
 ## Vocabulary
@@ -148,6 +207,10 @@ flowchart TD
 | **Portfolio of metrics** | A set of metrics from agent-level to business-level, read together. |
 | **Alpha** | Return of a portfolio relative to the risk it takes. |
 | **Confusion matrix** | A 2x2 grid of true and false positives and negatives for a yes/no decision. |
+| **Refer** | Escalate the case to a human handler for further work. |
+| **Penalty score** | The business cost assigned to a kind of mistake, with 0 for a right decision. |
+| **Straight-through rate** | Share of cases the agent resolves without referring to a human. |
+| **Cohen's kappa** | Accuracy rescaled so chance-level performance scores 0 and perfect scores 1. |
 | **False positive** | Said yes, was wrong. |
 | **False negative** | Said no, was wrong. |
 | **Precision** | Of the yeses you gave, the proportion that were right. |
