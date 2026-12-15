@@ -25,6 +25,10 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 - [Building your own harness, and reviewing it](building-your-own-harness.md): the to-do list, per-claim sub-agent, look-up tools and retries built by hand on `create_agent`, and why human code review and process updates matter.
 
+### Architecture
+
+- [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): the agent for X, human-like agents, and plausible versus accurate output, and why to start from a measurable problem and run experiments.
+
 ### Choosing models
 
 - [Reading AI benchmarks: Artificial Analysis and METR](reading-ai-benchmarks.md): the Intelligence Index, the Pareto chart, and the METR time horizon, and how far to trust them.
@@ -92,6 +96,7 @@ What the course covers, by week. Ticked items have notes.
 ### Week 2: AI Architect
 
 - [ ] Evals and observability in Langfuse to drive architecture decisions and measure business outcomes
+  - [x] [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
 - [ ] Long-term memory for agents with agentic RAG over MCP, using vector datastores
 - [ ] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement

@@ -53,13 +53,20 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 
 ## 2. Choosing the approach
 
-Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision models (Jev)](jev-decision-models.md).
+Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision models (Jev)](jev-decision-models.md), [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md).
 
 - **Learn the lightweight end first.** Once you have written the loop yourself, you can tell what a framework does for you and hides.
 - **Pick the framework's position deliberately.** Lightweight gives control and visibility. Opinionated gives speed but more defaults to learn.
 - **Use a decision model for narrow choices.** If the job is only to pick an option (route a ticket, approve or refer), a small fast model that returns a choice and a confidence can be cheaper than an agent.
 - **Route by confidence.** Keep the confident answers and send the rest to a stronger model or a person. Choose the threshold by measuring accuracy by confidence band on data where you know the answer.
 - **Put every needed fact in the state,** since a decision model cannot look anything up. The criteria are the specification, so write them precisely.
+- **Start from a measurable business problem, not "an agent for X".** If the request names a solution, ask what problem it solves and how you will measure it.
+- **Build a non-agent baseline first.** Try the traditional approach, possibly with no LLM at all. Use an agent only if it beats the baseline.
+- **Do not design an org chart of agents.** Start with one agent, measure it, and add agents only when they improve the measured score.
+- **Run experiments before drawing boxes and lines.** Wear the data scientist hat as well as the software architect hat.
+- **Plausible is not accurate.** Fluent output, with sources, can still miss the business goal. Evaluate against the real outcome (for example attrition, or appeals overturned), not how convincing it reads.
+- **Check that the data contains the cause.** If the drivers of the problem never appear in the input, no model can surface them.
+- **Prefer problems with a measurable outcome.** Agents improve fastest where results are easy to check, as with code that runs and tests that pass. Where outcomes are hard to measure, build the measurement first.
 
 ## 3. Choosing a model
 
