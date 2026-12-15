@@ -45,7 +45,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - When to split into multiple agents
 - Evaluating agents: eval types, metric portfolio, confusion matrices
 - Observability with Langfuse
-- RAG: retrieval-augmented generation, embeddings and semantic search
+- RAG and agentic RAG: semantic search, a retrieve tool, research sub-agents
 - Best practices for an AI FDE or architect (one checklist)
 - Course resources and further reading (links by topic)
 

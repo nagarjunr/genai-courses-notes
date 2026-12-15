@@ -1,6 +1,6 @@
-# RAG: Retrieval-Augmented Generation
+# RAG and Agentic RAG
 
-**RAG** (retrieval-augmented generation) means: before you ask the LLM a question, look up relevant information in your own data and paste it into the prompt. The model then answers using that text instead of relying only on what it memorised in training. This note covers traditional RAG, the one-pass kind that was popular after ChatGPT and before agents. Agentic RAG builds on it and gets its own section when that lecture is added.
+**RAG** (retrieval-augmented generation) means: before you ask the LLM a question, look up relevant information in your own data and paste it into the prompt. The model then answers using that text instead of relying only on what it memorised in training. This note covers traditional RAG, the one-pass kind that was popular after ChatGPT and before agents, then **agentic RAG**, where an agent decides what to search for, and agentic RAG with a research sub-agent. It ends with why agent-to-agent protocols are rarely the issue.
 
 ## The idea in one example
 
@@ -81,7 +81,74 @@ sequenceDiagram
 
 ## Limitation of traditional RAG
 
-Traditional RAG is **one pass**: embed the question, look up, call the LLM once, return the answer. As the slide puts it, standard RAG searches once, with the user's question, before the model is called. There is no loop and no chance to look again if the first lookup was poor. Agentic RAG removes that limit (covered in the next lecture).
+Traditional RAG is **one pass**: embed the question, look up, call the LLM once, return the answer. As the slide puts it, standard RAG searches once, with the user's question, before the model is called. There is no loop and no chance to look again if the first lookup was poor.
+
+### The cottage industry of RAG tricks
+
+Because retrieval was the weak spot, many techniques grew up to improve the retrieval step:
+
+- **Query rewriting:** use an LLM to rewrite the user's question into one better suited to vector search.
+- **Query expansion:** turn one question into several searches.
+- **Document rewriting and semantic chunking:** break the chunks up differently.
+- **Re-ranking, hierarchical RAG, graph RAG** and more.
+
+Frameworks added many layers and abstractions around these (the lecturer singles out LangChain as guilty). Most are now obsolete, because agentic RAG gets the same effects more simply. The lecturer also felt people over-engineered instead of sticking to basics: you are trying to find relevant context, so build a good evaluation and iterate until the process works. You will still hear these names, so know what they mean.
+
+## Agentic RAG
+
+Same idea, with an agentic flavour. The question goes to an **agent** instead of straight into a vector search, and the agent gets a **retrieve context tool** that does semantic search (text in, similar chunks out). It can call the tool many times and keeps going until it is ready to answer. That is all it is: simpler, more agentic, and it works well.
+
+```mermaid
+flowchart LR
+    U["User question"] --> A["Agent"]
+    A --> R["Answer"]
+    A <-->|"tool calls,<br/>as many as needed"| T["Retrieve context<br/>(semantic search)"]
+    T --- V[("Vector database")]
+```
+
+The slide lists three things the agent does that traditional RAG could not:
+
+| Behaviour | What it means |
+| --- | --- |
+| **Writes its own queries** | Rephrases the question or splits it into several searches. For "How much does it cost to fly to Heathrow?" it might search "ticket prices New York to London" and "ticket prices from NYC airports to LHR". This replaces query rewriting and expansion. |
+| **Searches as needed** | Follows up on what it finds, or skips the search when it is not needed. |
+| **Checks the results** | Searches again, with a refined query, when the passages miss the point. |
+
+This is a good example of autonomy letting you solve harder problems: the agent chooses the tool inputs and the number of calls. Later in the course, traditional RAG's pros and cons come up, and the lecturer says it still makes sense sometimes.
+
+### Agentic RAG with a research sub-agent
+
+It is common to go one step further and move the retrieval into a separate **research agent**. This is a sub-agent used because it gives better outcomes, not because humans divide work that way.
+
+- The main agent's tool changes from "look up context for this string" to "go and do research on this question".
+- That tool runs a **research agent**, which has its own focused prompt and many tools: semantic search, web search, a SQL query over a relational database, digging through markdown files, business tools.
+- It returns a **researched brief** to the main agent.
+
+```mermaid
+flowchart LR
+    U["User question"] --> M["Main agent"]
+    M --> R["Answer"]
+    M <-->|"tool: do research"| RA["Research agent<br/>(sub-agent)"]
+    RA <-->|tools| S1["SQL query"]
+    RA <-->|tools| S2["Semantic search"]
+    RA <-->|tools| S3["Web search"]
+```
+
+| Benefit | Why |
+| --- | --- |
+| **Many sources** | A database, a vector store and the web, in one research pass. |
+| **Context isolation** | The research agent can try things and discard what is not useful. Only the high-signal findings return, so the main agent's context stays clean. |
+| **Deep research** | It can use several tools at once, and several research agents can work in parallel. |
+
+The lecturer's warning: add the research agent and the extra tools only because they **measurably improve your evals**, not because they are fancy. Start with the simplest approach, run an experiment, then add sub-agents and tools and check the numbers (see [Evaluating agents](evaluating-agents.md)). The course lab gives the UnderCover agent a retrieve-context tool over a vector database.
+
+### How agents talk to agents: it is just a tool call
+
+A common misconception is that agent collaboration is complex. In the main/research example there is no mystery: the main agent is given a **tool whose description (docstring) says what the research agent does**. It calls that tool like any other and knows from the description that it is delegating a task. This is how most SDKs build it in, including the OpenAI Agents SDK.
+
+Other easy ways exist, such as separate Claude Code sessions writing markdown files for each other. To call an agent written by someone else or running elsewhere, use **MCP**: it is about calling tools, and a tool can run an agent behind it.
+
+**A2A** (agent-to-agent protocol, released by Google about a year before this lecture) is a way for heterogeneous agents on different frameworks and clouds (say Azure and AWS) to discover and talk to each other. In the lecturer's opinion it is interesting but not a pressing problem today, because most of us work with our own agents on our own platform. The time may come, but for now just use tools.
 
 ## Vocabulary
 
@@ -95,9 +162,13 @@ Traditional RAG is **one pass**: embed the question, look up, call the LLM once,
 | Chunk | A piece of a document, stored with its vector. |
 | Vector database | A database that holds text chunks with their vectors and finds the nearest ones. |
 | Autoregressive LLM | The normal text-generating LLM, one token at a time. |
+| Agentic RAG | An agent with a retrieve tool that writes its own queries, searches repeatedly and checks results. |
+| Research agent | A sub-agent with search tools that returns a brief to the main agent. |
+| A2A | Agent-to-agent protocol for discovery and communication between agents on different platforms. |
 
 ## Related
 
 - [Tool calling](tool-calling.md): in agentic RAG, the search becomes a tool the agent chooses to call.
+- [When to split into multiple agents](when-to-use-sub-agents.md): context isolation and parallel work, the reasons for a research sub-agent.
 - [MCP and skills](mcp-and-skills.md): the course connects its vector store over MCP.
 - [Evaluating agents](evaluating-agents.md): how to measure whether retrieval helps.

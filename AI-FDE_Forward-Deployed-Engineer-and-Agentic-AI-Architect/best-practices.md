@@ -74,6 +74,10 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Order your priorities.** Understand the problem, get data of the right quality, then evals and observability, then experiments. Agent roles, design patterns and agent-to-agent protocols come later.
 - **Do not over-invest in agent communication.** Tools, MCP servers or markdown files are usually enough. A2A is rarely the decision that makes or breaks a project.
 - **Draw the system-design boxes early.** Integrations, context layer, gateways and governance are worth planning, but only after you know the problem needs them.
+- **Prefer agentic RAG to stacks of RAG tricks.** Give an agent a retrieve tool and let it rewrite queries, split them and search again, instead of adding query rewriting, re-ranking or graph layers. See [RAG and agentic RAG](rag-retrieval-augmented-generation.md).
+- **Add a research sub-agent only when evals improve.** It brings many sources, context isolation and parallel research, but start simple and measure first.
+- **Delegate to a sub-agent with a tool call.** Describe the sub-agent's job in the tool description. Use MCP for agents run by others (A2A is rarely needed yet).
+- **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
 
 ## 3. Choosing a model
 
