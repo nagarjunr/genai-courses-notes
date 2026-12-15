@@ -31,7 +31,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [When to split into multiple agents](when-to-use-sub-agents.md): five reasons to use sub-agents, LLM as a judge, code versus agents, and what to prioritise.
 - [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, the confusion matrix with precision and recall, and UnderCover's cost-weighted 3x3 matrix.
 - [Observability with Langfuse](observability-with-langfuse.md): traces, datasets, experiments and scores, `run_experiment`, a worked payout-tool experiment, and showing the agent's log inside your product.
-- [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, and A2A versus tool calls.
+- [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
 ### Choosing models
 

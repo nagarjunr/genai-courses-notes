@@ -1,6 +1,6 @@
 # RAG and Agentic RAG
 
-**RAG** (retrieval-augmented generation) means: before you ask the LLM a question, look up relevant information in your own data and paste it into the prompt. The model then answers using that text instead of relying only on what it memorised in training. This note covers traditional RAG, the one-pass kind that was popular after ChatGPT and before agents, then **agentic RAG**, where an agent decides what to search for, and agentic RAG with a research sub-agent. It ends with why agent-to-agent protocols are rarely the issue.
+**RAG** (retrieval-augmented generation) means: before you ask the LLM a question, look up relevant information in your own data and paste it into the prompt. The model then answers using that text instead of relying only on what it memorised in training. This note covers traditional RAG, the one-pass kind that was popular after ChatGPT and before agents, then **agentic RAG**, where an agent decides what to search for, and agentic RAG with a research sub-agent. It covers why agent-to-agent protocols are rarely the issue, then how to evaluate retrieval and when to choose RAG, agentic RAG or fine-tuning.
 
 ## The idea in one example
 
@@ -114,7 +114,7 @@ The slide lists three things the agent does that traditional RAG could not:
 | **Searches as needed** | Follows up on what it finds, or skips the search when it is not needed. |
 | **Checks the results** | Searches again, with a refined query, when the passages miss the point. |
 
-This is a good example of autonomy letting you solve harder problems: the agent chooses the tool inputs and the number of calls. Later in the course, traditional RAG's pros and cons come up, and the lecturer says it still makes sense sometimes.
+This is a good example of autonomy letting you solve harder problems: the agent chooses the tool inputs and the number of calls. The pros and cons of each approach are compared below.
 
 ### Agentic RAG with a research sub-agent
 
@@ -150,6 +150,63 @@ Other easy ways exist, such as separate Claude Code sessions writing markdown fi
 
 **A2A** (agent-to-agent protocol, released by Google about a year before this lecture) is a way for heterogeneous agents on different frameworks and clouds (say Azure and AWS) to discover and talk to each other. In the lecturer's opinion it is interesting but not a pressing problem today, because most of us work with our own agents on our own platform. The time may come, but for now just use tools.
 
+## Evaluating retrieval
+
+Apply the same discipline as for the whole agent (see [Evaluating agents](evaluating-agents.md)): score the **search** as well as the final answer.
+
+### Traditional RAG
+
+Start by curating a **test set**: golden questions paired with the chunks that should be retrieved. Then calculate:
+
+| Metric | Question it answers | Example |
+| --- | --- | --- |
+| **Precision** | Of the chunks retrieved, how many are relevant? | 10 chunks retrieved, 9 relevant: 90% precision. |
+| **Recall** | Of the relevant chunks that exist, how many were found? | 20 useful chunks in the database, 8 retrieved: 40% recall. |
+| **MRR** (Mean Reciprocal Rank) | How high up the list is the first relevant chunk? | Rank 1 scores 1, rank 2 scores 1/2, rank 4 scores 1/4, averaged over all test questions. (The reciprocal-rank formula is my addition; the lecture only described what it measures.) |
+
+For RAG, **recall usually matters more than precision**, which is unusual (normally precision is the one you care about). The LLM does not mind a few irrelevant chunks, it just ignores them. It minds a lot if the relevant data never arrives.
+
+### Agentic RAG
+
+Simpler to state, harder to measure:
+
+- **Relevant memories retrieved:** did the relevant facts come back?
+- **The agent's searches:** what it searched for and how often.
+- **Cost and latency:** each extra search adds tokens and time. This is the big downside of agentic RAG.
+- The course lab uses a `found_fact` metric on claims that need a fact.
+
+Recall is no longer clear-cut because the agent searches many sources (databases, web), rewrites queries and may return a summary. "60% of the relevant information was recalled" has no obvious meaning when the source is unclear.
+
+## RAG, agentic RAG or fine-tuning?
+
+Three ways to give a model knowledge of your business:
+
+| | Traditional RAG | Agentic RAG | Fine-tuning |
+| --- | --- | --- | --- |
+| What it is | One search with the user's question | The agent searches as often as it needs | Train the model further on your own examples, changing its weights |
+| Pros | Simple to build, fast, cheap, easy to evaluate | More powerful retrieval, more accurate, searches several sources | Learns a general skill, cheaper and faster at inference |
+| Cons | Searches only once, can miss the right context, hit and miss | Higher cost and latency, unpredictable output and cost, needs monitoring, harder to evaluate | Costly and slow to train, needs continual retraining |
+
+```mermaid
+flowchart TD
+    Q["Need the model to know<br/>about your business"] --> F{"A set of facts<br/>to look up?"}
+    F -->|"yes"| S{"One search enough?"}
+    S -->|"yes"| T["Traditional RAG"]
+    S -->|"no, several steps or sources"| A["Agentic RAG"]
+    F -->|"no, a general skill to learn"| FT["Fine-tuning<br/>(rare today)"]
+```
+
+### Why fine-tuning is now rare
+
+- **Training teaches generalisation, not storage.** A model does not learn to reproduce its training pages. It learns patterns for producing plausible next tokens. If you have a thousand facts, fine-tuning is the wrong tool: put them in the prompt, or let an agent dig them out with tools or RAG. Fine-tuning fits when you want it to learn the general themes so it can handle any of those facts and the infinite similar ones, that is, a **skill** it can apply to unseen data.
+- **It is expensive.** It takes time and top skills, and you must keep doing it or the model drifts. A new base model may mean redoing it.
+- **Frontier models are already so strong** that it is rare to find a skill they lack where you also have enough data to move the needle. With a few examples in context they can imitate the association anyway, so a thousand facts in the context will probably generalise.
+- Some post-training still happens (the RLVR topic mentioned earlier), but it is uncommon in applied AI engineering. Inference-time techniques are the norm.
+
+### The twist: self-improving harnesses
+
+An agent harness that does a post-implementation review and rewrites its markdown files, state and memories to keep lessons learned is very common. It sounds like training and is loosely called that, but it is not machine-learning training: the weights do not change. It is an inference-time technique (see [Harness engineering](harness-engineering.md)).
+
 ## Vocabulary
 
 | Term | Meaning |
@@ -164,6 +221,8 @@ Other easy ways exist, such as separate Claude Code sessions writing markdown fi
 | Autoregressive LLM | The normal text-generating LLM, one token at a time. |
 | Agentic RAG | An agent with a retrieve tool that writes its own queries, searches repeatedly and checks results. |
 | Research agent | A sub-agent with search tools that returns a brief to the main agent. |
+| MRR | Mean Reciprocal Rank: how high the first relevant chunk ranks, averaged over test questions. |
+| Fine-tuning | Training a model further on your own data, changing its weights. |
 | A2A | Agent-to-agent protocol for discovery and communication between agents on different platforms. |
 
 ## Related
@@ -171,4 +230,6 @@ Other easy ways exist, such as separate Claude Code sessions writing markdown fi
 - [Tool calling](tool-calling.md): in agentic RAG, the search becomes a tool the agent chooses to call.
 - [When to split into multiple agents](when-to-use-sub-agents.md): context isolation and parallel work, the reasons for a research sub-agent.
 - [MCP and skills](mcp-and-skills.md): the course connects its vector store over MCP.
-- [Evaluating agents](evaluating-agents.md): how to measure whether retrieval helps.
+- [Evaluating agents](evaluating-agents.md): precision and recall in general, and how to measure whether retrieval helps.
+- [Harness engineering](harness-engineering.md): self-improving harnesses, the inference-time version of "training".
+- [Distillation and model variants](distillation.md): another way models get derived from others.

@@ -78,6 +78,11 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Add a research sub-agent only when evals improve.** It brings many sources, context isolation and parallel research, but start simple and measure first.
 - **Delegate to a sub-agent with a tool call.** Describe the sub-agent's job in the tool description. Use MCP for agents run by others (A2A is rarely needed yet).
 - **Know the retrieval vocabulary,** such as query expansion, semantic chunking and graph RAG, so you can recognise them in client conversations even if you do not build them (my addition).
+- **Evaluate retrieval separately from the answer.** For traditional RAG, build a test set of questions with their right chunks and track recall (most important), precision and MRR. For agentic RAG track found facts, the searches made, cost and latency.
+- **Favour recall over precision in RAG.** The LLM ignores a few irrelevant chunks but cannot answer without the relevant one.
+- **Watch the cost of extra searches.** Agentic RAG can be expensive, slow and unpredictable in cost, so monitor it.
+- **Do not fine-tune to teach facts.** Put facts in the prompt or retrieve them. Consider fine-tuning only to teach a general skill frontier models lack, when you have the data and can afford continual retraining.
+- **Let the harness learn, not the weights.** Have the agent review its runs and update its markdown, state and memory (inference-time "training").
 
 ## 3. Choosing a model
 
