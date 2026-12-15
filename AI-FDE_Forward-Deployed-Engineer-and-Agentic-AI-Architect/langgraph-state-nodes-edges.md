@@ -111,7 +111,7 @@ Nothing here is specific to LLMs. LangGraph is a framework for running **any wor
 
 ## A small correction: reducers
 
-"A node takes the old state and returns a new state" is not quite exact. When you define a state class you also tell LangGraph about a **reducer**: the rule for combining the changes a node returns with the current state. It is what applies one node's updates to the overall state. The lecture says this is explained next, so a fuller treatment will follow.
+"A node takes the old state and returns a new state" is not quite exact. When you define a state class you also tell LangGraph about a **reducer**: the rule for combining the changes a node returns with the current state. It is what applies one node's updates to the overall state. The slide puts it as: a reducer is a function that tells LangGraph how to combine a new state with the existing state (the end of the line is cut off in the image, so the last words are my reading). The lecture says this is explained next, so a fuller treatment will follow.
 
 ## Common pitfalls
 
