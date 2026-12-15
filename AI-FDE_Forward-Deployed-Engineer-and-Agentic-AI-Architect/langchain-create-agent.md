@@ -120,6 +120,7 @@ The course scores the agent by what ended up in the `recorded` dictionary, not b
 - **A global store needs clearing.** If tools write to a shared dictionary, clear it between runs or old results will hide a missed call.
 - **Calls add up.** Each claim, or order, costs several model calls, each carrying the whole history.
 - **Tool docstrings steer behaviour.** A vague description leads to wrong or missing tool calls.
+- **Add `parse_docstring=True` to get per-argument descriptions.** With `@tool(parse_docstring=True)` and a Google-style docstring (an `Args:` section), LangChain attaches each argument's description to its field. Without it, the whole docstring becomes the function's description and the per-argument text is not linked to the fields. It still runs, so the mistake is silent. Some other SDKs do this by default, so do not assume it. A coding-agent review caught it for the lecturer.
 - **Cost reporting depends on the provider.** The course reads each call's cost from the response metadata of the OpenRouter provider. Other providers may report it differently.
 - **It is still the same loop.** `create_agent` hides the loop, but the limits and failure modes from [The agent loop](agent-loop.md) still apply.
 

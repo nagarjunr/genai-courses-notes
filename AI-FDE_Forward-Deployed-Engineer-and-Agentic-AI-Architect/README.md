@@ -30,7 +30,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): the agent for X, human-like agents, and plausible versus accurate output, and why to start from a measurable problem and run experiments.
 - [When to split into multiple agents](when-to-use-sub-agents.md): five reasons to use sub-agents, LLM as a judge, code versus agents, and what to prioritise.
 - [Evaluating agents](evaluating-agents.md): direct measurement, LLM as a judge and human grading, a portfolio of metrics, the confusion matrix with precision and recall, and UnderCover's cost-weighted 3x3 matrix.
-- [Observability with Langfuse](observability-with-langfuse.md): traces, datasets, experiments and scores, `run_experiment`, and showing the agent's log inside your product.
+- [Observability with Langfuse](observability-with-langfuse.md): traces, datasets, experiments and scores, `run_experiment`, a worked payout-tool experiment, and showing the agent's log inside your product.
 
 ### Choosing models
 
@@ -98,7 +98,7 @@ What the course covers, by week. Ticked items have notes.
 
 ### Week 2: AI Architect
 
-- [ ] Evals and observability in Langfuse to drive architecture decisions and measure business outcomes
+- [x] Evals and observability in Langfuse to drive architecture decisions and measure business outcomes
   - [x] [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
   - [x] [When to split into multiple agents](when-to-use-sub-agents.md)
   - [x] [Evaluating agents](evaluating-agents.md)

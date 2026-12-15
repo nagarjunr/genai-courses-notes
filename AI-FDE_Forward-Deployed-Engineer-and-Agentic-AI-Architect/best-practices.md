@@ -180,6 +180,12 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Build a harder dataset when the agent aces the current one.** At full marks you cannot see an improvement.
 - **Surface the agent's log inside the product for power users.** Show the explanation and evaluations beside the business outcome, like an audit trail, so ops teams need not open the tracing tool. Treat how much to show as a business requirement.
 - **Keep keys out of sight and save your `.env`.** Delete any API key that appeared on screen, and save the file or the variables will not load.
+- **Settle design questions by experiment.** To test "business logic belongs in code", run a baseline and a version with a calculation tool, change only that, and compare the metrics. In the course the tool cut the penalty from $5,300 to $640 for about 0.4 cent more per run.
+- **Compare on the business metric, then weigh the cost.** A slightly higher LLM cost is an easy decision when quality and the core penalty metric improve. Show cost beside quality.
+- **Repeat runs and change one thing at a time.** LLM runs are noisy. Three repeats and a single change per experiment make the comparison trustworthy.
+- **Look at where errors come from, not just how many.** Splitting decision errors from amount errors showed the real problem was arithmetic, which pointed to the fix.
+- **Keep the context visible while diagnosing.** Put the policy straight into the prompt (not behind a tool) so the trace shows exactly what the model saw.
+- **Check tool docstring settings.** In LangChain, use `@tool(parse_docstring=True)` for per-argument descriptions. A review by a coding agent is a cheap way to catch such silent mistakes.
 
 ## 8. Building with a coding agent
 
