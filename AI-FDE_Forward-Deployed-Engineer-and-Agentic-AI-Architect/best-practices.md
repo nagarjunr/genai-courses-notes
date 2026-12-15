@@ -53,7 +53,7 @@ Source: [Tool calling](tool-calling.md), [The agent loop](agent-loop.md), [Build
 
 ## 2. Choosing the approach
 
-Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision models (Jev)](jev-decision-models.md), [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md).
+Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision models (Jev)](jev-decision-models.md), [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md), [When to split into multiple agents](when-to-use-sub-agents.md).
 
 - **Learn the lightweight end first.** Once you have written the loop yourself, you can tell what a framework does for you and hides.
 - **Pick the framework's position deliberately.** Lightweight gives control and visibility. Opinionated gives speed but more defaults to learn.
@@ -67,6 +67,13 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Plausible is not accurate.** Fluent output, with sources, can still miss the business goal. Evaluate against the real outcome (for example attrition, or appeals overturned), not how convincing it reads.
 - **Check that the data contains the cause.** If the drivers of the problem never appear in the input, no model can surface them.
 - **Prefer problems with a measurable outcome.** Agents improve fastest where results are easy to check, as with code that runs and tests that pass. Where outcomes are hard to measure, build the measurement first.
+- **Split into sub-agents for a measurable reason.** Good reasons: a focused task with its own prompt and tools (context isolation), an independent evaluator, using a cheaper model for easy steps, parallel work, or separate permissions.
+- **Keep the judge independent.** Give an LLM-as-judge only the outcome, a rubric of dimensions to score, and consider a different model from the main agent.
+- **Orchestrate by code when the workflow is fixed.** If it is always A, then B, then C, write code that makes those calls. Do not script the order in a prompt.
+- **Put business logic in code or a tool, not a prompt.** A payout calculation is arithmetic. Run it before the LLM call, or expose it as a tool.
+- **Order your priorities.** Understand the problem, get data of the right quality, then evals and observability, then experiments. Agent roles, design patterns and agent-to-agent protocols come later.
+- **Do not over-invest in agent communication.** Tools, MCP servers or markdown files are usually enough. A2A is rarely the decision that makes or breaks a project.
+- **Draw the system-design boxes early.** Integrations, context layer, gateways and governance are worth planning, but only after you know the problem needs them.
 
 ## 3. Choosing a model
 

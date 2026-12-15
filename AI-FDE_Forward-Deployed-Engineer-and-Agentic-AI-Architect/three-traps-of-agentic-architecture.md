@@ -130,6 +130,7 @@ This ties to [Hardening a repo with automatic checks](hardening-a-repo.md), whic
 
 ## Related
 
+- [When to split into multiple agents](when-to-use-sub-agents.md): the five reasons to add sub-agents.
 - [Best practices for an AI FDE or architect](best-practices.md): the checklist, including rules from this note.
 - [The agent loop](agent-loop.md): what an agent is.
 - [Decision models (Jev)](jev-decision-models.md): a narrower, cheaper option for a decision problem.

@@ -42,6 +42,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Token pricing and unit economics
 - Comparing models: trade-offs, the Pareto frontier and plots
 - Three traps in designing agentic systems
+- When to split into multiple agents
 - Best practices for an AI FDE or architect (one checklist)
 - Course resources and further reading (links by topic)
 
@@ -81,6 +82,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── token-pricing-and-unit-economics.md
 │   ├── comparing-models-pareto-plots.md
 │   ├── three-traps-of-agentic-architecture.md
+│   ├── when-to-use-sub-agents.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md
