@@ -76,6 +76,13 @@ The **confusion matrix** is these four numbers in a grid. Rows are reality (the 
 
 Read each cell as "was it right?" then "what did it say?". A false negative *falsely* said negative.
 
+The course slide uses the same layout for a claims decision, where **positive means paying the claim**: rows are the actual outcome, columns are the prediction. It states the two metrics in these words:
+
+- **Precision** = TP / (TP + FP): of those predicted positive, the share actually positive.
+- **Recall** = TP / (TP + FN): of the actual positives, the share predicted positive.
+
+In claims terms, a false negative (the slide marks it in red) is refusing a claim that should be paid. A false positive (amber) is paying one that should be refused.
+
 ### Precision and recall
 
 | Metric | Formula | In plain English (COVID) | In plain English (claims) |
