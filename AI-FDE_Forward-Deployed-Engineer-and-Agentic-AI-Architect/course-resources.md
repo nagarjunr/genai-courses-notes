@@ -163,8 +163,8 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| LangChain agent development lifecycle | https://langchain.com/blog/the-agent-development-lifecycle |  |
-| Microsoft Foundry agent lifecycle | https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle |  |
+| LangChain agent development lifecycle | https://langchain.com/blog/the-agent-development-lifecycle | [The Agent Development Lifecycle](agent-development-lifecycle.md) |
+| Microsoft Foundry agent lifecycle | https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle | [The Agent Development Lifecycle](agent-development-lifecycle.md) |
 | RICE prioritisation | https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/ |  |
 | EU AI Act | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |  |
 | AgentCore overview | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html |  |

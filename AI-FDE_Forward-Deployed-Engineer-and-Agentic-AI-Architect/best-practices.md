@@ -274,6 +274,17 @@ Source: [What is an FDE?](fde-role-and-roadmap.md).
 - **Show customer partnership.** Gather requirements, build to them, prove it with evaluations, collect feedback and make sure it is adopted. Internal customers count, and it does not have to be an AI project.
 - **Read what FDE means in each job ad.** It can mean a lab-employed engineer placed at a client, or any customer-facing applied AI engineer.
 
+## 10. Leading a client project
+
+Source: [The Agent Development Lifecycle](agent-development-lifecycle.md).
+
+- **Set evals, a baseline and success criteria in discovery.** Agree how success is measured in business terms before building, and measure where the client is today.
+- **Plan adoption on day one.** Name who must use the solution and how adoption success will be judged.
+- **Curate the client's proprietary data early.** It is a main way the solution differentiates the client.
+- **Protect time for R&D, and say it is uncertain.** Align on a target date, but state the major risks and the proof points needed to commit to it.
+- **Plan maintenance before handover.** Monitoring, incident handling, human feedback, drift and bias tests, and a plan to upgrade, merge or retire systems.
+- **Keep ownership, governance and change management running through every phase.**
+
 ## Adding to this page
 
 Add a bullet in the closest section, with a link to the note that explains it. Keep each item to one or two sentences, and mark anything that does not come from the course.

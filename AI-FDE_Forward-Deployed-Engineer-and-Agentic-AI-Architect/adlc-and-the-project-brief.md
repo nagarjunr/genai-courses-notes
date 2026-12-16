@@ -13,6 +13,8 @@
 | Frequency | Less common use of the term | More common use of the term |
 | In this course | Most of the course after the first week's coding-agent day | The coding-agent day |
 
+Meaning 1 is covered in [The Agent Development Lifecycle](agent-development-lifecycle.md).
+
 There is plenty of debate about the right ADLC, and a lot of ambiguity about how to build software in this new world. When you read the term, work out which meaning is intended.
 
 ## The three Ps and the three Hs

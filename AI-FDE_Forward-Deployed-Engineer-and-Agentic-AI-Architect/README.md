@@ -101,6 +101,10 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 
 - [Decision models (Jev)](jev-decision-models.md): a model that returns a choice and a confidence instead of text, and how to route on confidence.
 
+### Leading client projects (Week 3)
+
+- [The Agent Development Lifecycle: five phases of a client project](agent-development-lifecycle.md): where you stand at the start of Week 3, the second meaning of ADLC, the five phases from discovery to maintenance, and why R&D is the hardest to sell.
+
 ### Quick reference
 
 - [Best practices for an AI FDE or architect](best-practices.md): one checklist of practical rules from all the notes, by topic, including how to evaluate and compare models.
@@ -172,6 +176,7 @@ What the course covers, by week. Ticked items have notes.
 ### Week 3: AI FDE
 
 - [ ] Leading AI initiatives with clients, from discovery and metrics to governance, responsible AI and handover
+  - [x] [The Agent Development Lifecycle](agent-development-lifecycle.md)
 - [ ] Securing agents against prompt injection and the lethal trifecta, with guardrails, policies and AI gateways
 - [ ] A data and integration architecture for agents: an enterprise context layer and an MCP gateway
 - [ ] Deploying LangGraph agents to production with AWS Bedrock AgentCore Runtime, Gateway, Policy and Memory

@@ -23,6 +23,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - What is an FDE? The role and the roadmap
 - Reading AI benchmarks (Artificial Analysis, METR)
 - Working with coding agents, MCP and skills, the ADLC, hardening a repo
+- The Agent Development Lifecycle: five phases of a client project
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -80,6 +81,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── coding-agents-be-the-boss.md
 │   ├── mcp-and-skills.md
 │   ├── adlc-and-the-project-brief.md
+│   ├── agent-development-lifecycle.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
