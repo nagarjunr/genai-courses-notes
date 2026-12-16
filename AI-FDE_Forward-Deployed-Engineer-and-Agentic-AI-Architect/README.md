@@ -40,6 +40,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Making the product durable: sign-off in the dashboard](durable-approvals-in-the-product.md): the dashboard, backend and agent design, the phased Claude Code build, and the five-claim run with three payments.
 - [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): what each term means, how teams differ from sub-agents, why use them, and the lecturer's caution about org-chart thinking.
 - [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): fan-out with `Send`, `max_concurrency`, `RetryPolicy`, a 25-agent swarm, scoring in Langfuse, and 5 versus 25 agents.
+- [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the dashboard dispatch with N agents, the evaluation scoreboard, results at 5 versus 25 agents, and why speed-up is not linear.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -128,6 +129,7 @@ What the course covers, by week. Ticked items have notes.
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
   - [x] [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md)
   - [x] [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)
+  - [x] [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md)
 
 ### Week 3: AI FDE
 

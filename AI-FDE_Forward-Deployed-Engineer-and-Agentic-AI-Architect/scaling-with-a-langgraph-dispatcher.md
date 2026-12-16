@@ -188,4 +188,5 @@ Engineers spend a lot of effort on scalability: splitting work into batches, han
 - [Checkpoints and threads](langgraph-checkpoints-and-threads.md): why a crashed run only repeats unfinished work.
 - [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): the buzzwords behind a swarm.
 - [Evaluating agents](evaluating-agents.md) and [Observability with Langfuse](observability-with-langfuse.md): metrics and scores.
+- [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the same swarm in the dashboard.
 - [Supabase for agent state](supabase-for-agent-state.md): the connection limits.

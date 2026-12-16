@@ -111,6 +111,7 @@ Source: [The spectrum of agent frameworks](agent-frameworks.md), [Decision model
 - **Do business logic in code, not LLM tool calls.** Use a LangGraph dispatcher (`Send` per job, `max_concurrency` for a fixed worker pool) to fan out work instead of asking a model to make many tool calls. See [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md).
 - **Plan for limits when you scale out.** Rate limits (429) need a `RetryPolicy` with backoff, database connection caps need `max_concurrency`, and retries need an idempotent backend keyed on the claim ID.
 - **Expect swarms to buy speed, not quality.** Compare runs on the same scoreboard (accuracy, cost of mistakes, cost, slowest claim) and repeat runs before reading small differences as real.
+- **Verify scaling gains and the model actually used.** Speed-up is not linear because shared resources such as the database become the bottleneck, and a default model in code can differ from the lab's, so check Langfuse traces. See [Swarm dispatch and scoreboard](swarm-dispatch-and-scoreboard-in-the-product.md).
 - **Use one thread per item if any may need a human.** A shared thread lets one paused item hold up the rest.
 - **Let the harness learn, not the weights.** Have the agent review its runs and update its markdown, state and memory (inference-time "training").
 
