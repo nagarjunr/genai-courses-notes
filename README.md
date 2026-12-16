@@ -29,6 +29,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Where the agent runs: own infrastructure, managed runtime, lab-run
 - Governance of an AI project: who decides, tollgates, agents as assets
 - How much autonomy to give an agent: a risk-based decision
+- Responsible AI: six pillars, privacy, accountability
+- Handover and adoption
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -92,6 +94,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── where-the-agent-runs.md
 │   ├── ai-project-governance.md
 │   ├── how-much-autonomy-to-give-an-agent.md
+│   ├── responsible-ai.md
+│   ├── handover-and-adoption.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md

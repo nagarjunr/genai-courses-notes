@@ -276,7 +276,7 @@ Source: [What is an FDE?](fde-role-and-roadmap.md).
 
 ## 10. Leading a client project
 
-Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md), [Systems architecture around the agent](systems-architecture-around-the-agent.md), [Where the agent runs](where-the-agent-runs.md), [Governance of an AI project](ai-project-governance.md), [How much autonomy](how-much-autonomy-to-give-an-agent.md).
+Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md), [Systems architecture around the agent](systems-architecture-around-the-agent.md), [Where the agent runs](where-the-agent-runs.md), [Governance of an AI project](ai-project-governance.md), [How much autonomy](how-much-autonomy-to-give-an-agent.md), [Responsible AI](responsible-ai.md), [Handover and adoption](handover-and-adoption.md).
 
 - **Set evals, a baseline and success criteria in discovery.** Agree how success is measured in business terms before building, and measure where the client is today.
 - **Plan adoption on day one.** Name who must use the solution and how adoption success will be judged.
@@ -297,6 +297,13 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 - **Decide autonomy per action, by risk.** Weigh risk appetite, consequence, verifiability, reversibility, and security, privacy and IP. Split actions into automatic, approval first and prohibited.
 - **Turn human-in-the-loop decisions into product features:** a review screen, an audit trail, and a delay plan (timeouts, escalation, delayed large payments, no double payments).
 - **Track agents as software assets, not staff.** Give them scoped technical identity and spending limits, but keep an inventory framed by the problem each solves, with an accountable business owner. Push back gently on HR-style rosters and org charts.
+- **Cover all six responsible-AI pillars in the plan:** safety, fairness and bias, security, privacy, transparency, accountability. Give each relevant one an owner and a sign-off up front, and budget for it during and after the project.
+- **Test for bias at every stage,** from the evals and data curation onward, and have the right team sign off.
+- **Treat an LLM provider as a technical dependency.** Run the normal information security review: the vendor, the contract, the risk and the data sent. Check the documented training policy, and remember paid business accounts of mainstream labs do not train on your data.
+- **Minimize personal data in prompts.** Send only what the task needs, and redact or check with guardrails or a decision model.
+- **Never blame the LLM.** A human is accountable: human in the loop for consequential actions, an audit trail with alerting, and a clear owner. You build with AI, you are not a user of it.
+- **Hand over so you can walk away:** ownership and escalation, full knowledge transfer, and ongoing measurement of evals (drift), adoption and bias (often quarterly).
+- **Drive adoption with transparency.** Training and support, top-down sponsorship, honest communication about job changes, provable accuracy, open usage and value numbers, and authentic champions. Avoid vanity metrics like tokens consumed.
 - **Keep ownership, governance and change management running through every phase.**
 
 ## Adding to this page
