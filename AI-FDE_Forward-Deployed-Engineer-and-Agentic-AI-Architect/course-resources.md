@@ -151,7 +151,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | Topic | Link | Note |
 | --- | --- | --- |
 | Karpathy autoresearch | https://github.com/karpathy/autoresearch | [Self-improving agents](self-improving-agents.md) |
-| Supabase auth | https://supabase.com/docs/guides/auth |  |
+| Supabase auth | https://supabase.com/docs/guides/auth | [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md) |
 | HumanInTheLoopMiddleware | https://docs.langchain.com/oss/python/langchain/human-in-the-loop |  |
 | Langfuse sessions | https://langfuse.com/docs/observability/features/sessions |  |
 | Self-Taught Optimizer paper | https://arxiv.org/abs/2310.02304 |  |

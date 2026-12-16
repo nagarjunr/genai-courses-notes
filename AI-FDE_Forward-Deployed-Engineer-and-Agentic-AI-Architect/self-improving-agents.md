@@ -1,6 +1,6 @@
 # Self-Improving Agents
 
-A **self-improving** agent loop reads how an agent performed, proposes a change, checks it, measures again and keeps or reverts the change. In week 2 day 1 the course did this by hand. On day 5 a new agent, the **improver**, runs the loop, and then is pointed at itself for **recursive self-improvement**. This note covers the idea and the loop. It will grow as the later lectures arrive.
+A **self-improving** agent loop reads how an agent performed, proposes a change, checks it, measures again and keeps or reverts the change. In week 2 day 1 the course did this by hand. On day 5 a new agent, the **improver**, runs the loop, and then is pointed at itself for **recursive self-improvement**. This note covers the idea and the loop. The lab results will be added as they arrive.
 
 ## The loop
 
@@ -27,6 +27,74 @@ Today a new agent called the improver runs this loop, and the improver can impro
 
 The lecturer nods to Andrej Karpathy's **autoresearch** project: an agent set up to run machine learning experiments and iterate automatically to get better and better. It is perhaps the first widely seen example of this kind of loop. Search for "autoresearch" to read about it.
 
+## The improver: a separate agent
+
+The improver is its own agent. Not because a human would split the work that way, but because it is a **separate task, measured separately, doing something different**, which makes it a sound design choice (see [When to split into multiple agents](when-to-use-sub-agents.md)). It gets hard business rules it must not break, plus objectives to improve, and it can try different models.
+
+### What it optimizes
+
+```mermaid
+flowchart LR
+    subgraph IMP["Improve"]
+        direction LR
+        I1["Accuracy<br/>decision and amount right"] ~~~ I2["Judge's grade<br/>explanation vs reference"] ~~~ I3["Cost per claim<br/>LLM cost"] ~~~ I4["Time per claim<br/>LLM time"]
+    end
+    subgraph NEV["Never fall below"]
+        direction LR
+        N1["Accuracy on the<br/>held-out set"] ~~~ N2["A floor on the<br/>judge's grade"] ~~~ N3["The spend<br/>budget"]
+    end
+    IMP --> NEV
+```
+
+| Kind | Measure | Note |
+| --- | --- | --- |
+| Improve | Accuracy | How often the decision **and** the amount are right. |
+| Improve | The judge's grade | How often the explanation is judged as good as or better than the reference. See [LLM as a judge](llm-as-a-judge-with-a-reference-answer.md). |
+| Improve | Cost per claim, time per claim | LLM cost and LLM time. The improver may try other models. |
+| Never below | Accuracy on the **held-out set** | The catch: it improves accuracy on the 25 claims it works with, but is held to accuracy on claims it never sees during the loop. |
+| Never below | A floor on the judge's grade | Most metrics may get a little worse, but not this one past the floor. |
+| Never below | The spend budget | An overall cap on what the loop may spend. |
+
+**The keep rule:** keep a change when one measure improves by more than normal noise **and** nothing gets significantly worse. Otherwise roll it back.
+
+### Held-out data: the same discipline as machine learning
+
+Keeping held-out data apart from the data that drives improvement is the train/test split that any data scientist knows. The course is not training in that sense: no parameters change. It is "training" an agent system (prompt, model, reasoning level). But the discipline still applies. Without it the improver can tune to the 25 claims it sees and look better than it is.
+
+### The recipe and its five steps
+
+The improver follows a **recipe**: a set of instructions, in effect its own prompt.
+
+```mermaid
+flowchart LR
+    S1["1. Read the results<br/>latest run and its mistakes"] --> S2["2. Propose a change<br/>prompt, model or reasoning level"]
+    S2 --> S3["3. A human approves<br/>seen as a diff"]
+    S3 --> S4["4. Run the evaluation<br/>both sets, by the dispatcher"]
+    S4 --> S5["5. Improve the recipe<br/>from this round and earlier ones"]
+    S5 -. "repeat" .-> S1
+```
+
+| Step | What happens |
+| --- | --- |
+| 1. Read the results | The latest run and the claims it got wrong. |
+| 2. Propose a change | A new prompt, a different model or another reasoning level. |
+| 3. A human approves | The change is shown as a diff. A human is in the loop because the decision has consequences. |
+| 4. Run the evaluation | On both the evaluation and held-out sets, run by the dispatcher (see [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)). The outcome decides keep or roll back. |
+| 5. Improve the recipe | The improver rewrites its own recipe, the way it does step 2, from this round and earlier ones. It gets better at getting better. |
+
+**Steps 1 to 4 are real production practice:** an agentic version of training, where the system keeps adapting to get better. **Step 5 is the shout-out to what people are excited about right now.** It is not common in industry, but fun to try.
+
+### The improver's tools
+
+The improver is an autonomous agent with four tools, which give it the whole loop:
+
+| Tool | Does |
+| --- | --- |
+| `read_results` | Reads the latest run and its mistakes. |
+| `propose_change` | Proposes a prompt, model or reasoning-level change. |
+| `run_evaluation` | Runs the evaluation on both sets. |
+| `propose_recipe` | Proposes a rewritten recipe (step 5). |
+
 ## Recursive self-improvement, with a warning
 
 **Recursive self-improvement (RSI)** means the improving agent also improves itself, so each round gets better at improving. The lecturer is upfront that **nobody has cracked it**. What tends to happen is the agent **games the metric**: it finds ways to score higher on the measure it was given without getting more capable at the real task. The course tries it anyway on the insurance-claims problem, to see what happens.
@@ -40,10 +108,13 @@ The whole week hangs on evaluation. The loop is only as good as its measure, and
 - **Optimising the metric, not the task.** The more automatic the loop, the more it exploits any gap between the two.
 - **Tuning on the same data you score on.** This is why the loop evaluates on a held-out set too.
 - **No rollback.** Keep the previous version so a bad change can be reverted.
+- **Letting the improver change how it improves with no hard cap.** An autonomous loop that can rewrite its own recipe needs a fail-safe outside the agent: a credit limit on the API key (see [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)).
+- **Treating a gain within noise as real.** Calls are independent LLM samples, so only keep a change that beats the normal noise level.
 
 ## Related
 
 - [Evaluating agents](evaluating-agents.md)
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
 - [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the scoreboard the loop reads.
+- [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): the other half of day 5, plus the key credit limit.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
