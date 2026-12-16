@@ -49,6 +49,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Agent teams, swarms and fleets
 - Scaling with a LangGraph dispatcher: fan-out, concurrency cap, retries and a 25-agent swarm
 - Swarm dispatch and scoreboard in the product
+- LLM as a judge with a reference answer
+- Self-improving agents
 - Making the product durable: dashboard sign-off, backend and resumable agent
 - Supabase: hosted Postgres for agent state
 - Human in the loop with LangGraph: interrupt and resume
@@ -111,6 +113,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── agent-teams-swarms-and-fleets.md
 │   ├── scaling-with-a-langgraph-dispatcher.md
 │   ├── swarm-dispatch-and-scoreboard-in-the-product.md
+│   ├── llm-as-a-judge-with-a-reference-answer.md
+│   ├── self-improving-agents.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md

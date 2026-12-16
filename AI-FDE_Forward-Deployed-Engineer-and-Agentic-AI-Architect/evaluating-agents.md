@@ -229,6 +229,7 @@ The weakness is that a model that approves everything still scores well. The lec
 
 ## Related
 
+- [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md): rubrics, grading against a golden answer, and Jev as the judge.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): plausible versus accurate, and measuring the business outcome.
 - [When to split into multiple agents](when-to-use-sub-agents.md): the independent evaluator as one reason to add an agent.
 - [Decision models (Jev)](jev-decision-models.md): confidence and accuracy by band for choice-style tasks.

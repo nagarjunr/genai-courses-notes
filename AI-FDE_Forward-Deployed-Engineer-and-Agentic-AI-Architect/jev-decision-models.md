@@ -125,5 +125,6 @@ The course uses Jev on an insurance claims queue. For each claim the state holds
 
 ## Related
 
+- [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md): Jev used as a fast grader.
 - [Tool calling](tool-calling.md): the other way to get structured actions out of a model.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): the heavier approach, where a model uses tools to look up facts and record the decision.

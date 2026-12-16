@@ -41,6 +41,8 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): what each term means, how teams differ from sub-agents, why use them, and the lecturer's caution about org-chart thinking.
 - [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): fan-out with `Send`, `max_concurrency`, `RetryPolicy`, a 25-agent swarm, scoring in Langfuse, and 5 versus 25 agents.
 - [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the dashboard dispatch with N agents, the evaluation scoreboard, results at 5 versus 25 agents, and why speed-up is not linear.
+- [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md): rubrics, the plausibility weak spot, grading A/B/C/F against a golden answer, and Jev as a fast cheap judge.
+- [Self-improving agents](self-improving-agents.md): the read, propose, approve, evaluate loop, the improver agent, and why recursive self-improvement tends to game the metric.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -130,6 +132,8 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md)
   - [x] [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)
   - [x] [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md)
+  - [x] [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
+  - [x] [Self-improving agents](self-improving-agents.md) (introduction)
 
 ### Week 3: AI FDE
 
