@@ -6,7 +6,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 ### The role
 
-- [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, the three weeks at a glance, and what job postings ask for.
+- [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, and what job postings ask for.
 
 ### Coding agents and the ADLC
 
@@ -75,6 +75,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 ### Quick reference
 
 - [Best practices for an AI FDE or architect](best-practices.md): one checklist of practical rules from all the notes, by topic, including how to evaluate and compare models.
+- [Course overview](course-overview.md): the topics and technologies of Weeks 1, 2 and 3 on one page.
 - [Course resources and further reading](course-resources.md): the course's links regrouped by topic, with course costs and a preview of Weeks 2 and 3.
 - [Week 1 summary sheet (PDF)](FDE+Week+1+Summary+Sheet.pdf): the course's own one-page cheat sheet, saved unchanged.
 - [Week 2 summary sheet (PDF)](FDE+Week+2+Summary+Sheet.pdf): the course's own cheat sheet for Week 2, saved unchanged.
