@@ -203,6 +203,8 @@ Source: [Comparing models: trade-offs, the Pareto frontier and plots](comparing-
 - **Build the agent from a config.** Model, reasoning effort and prompt as data, passed into the graph's state, so an improver (or you) can swap them and re-run an evaluation on demand. See [Self-improving agents](self-improving-agents.md).
 - **Calibrate a judge with known cases.** Give it the same answer, a wrong one, a vague one and a clearly better one, and check it returns B, F, C and A. See [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md).
 - **Know your noise before trusting a gain.** With 25 claims, repeat runs moved accuracy by several points. Use thousands of cases or model-generated test data when you can, and set a noise threshold so small gains are not counted. See [Self-improving agents](self-improving-agents.md).
+- **Choose versions on held-out results only.** The improver sees the evaluation set's mistakes, so judging by that set overfits (better on baggage, worse elsewhere). See [Self-improving agents](self-improving-agents.md).
+- **Keep a human approval on automated changes.** It turns self-improvement into a reviewed post-implementation process. Review runs in Langfuse **Sessions**.
 - **Keep a held-out set the loop never sees.** Same train/test discipline as machine learning, even though you tune prompts and models, not parameters.
 - **Put a hard credit limit on the API key.** A budget in the prompt is not a fail-safe for an autonomous agent. Set the cap at the provider. See [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md).
 - **Add real sign-in before going online.** Use a managed auth service, turn sign-ups off if the user set is fixed, and send only public keys to the browser.

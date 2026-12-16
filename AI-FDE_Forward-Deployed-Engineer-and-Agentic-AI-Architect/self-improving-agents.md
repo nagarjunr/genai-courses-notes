@@ -144,6 +144,31 @@ The human step does not need a hand-built LangGraph graph with `interrupt`. `cre
 
 The explicit LangGraph route is in [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md).
 
+## What happened in the lab
+
+| Round | What the improver did | Outcome |
+| --- | --- | --- |
+| 1: improve the claim agent | Proposed extra handling rules, because the mistakes showed recurring baggage-calculation errors and a failure to classify wildlife loss. A human approved. | **Rolled back.** Accuracy rose a little, but the judge's grade got worse and no measure beat the noise. |
+| Improve the improver | Proposed a rewritten recipe: inspect the current version, **diagnose each error individually** (root cause), propose a change with complete instructions, then run the evaluation. A human approved. | Mostly wordsmithing and a better method, but a sound one. |
+| 2: run again with the new recipe | Another, more general, attempt at the baggage problem. A human approved the change and a recipe update. | **Kept.** Held-out accuracy rose and the rule judged it beyond the noise. |
+
+The whole experiment, up to version 3, cost about **8 cents**. The lecturer was glad round 1 failed, because it made round 2's success a clearer result. Do not over-read one run: the sets are small and noisy, so "improving the improver worked" is a suggestive result, not proof.
+
+### Why decisions use only the held-out set
+
+The improver is shown the **evaluation set's** mistakes, so its proposals are tuned to that set's quirks (here, baggage calculations). If you chose versions by their evaluation-set score, you would quickly **overfit**: the agent would get better at those specifics and worse on claims that have nothing to do with baggage. So you can look at all the data, but you judge which version to take forward **only on held-out results**. That is also why round 1 failed: the changes helped what the improver had seen, not the held-out claims.
+
+### Where to see it: Langfuse sessions
+
+In Langfuse the **Sessions** menu groups the traces of one improvement run together. The lab's session held 6 traces. It is a tidy way to review everything about one set of improvements (see [Observability with Langfuse](observability-with-langfuse.md)).
+
+### Lessons to take to a business solution
+
+- **The improver agent is the practical part.** Using a second agent to change how the main agent works is a strong application of harness engineering. It works when the agent is **configurable**: config held in the LangGraph state, changeable by the improver.
+- **Human approval makes it a process, not a free-for-all.** It is a disciplined post-implementation review: look at what happened, suggest improvements, measure them.
+- **Recursive self-improvement is still a frontier idea,** less likely to go into a business solution tomorrow than the improver itself.
+- **More config means more power.** The more the config controls what the agent does, and the more flexible the recipe, the more the improver can do. Assignment ideas from the lecturer: offer a concise policy wording as a choice the improver can flip to, or a two-step model, or anything that takes it in a different direction.
+
 ## Recursive self-improvement, with a warning
 
 **Recursive self-improvement (RSI)** means the improving agent also improves itself, so each round gets better at improving. The lecturer is upfront that **nobody has cracked it**. What tends to happen is the agent **games the metric**: it finds ways to score higher on the measure it was given without getting more capable at the real task. The course tries it anyway on the insurance-claims problem, to see what happens.

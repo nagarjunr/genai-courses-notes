@@ -27,6 +27,13 @@ flowchart LR
 
 The publishable key is safe to expose. A secret key is not. Needing no secret here is a nice property of the design.
 
+## Setup outline (what, not every click)
+
+- The course's three handlers (**Dana, Marcus and Priya**) become three Supabase users, each with an email, the same strong password and "auto-confirm user" ticked (no confirmation email is sent).
+- The `.env` file gets `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (both from the project's Connect button under Framework) and `HANDLER_PASSWORD`. Save the file.
+- In Authentication, Sign In / Providers, turn off **Allow new users to sign up** and save.
+- A check cell confirms the settings are found, sign-ups are off and all three handlers can sign in. If it fails, recheck the passwords and that `.env` was saved.
+
 ## More options
 
 Supabase auth is feature-rich. Email and password is just the simplest. You can use social sign-on such as Google, or go passwordless with passkeys. Google sign-on needs setting up inside Google, which is tedious, so the course skips it, but it is fully supported.
@@ -35,7 +42,7 @@ If you took the lecturer's production-track course you used Clerk for this. It i
 
 ## A fail-safe credit limit on the OpenRouter key
 
-The lab also ends by checking that the OpenRouter API key has a **fixed credit limit**. The improver is told to stay within a budget, but it is autonomous and could change how it improves. So you want an absolute limit set outside the agent, at the key itself. (see [Self-improving agents](self-improving-agents.md))
+The lab also ends by checking that the OpenRouter API key has a **fixed credit limit**. In the OpenRouter dashboard, API Keys, edit the key and set a credit limit. The lecturer suggests **$1 a day**: a final hard stop even if the code's budget control fails. If you create a new key, overwrite `OPENROUTER_API_KEY` in `.env` and save. The improver is told to stay within a budget, but it is autonomous and could change how it improves. So you want an absolute limit set outside the agent, at the key itself. (see [Self-improving agents](self-improving-agents.md))
 
 ## Common pitfalls
 
