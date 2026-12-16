@@ -100,16 +100,49 @@ flowchart LR
 - An `evaluate(config, set_name)` function runs the dispatcher with a config on either the **evaluation set** or the **held-out set** (25 claims each), scores the run (decision, cost of mistakes and so on) and adds the amount spent to a running total.
 - The data already stores the handler's reason for each claim, which is the reference answer for the judge.
 
-### The improver's tools
+### Version 1 baseline, and the noise problem
 
+Version 1 on the evaluation set scored accuracy 0.8 and a judge grade of 1.25, with cost and time per claim recorded. On the held-out set the numbers looked similar, but the cost of mistakes was much higher, with many more claims wrong. The improver reads those mistakes to decide what to change.
+
+Run the held-out set a second time and the numbers moved: accuracy 0.64 to 0.68 and 0.68 to 0.72 (the lecturer gave both pairs for the two scores, decision and decision-plus-amount, so check against your own run), cost of mistakes fell a lot, the grade rose and time dropped slightly. That is **noise**: with only 25 claims per set, results swing run to run.
+
+- **A proper test uses 1,000 or 2,000 claims.** The course uses 25 only because bigger sets cost too much and take too long.
+- **If you have the budget, have a strong model generate lots of test data** and run on that.
+- Until then, take the numbers with a pinch of salt, and use the noise setting below so small wiggles are not treated as improvements.
+
+### The improver's settings
+
+| Setting | Meaning | Lab value |
+| --- | --- | --- |
+| **Objectives** | The floors on the held-out set: minimum accuracy and minimum judge grade. | Accuracy at least 60%, grade at least B |
+| **Noise** | How much a score must improve before it counts. Less than this is treated as noise. | |
+| **Tolerance** | How much a score may get worse before the change is unacceptable. | |
+| **Budget** | Total spend allowed for the whole loop. | 50 cents (change as you like) |
+| **Allowed models** | The models the improver may switch to, each with reasoning efforts. | GPT-6 Luna, Gemini 3.5 Flash Lite, DeepSeek V4.1 Flash |
+
+You can add your own models, including free ones or others on the Pareto frontier (see [Comparing models](comparing-models-pareto-plots.md)).
+
+Cost and time are compared as a **fraction of the old value**: 0.15 means 15% more, 1 means double. A decision function then applies the rules: keep the new variant if some measure improves beyond the noise and none gets worse than the tolerance, otherwise roll back.
+
+### The improver's tools
 The improver is an autonomous agent with four tools, which give it the whole loop:
 
 | Tool | Does |
 | --- | --- |
-| `read_results` | Reads the latest run and its mistakes. |
-| `propose_change` | Proposes a prompt, model or reasoning-level change. |
-| `run_evaluation` | Runs the evaluation on both sets. |
-| `propose_recipe` | Proposes a rewritten recipe (step 5). |
+| `read_results` | Returns, as JSON, the current config, its scores, its mistakes and its weakest explanations. |
+| `propose_change` | Takes new instructions, a model (checked against the allowed list), a reasoning effort and a rationale, and creates the new config version. |
+| `run_evaluation` | Runs the new version **once on the evaluation set and twice on the held-out set**, averages the held-out runs, applies the keep-or-roll-back rule and returns the verdict. |
+| `propose_recipe` | Proposes a new recipe, the explanation of how it goes about improving the agent (step 5). The starting recipe is simply: read results, propose a change, run the evaluation, improve the recipe. |
+
+### Human approval without writing a graph
+
+The human step does not need a hand-built LangGraph graph with `interrupt`. `create_agent` has **human-in-the-loop middleware**, a simpler shortcut that stays in the `create_agent` world. You list the tools to pause on and the allowed responses:
+
+- Pause on **`propose_change` and `propose_recipe`**, and allow **approve** or **reject**.
+- `make_improver` builds the agent with `create_agent`: the improver model (GPT-6 Luna at **medium** reasoning, since this is a harder task), the four tools, a system prompt that says it improves the claim agent's configuration and must follow its recipe one step at a time, the approval middleware, and an in-memory checkpointer (not Postgres, for the lab).
+- Helper functions print what the agent wants to change in a readable form, so the human sees a clear diff.
+
+The explicit LangGraph route is in [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md).
 
 ## Recursive self-improvement, with a warning
 
@@ -132,5 +165,6 @@ The whole week hangs on evaluation. The loop is only as good as its measure, and
 - [Evaluating agents](evaluating-agents.md)
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
 - [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the scoreboard the loop reads.
+- [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): the lower-level version of the approval step.
 - [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): the other half of day 5, plus the key credit limit.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
