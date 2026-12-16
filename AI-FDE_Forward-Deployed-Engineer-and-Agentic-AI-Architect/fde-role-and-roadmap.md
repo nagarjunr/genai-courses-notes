@@ -33,6 +33,35 @@ flowchart TD
 | **AI Architecture** | Designing large-scale AI systems that are accurate, scalable, secure and resilient. | 2 | Evals, observability, agentic RAG, memory, MCP, durable state, agent swarms, self-improvement (even recursive). LangGraph, Langfuse. |
 | **Forward Deployed Engineering** | Taking a customer's idea to a proven AI solution in production. The "AI solutions architecture" part. | 3 | Customer discovery, API and MCP gateways, the enterprise context layer, production deployment, cloud infrastructure, operational handover and adoption. AWS AgentCore and other cloud platforms. A mix of business and technical topics at a senior level. |
 
+### The three weeks at a glance
+
+The course's "Everything you can do" slide lists the topics and technologies for each week. Week 3 was shown as "coming right up".
+
+```mermaid
+flowchart LR
+    subgraph W1["Week 1: AI Engineering"]
+        direction TB
+        T1["Agent loops and tools, frontier LLMs, model selection, agent frameworks,<br/>coding agents, the ADLC, open-source and local models, token cost,<br/>context engineering, harness engineering"]
+        K1["Tech: OpenAI SDK, OpenRouter, LangChain, Claude Code, Claude Agent SDK"]
+    end
+    subgraph W2["Week 2: AI Architecture"]
+        direction TB
+        T2["System design, agent architecture, evals and observability, cost and speed trade-offs,<br/>agentic RAG and memory, MCP, durable state, human in the loop, swarms, self-improvement"]
+        K2["Tech: Langfuse, Qdrant / vector db, MCP, LangGraph, Supabase"]
+    end
+    subgraph W3["Week 3: Forward Deployed Engineering"]
+        direction TB
+        T3["Customer discovery, governance and compliance, security and guardrails,<br/>API and MCP gateways, enterprise context layer, enterprise integrations,<br/>cloud infrastructure, production deployment, operational handover, adoption"]
+        K3["Tech: serverless, AWS AgentCore Gateway, Policy, Memory and Runtime"]
+    end
+    W1 --> W2 --> W3
+    style W1 fill:#e6f4ea,stroke:#9bc5a8
+    style W2 fill:#fff4d6,stroke:#e0c26a
+    style W3 fill:#fde8e0,stroke:#e3a592
+```
+
+Week 3 is the only week built on one cloud: its technologies are **serverless** and four **AWS AgentCore** services (Gateway, Policy, Memory, Runtime). The week 3 topics are about half business (discovery, governance, handover, adoption) and half technical (security, gateways, context layer, deployment).
+
 Skills alone are not enough. You also need two kinds of **experience**.
 
 ### Experience 1: solve real business problems with LLMs or agents

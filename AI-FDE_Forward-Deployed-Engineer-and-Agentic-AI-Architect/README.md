@@ -6,7 +6,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 
 ### The role
 
-- [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, and what job postings ask for.
+- [What is an FDE? The role and the roadmap](fde-role-and-roadmap.md): the history of the title, the three skill sets and two kinds of experience, the three weeks at a glance, and what job postings ask for.
 
 ### Coding agents and the ADLC
 
@@ -124,9 +124,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [MCP architecture](mcp-architecture.md)
   - [x] [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md)
 - [x] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
-  - [x] [Durable execution and LangGraph](durable-execution-and-langgraph.md) (the improver and its recipe)
-  - [x] [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)
-  - [x] [Self-improvement in the product](self-improvement-in-the-product.md)
+  - [x] [Durable execution and LangGraph](durable-execution-and-langgraph.md) 
   - [x] [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md)
   - [x] [LangGraph state management](langgraph-checkpoints-and-threads.md)
   - [x] [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md)
@@ -137,7 +135,9 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)
   - [x] [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md)
   - [x] [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
-  - [x] [Self-improving agents](self-improving-agents.md) (introduction)
+  - [x] [Self-improving agents](self-improving-agents.md) (the improver and its recipe)
+  - [x] [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)
+  - [x] [Self-improvement in the product](self-improvement-in-the-product.md)
 
 ### Week 3: AI FDE
 
