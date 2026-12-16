@@ -52,6 +52,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - LLM as a judge with a reference answer
 - Self-improving agents
 - Supabase Auth for the dashboard
+- Self-improvement in the product
 - Making the product durable: dashboard sign-off, backend and resumable agent
 - Supabase: hosted Postgres for agent state
 - Human in the loop with LangGraph: interrupt and resume
@@ -117,6 +118,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── llm-as-a-judge-with-a-reference-answer.md
 │   ├── self-improving-agents.md
 │   ├── supabase-auth-for-the-dashboard.md
+│   ├── self-improvement-in-the-product.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md

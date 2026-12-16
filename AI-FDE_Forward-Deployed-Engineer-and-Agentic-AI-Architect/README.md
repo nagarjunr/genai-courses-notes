@@ -44,6 +44,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md): rubrics, the plausibility weak spot, grading A/B/C/F against a golden answer, and Jev as a fast cheap judge.
 - [Self-improving agents](self-improving-agents.md): the read, propose, approve, evaluate loop, the improver agent with its objectives, held-out set, recipe and four tools, and why recursive self-improvement tends to game the metric.
 - [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): handler sign-in, what goes in `.env`, other sign-on options, and the credit limit on the API key.
+- [Self-improvement in the product](self-improvement-in-the-product.md): versioned configs and recipes, the improvement page, Jev as judge, sign-in, and three rounds that took held-out accuracy to 96% with DeepSeek.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -125,12 +126,13 @@ What the course covers, by week. Ticked items have notes.
 - [x] Production-grade agent workflows in LangGraph: durable state, crash recovery and human in the loop
   - [x] [Durable execution and LangGraph](durable-execution-and-langgraph.md) (the improver and its recipe)
   - [x] [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)
+  - [x] [Self-improvement in the product](self-improvement-in-the-product.md)
   - [x] [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md)
   - [x] [LangGraph state management](langgraph-checkpoints-and-threads.md)
   - [x] [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md)
   - [x] [Supabase for agent state](supabase-for-agent-state.md)
   - [x] [Making the product durable](durable-approvals-in-the-product.md)
-- [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
+- [x] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
   - [x] [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md)
   - [x] [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)
   - [x] [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md)

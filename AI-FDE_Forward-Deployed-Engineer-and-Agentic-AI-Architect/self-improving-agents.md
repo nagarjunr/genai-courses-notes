@@ -190,6 +190,7 @@ The whole week hangs on evaluation. The loop is only as good as its measure, and
 - [Evaluating agents](evaluating-agents.md)
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
 - [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the scoreboard the loop reads.
+- [Self-improvement in the product](self-improvement-in-the-product.md): the same loop in the dashboard, with three rounds of results.
 - [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): the lower-level version of the approval step.
 - [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): the other half of day 5, plus the key credit limit.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
