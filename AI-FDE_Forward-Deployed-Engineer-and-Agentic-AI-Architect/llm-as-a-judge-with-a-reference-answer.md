@@ -80,6 +80,26 @@ The `state` holds the two texts, the `score` question type returns a number, and
 
 **Fast and cheap, but not magic.** His own comparison in a video found Jev's price not much below Luna's, but its latency clearly lower. By the time you read this, Jev may be out of fashion. Any free model on OpenRouter that supports structured outputs works just as well.
 
+## Calibrating the judge: four test rationales
+
+Before trusting the judge, the lecturer fed it one known claim with four hand-made agent answers and checked it gave the expected grade:
+
+| Agent answer given | Expected | Jev gave |
+| --- | --- | --- |
+| The handler's own reason, word for word | B | B |
+| The reason from a different claim | F | F |
+| A vague version of the reason | C | C |
+| A clearer rewrite than the handler's | A | A |
+
+This is the cheap way to calibrate a judge: build a few cases where you know the right grade and confirm it agrees.
+
+Two design details from the lab:
+
+- **The A grade is worded narrowly** ("clearly better expressed") to stop the judge giving everything an A.
+- **Two true/false side questions** are asked in the same call: do the two answers have the *same grounds*, and do they cite the *same policy section*? These give a small explanation behind the grade, since a decision model cannot write a rationale. (A decision model returns these as extra answers.)
+
+The judge is also so cheap it is "below rounding error" in the run cost.
+
 ## Common pitfalls
 
 - **Trusting the grade as ground truth.** It is another model's opinion. Spot-check a sample against human grading, especially after changing the rubric.

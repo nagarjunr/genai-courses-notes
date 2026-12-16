@@ -84,6 +84,22 @@ flowchart LR
 
 **Steps 1 to 4 are real production practice:** an agentic version of training, where the system keeps adapting to get better. **Step 5 is the shout-out to what people are excited about right now.** It is not common in industry, but fun to try.
 
+### Making the agent changeable: the config
+
+For an improver to change an agent, the agent must be built **from data, not hard-coded**. The lab does this with one **config** holding the three things the improver may vary: the **model name**, the **reasoning effort** and the **prompt** (the system instructions). Every version of the agent is a config with a version number. Version 1 is the starting point: a plain claims-handler prompt, GPT-6 Luna, low reasoning effort.
+
+```mermaid
+flowchart LR
+    CFG["config<br/>model, reasoning effort, prompt"] --> ST["Dispatcher state"]
+    ST --> W["work_claim node"]
+    W --> MA["make_agent(config)"]
+    MA --> AG["Claims agent<br/>record_decision, calculate_payout"]
+```
+
+- The config goes in as part of the dispatcher's **initial state**, so every parallel `work_claim` builds its agent from it with `make_agent(config)`. This is the one change to yesterday's dispatcher graph (see [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)).
+- An `evaluate(config, set_name)` function runs the dispatcher with a config on either the **evaluation set** or the **held-out set** (25 claims each), scores the run (decision, cost of mistakes and so on) and adds the amount spent to a running total.
+- The data already stores the handler's reason for each claim, which is the reference answer for the judge.
+
 ### The improver's tools
 
 The improver is an autonomous agent with four tools, which give it the whole loop:
