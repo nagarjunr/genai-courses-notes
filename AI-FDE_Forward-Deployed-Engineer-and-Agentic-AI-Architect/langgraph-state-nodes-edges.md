@@ -146,6 +146,8 @@ Nothing here is specific to LLMs. LangGraph is a framework for running **any wor
 
 ## Related
 
+- [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): reducers and conditional edges used for fan-out, with no LLM.
+
 - [LangGraph state management: reducers, checkpoints and threads](langgraph-checkpoints-and-threads.md): the next step.
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): why graphs and durable state matter.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): the wizard that builds a similar graph for you.

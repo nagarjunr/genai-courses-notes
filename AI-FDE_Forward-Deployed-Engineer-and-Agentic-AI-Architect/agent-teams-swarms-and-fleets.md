@@ -109,6 +109,7 @@ He dislikes over-anthropomorphising agents: giving them human roles and responsi
 
 - [When to split into multiple agents](when-to-use-sub-agents.md): sub-agents and their reasons.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md): the "human-like agents" trap.
+- [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): running a swarm of 25 agents with fan-out, caps and retries.
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): how LangGraph helps control a swarm.
 - [Coding agents: be the boss](coding-agents-be-the-boss.md): Claude Code agent teams.
 - [Evaluating agents](evaluating-agents.md): measuring whether more agents help.

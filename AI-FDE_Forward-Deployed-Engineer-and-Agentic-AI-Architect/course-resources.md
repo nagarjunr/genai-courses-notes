@@ -144,7 +144,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | Claude Code agent teams | https://code.claude.com/docs/en/agent-teams | [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md) |
 | Kimi Agent Swarm | https://www.kimi.com/blog/agent-swarm | [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md) |
 | LangSmith Fleet | https://www.langchain.com/langsmith/fleet | [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md) |
-| Langfuse scores via SDK | https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk |  |
+| Langfuse scores via SDK | https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk | [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md) |
 
 ### Day 5: Self-improvement and RSI
 

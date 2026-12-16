@@ -47,6 +47,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Observability with Langfuse
 - LangGraph basics: state, nodes, edges
 - Agent teams, swarms and fleets
+- Scaling with a LangGraph dispatcher: fan-out, concurrency cap, retries and a 25-agent swarm
 - Making the product durable: dashboard sign-off, backend and resumable agent
 - Supabase: hosted Postgres for agent state
 - Human in the loop with LangGraph: interrupt and resume
@@ -107,6 +108,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── supabase-for-agent-state.md
 │   ├── durable-approvals-in-the-product.md
 │   ├── agent-teams-swarms-and-fleets.md
+│   ├── scaling-with-a-langgraph-dispatcher.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md
