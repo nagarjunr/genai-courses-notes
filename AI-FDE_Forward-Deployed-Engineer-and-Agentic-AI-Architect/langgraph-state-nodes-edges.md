@@ -91,6 +91,16 @@ flowchart TB
 
 The agent loops through `tools` until it is ready, then `decide` routes to an approval step, straight to payment, or to the end (for example a decline or a referral). The conditional edges come from `after_agent` and `after_decide`, which the lab defines.
 
+## Practical points from building the claim graph
+
+- **`create_agent` returns a graph, not an agent object.** Its type is `langgraph.graph.state.CompiledStateGraph`. You can draw it (the compiled graph has a Mermaid drawing method, and in a Jupyter notebook just typing the variable displays the picture). The drawing is a simple model-and-tools graph. Do not read the dotted line from tools back to the model too literally: the lecturer suspects it is a quirk of how the diagram is generated.
+- **State as a `TypedDict`.** List the fields as keys. `ClaimState` holds `messages` (the chat messages), `claim_id`, `decision`, `payout`, `rationale` and `approved_by`. Pydantic objects also work and are common, and almost any type is allowed.
+- **Any function that takes a state and returns a piece of state is a node.** A reducer merges what it returns into the current state.
+- **Bind tools and structured output before using a model in a node.** Unlike `create_agent`, you must call the model's `bind_tools(...)` for the agent node, and `with_structured_output(...)` for a node that must return a structured decision.
+- **Routing functions hold the decision logic.** `after_agent` returns `tools` if the model called tools, otherwise `decide`. `after_decide` returns `end` if the decision is not approve, `approval` if the payout is above the approval limit ($1,000 here), and otherwise `pay`.
+- **`compile` with the checkpointer** turns the builder into the runnable graph.
+- **Trace the graph on paper.** Match each node to its function and each edge to its code. Nothing is magic. If it is a lot at first, remember `create_agent` does it all too, and a simpler graph first is fine.
+
 ## State is immutable, which does not mean it never changes
 
 The state of the system obviously changes as the workflow runs. What "immutable" means is that **a given state object cannot be modified**. It is a snapshot of the universe. A node does not dig into the object and change its fields. It takes one snapshot and produces a **new** one. So state X is immutable, state Y is immutable, but you move from X to Y. The same idea is used in other graph and state frameworks such as React Redux.

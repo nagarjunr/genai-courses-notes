@@ -120,6 +120,27 @@ flowchart TB
 | **Save the state before moving on** | With `durability="sync"`, each checkpoint is written **before** the next step runs. |
 | **Test it by stopping the run** | Kill the run part way, run it again and **count the payments**. |
 
+## What the lab showed
+
+Run on the UnderCover graph, with a Postgres checkpointer on Supabase:
+
+| Scenario | Result |
+| --- | --- |
+| A small claim (a $243 payout) | Ran straight through to `pay`. The run was checkpointed in Postgres. |
+| A $3,750 claim | Paused at the approval node with a message that a handler must approve. The interrupt payload shows why it paused. A second `invoke` with `Command(resume=...)` and the handler's name finished it and paid. |
+| Payments table | Both payments recorded, and the approved one shows who approved it. |
+| Calling `pay` again by hand | Said "already paid". The node checks the database first, so a repeat cannot pay twice. |
+| **Crash**: a $2,240 claim waiting for approval, then the Python kernel is restarted | The new process knew nothing locally, but after reconnecting it still reported the claim as waiting. A handler approved, and it paid. |
+| State history | Shows the checkpoints in order: start, agent, tools, agent, decide, approval, pay. You can rewind to any of them. |
+
+Lessons:
+
+- **Resume works across processes and machines.** The only link is the thread ID and the database URL, so another computer pointed at the same database could approve the claim. (The lecturer suggests trying it.)
+- **The `pay` node protects itself.** It is a plain function that inserts a payment only if none exists for that claim, in a single query. Design every node on the assumption it may run again, so it checks the state and the database and never does something twice. This is the "check the system of record" defence from above.
+- **Look at the checkpoints.** In the Supabase table editor, switch the schema to the one the lab uses, open the checkpoints table, and you see one row per checkpoint with its thread ID.
+- **Read the interrupt result.** The invoke result shows the graph is paused, and the pause message carries the data the human needs.
+- The lab only supports approval. As an exercise idea, add a way to reject.
+
 ## Common pitfalls
 
 - **Editing the old state inside a node.** It mutates a snapshot and corrupts checkpoints. Return an update.
