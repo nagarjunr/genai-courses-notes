@@ -276,7 +276,7 @@ Source: [What is an FDE?](fde-role-and-roadmap.md).
 
 ## 10. Leading a client project
 
-Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md).
+Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md), [Systems architecture around the agent](systems-architecture-around-the-agent.md), [Where the agent runs](where-the-agent-runs.md).
 
 - **Set evals, a baseline and success criteria in discovery.** Agree how success is measured in business terms before building, and measure where the client is today.
 - **Plan adoption on day one.** Name who must use the solution and how adoption success will be judged.
@@ -288,6 +288,10 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 - **Transfer knowledge to the client's engineers** during development, and help make sure the client has the right people in the right seats.
 - **Before ranking use cases, ask three questions.** Does it avoid the Week 2 traps, does it use proprietary data, integrations and evals, and is it automation, acceleration or differentiation? Rank differentiation first. RICE (reach, impact, confidence, effort) can then order the shortlist.
 - **Feed learnings back to your employer** or your management: common components, a shared data layer, and the next project idea for the client's discovery.
+- **Put shared layers around the agents.** Common LLM and MCP gateways (models, versions, tool permissions, monitoring), common integrations to internal systems, and an enterprise context layer fed from sources of truth, with data quality and governance behind it.
+- **Keep those layers lightweight for now.** Avoid heavyweight, opinionated platforms; expect a redesign within a year. Keep prompts with the applications, not in a central template store.
+- **Host agents like any Python program first.** Lambda, ECS, Cloud Run, Kubernetes or Render. The agent is I/O bound; inference and tools do the heavy lifting.
+- **Choose a managed runtime for the extras,** such as identity, memory and permissions, not for scaling. Be wary of lab-run agents: you get the lab's harness and only its models.
 - **Keep ownership, governance and change management running through every phase.**
 
 ## Adding to this page

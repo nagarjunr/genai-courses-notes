@@ -25,6 +25,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Working with coding agents, MCP and skills, the ADLC, hardening a repo
 - The Agent Development Lifecycle: five phases of a client project
 - Prioritising AI use cases: automation, acceleration, differentiation
+- Systems architecture around the agent: gateways, integrations, context layer
+- Where the agent runs: own infrastructure, managed runtime, lab-run
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -84,6 +86,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── adlc-and-the-project-brief.md
 │   ├── agent-development-lifecycle.md
 │   ├── prioritising-ai-use-cases.md
+│   ├── systems-architecture-around-the-agent.md
+│   ├── where-the-agent-runs.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
