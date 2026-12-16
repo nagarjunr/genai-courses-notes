@@ -105,11 +105,16 @@ Escalating is usually good, but trade it off against:
 ## Common pitfalls
 
 - **Side effects before `interrupt()`.** The node reruns on resume, so they run twice. Put payments in their own node after the approval.
+- **Catching the interrupt by accident.** `interrupt()` works by raising an exception that LangGraph catches. If your node wraps code in a broad `try`/`except` that catches high-level exceptions, you can swallow LangGraph's own exception, and then interrupt silently stops working. If interrupt misbehaves, check your exception handling first.
 - **Resuming with a different thread ID.** The graph needs the same `config` to find the saved state.
 - **No checkpointer.** `interrupt` needs saved state to wait on (my addition, since the pause relies on the checkpointer from the previous note).
 - **Sending everything for approval.** It causes decision fatigue and delay.
 - **Showing too little.** A handler with only the claim cannot decide well. Decide what context they need.
 - **Not recording the decision.** Keep who, when and what they saw.
+
+## A framework trade-off
+
+`interrupt` is a good example of what an opinionated framework gives you and what it costs. It makes something that could be complex very clean, but it works through framework "voodoo" (raising and catching exceptions). If you do something the framework does not expect, you get weird behaviour and puzzling stack traces: you are fighting the framework. That is the downside of a framework like LangGraph, against the upside of durable execution out of the box. See [The spectrum of agent frameworks](agent-frameworks.md).
 
 ## Vocabulary
 

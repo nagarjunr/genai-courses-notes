@@ -38,6 +38,7 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 - [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): `interrupt` and `Command(resume=...)`, why the node runs again, and how to design the human's step.
 - [Supabase: hosted Postgres for records and agent state](supabase-for-agent-state.md): the free tier, the session pooler, setup tips, and the plan for the Day 3 lab.
 - [Making the product durable: sign-off in the dashboard](durable-approvals-in-the-product.md): the dashboard, backend and agent design, the phased Claude Code build, and the five-claim run with three payments.
+- [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): what each term means, how teams differ from sub-agents, why use them, and the lecturer's caution about org-chart thinking.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -124,6 +125,7 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Supabase for agent state](supabase-for-agent-state.md)
   - [x] [Making the product durable](durable-approvals-in-the-product.md)
 - [ ] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
+  - [x] [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md)
 
 ### Week 3: AI FDE
 

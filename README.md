@@ -46,6 +46,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Evaluating agents: eval types, metric portfolio, confusion matrices
 - Observability with Langfuse
 - LangGraph basics: state, nodes, edges
+- Agent teams, swarms and fleets
 - Making the product durable: dashboard sign-off, backend and resumable agent
 - Supabase: hosted Postgres for agent state
 - Human in the loop with LangGraph: interrupt and resume
@@ -105,6 +106,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── human-in-the-loop-with-langgraph.md
 │   ├── supabase-for-agent-state.md
 │   ├── durable-approvals-in-the-product.md
+│   ├── agent-teams-swarms-and-fleets.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md
