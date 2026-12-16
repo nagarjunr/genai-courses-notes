@@ -51,6 +51,8 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 - [The agent loop](agent-loop.md): the big picture (user, harness, LLM, tools), tool calling in a loop, the message history as memory, and a worked maze example.
 - [Harness engineering](harness-engineering.md): from prompt to context to harness engineering, the seven parts of an agent harness, and self-improvement.
 - [The spectrum of agent frameworks](agent-frameworks.md): from direct LLM calls to batteries-included harnesses, and how to choose.
+- [Governance of an AI project](ai-project-governance.md): the three governance groups, the sponsor sign-off at the end of each phase, what is different for AI, and why to treat agents as software assets rather than staff.
+- [How much autonomy to give an agent](how-much-autonomy-to-give-an-agent.md): the risk-based decision, automatic versus approval-first versus prohibited actions, and the review screen, audit trail and delay plan.
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 - [Building your own harness, and reviewing it](building-your-own-harness.md): the to-do list, per-claim sub-agent, look-up tools and retries built by hand on `create_agent`, and why human code review and process updates matter.
@@ -183,6 +185,8 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Prioritising AI use cases](prioritising-ai-use-cases.md)
   - [x] [Systems architecture around the agent](systems-architecture-around-the-agent.md)
   - [x] [Where the agent runs](where-the-agent-runs.md)
+  - [x] [Governance of an AI project](ai-project-governance.md)
+  - [x] [How much autonomy to give an agent](how-much-autonomy-to-give-an-agent.md)
 - [ ] Securing agents against prompt injection and the lethal trifecta, with guardrails, policies and AI gateways
 - [ ] A data and integration architecture for agents: an enterprise context layer and an MCP gateway
 - [ ] Deploying LangGraph agents to production with AWS Bedrock AgentCore Runtime, Gateway, Policy and Memory

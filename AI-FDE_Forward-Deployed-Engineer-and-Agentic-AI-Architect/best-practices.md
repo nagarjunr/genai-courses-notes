@@ -276,7 +276,7 @@ Source: [What is an FDE?](fde-role-and-roadmap.md).
 
 ## 10. Leading a client project
 
-Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md), [Systems architecture around the agent](systems-architecture-around-the-agent.md), [Where the agent runs](where-the-agent-runs.md).
+Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md), [Systems architecture around the agent](systems-architecture-around-the-agent.md), [Where the agent runs](where-the-agent-runs.md), [Governance of an AI project](ai-project-governance.md), [How much autonomy](how-much-autonomy-to-give-an-agent.md).
 
 - **Set evals, a baseline and success criteria in discovery.** Agree how success is measured in business terms before building, and measure where the client is today.
 - **Plan adoption on day one.** Name who must use the solution and how adoption success will be judged.
@@ -292,6 +292,11 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 - **Keep those layers lightweight for now.** Avoid heavyweight, opinionated platforms; expect a redesign within a year. Keep prompts with the applications, not in a central template store.
 - **Host agents like any Python program first.** Lambda, ECS, Cloud Run, Kubernetes or Render. The agent is I/O bound; inference and tools do the heavy lifting.
 - **Choose a managed runtime for the extras,** such as identity, memory and permissions, not for scaling. Be wary of lab-run agents: you get the lab's harness and only its models.
+- **Agree governance at inception.** Name the sponsors, roles and a sign-off tollgate at the end of each phase: scope and budget, approve the build, go/no-go, program success, change management.
+- **Set up three governance levels:** a weekly working group, a monthly project committee, and monthly or quarterly firm-wide leadership that checks for overlap across projects.
+- **Decide autonomy per action, by risk.** Weigh risk appetite, consequence, verifiability, reversibility, and security, privacy and IP. Split actions into automatic, approval first and prohibited.
+- **Turn human-in-the-loop decisions into product features:** a review screen, an audit trail, and a delay plan (timeouts, escalation, delayed large payments, no double payments).
+- **Track agents as software assets, not staff.** Give them scoped technical identity and spending limits, but keep an inventory framed by the problem each solves, with an accountable business owner. Push back gently on HR-style rosters and org charts.
 - **Keep ownership, governance and change management running through every phase.**
 
 ## Adding to this page

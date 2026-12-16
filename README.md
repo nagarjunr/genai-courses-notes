@@ -27,6 +27,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Prioritising AI use cases: automation, acceleration, differentiation
 - Systems architecture around the agent: gateways, integrations, context layer
 - Where the agent runs: own infrastructure, managed runtime, lab-run
+- Governance of an AI project: who decides, tollgates, agents as assets
+- How much autonomy to give an agent: a risk-based decision
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -88,6 +90,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── prioritising-ai-use-cases.md
 │   ├── systems-architecture-around-the-agent.md
 │   ├── where-the-agent-runs.md
+│   ├── ai-project-governance.md
+│   ├── how-much-autonomy-to-give-an-agent.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
