@@ -103,7 +103,8 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 
 ### Leading client projects (Week 3)
 
-- [The Agent Development Lifecycle: five phases of a client project](agent-development-lifecycle.md): where you stand at the start of Week 3, the second meaning of ADLC, the five phases from discovery to maintenance, and why R&D is the hardest to sell.
+- [The Agent Development Lifecycle: five phases of a client project](agent-development-lifecycle.md): where you stand at the start of Week 3, the second meaning of ADLC, the five phases from discovery to maintenance, and why R&D is the hardest to sell, plus what the FDE does in each phase, adoption, and feedback to your employer.
+- [Prioritising AI use cases](prioritising-ai-use-cases.md): RICE, the rising bar from automation to acceleration to differentiation, and three questions for each use case.
 
 ### Quick reference
 
@@ -177,6 +178,7 @@ What the course covers, by week. Ticked items have notes.
 
 - [ ] Leading AI initiatives with clients, from discovery and metrics to governance, responsible AI and handover
   - [x] [The Agent Development Lifecycle](agent-development-lifecycle.md)
+  - [x] [Prioritising AI use cases](prioritising-ai-use-cases.md)
 - [ ] Securing agents against prompt injection and the lethal trifecta, with guardrails, policies and AI gateways
 - [ ] A data and integration architecture for agents: an enterprise context layer and an MCP gateway
 - [ ] Deploying LangGraph agents to production with AWS Bedrock AgentCore Runtime, Gateway, Policy and Memory

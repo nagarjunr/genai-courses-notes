@@ -117,11 +117,57 @@ Of the five, R&D is the hardest to get buy-in for. It is the one that is unusual
 
 What helps: strong business leadership, governance, change management, communication and risk management. You can still align everyone on a **target milestone date**, as long as you also name the **major risks** attached to it and the **R&D proof points** needed before you can commit to it. Those conversations, and the buy-in that follows, are what make a project with built-in uncertainty succeed.
 
+## The FDE through the lifecycle
+
+In all five phases the FDE is the **bridge between the business and the technical teams**.
+
+```mermaid
+flowchart LR
+    A["<b>Discovery</b><br/>Flesh out use cases,<br/>set a baseline and<br/>success criteria"]
+    B["<b>R&D</b><br/>Curate data, prototype,<br/>experiment, plan B and C"]
+    C["<b>Development</b><br/>Build with the client's<br/>engineers: integrations,<br/>guardrails, evals,<br/>observability"]
+    D["<b>Implementation</b><br/>Deploy, hand over<br/>(runbook, service owner),<br/>drive adoption"]
+    E["<b>Maintenance</b><br/>Feedback to your<br/>employer: what the<br/>product lacked"]
+    A --> B --> C --> D --> E
+    E -. "more ideation: next project" .-> A
+    style A fill:#e6f4ea,stroke:#7fbf93
+    style B fill:#fff4d6,stroke:#e0c26a
+    style C fill:#fde8e0,stroke:#e3a592
+    style D fill:#e3f0fa,stroke:#86b6dc
+    style E fill:#f6e5f0,stroke:#cf93b8
+```
+
+- **Discovery.** Help flesh out use cases, make sure there is a baseline, and identify success criteria tied to the evals. See [Prioritising AI use cases](prioritising-ai-use-cases.md).
+- **R&D.** Sleeves rolled up: curate data, make sure there is a **proprietary data advantage**, prototype and experiment to learn what is possible. Also work on a **plan B and plan C**. If experiments show plan A cannot meet the business goal or the timeline, you already have alternatives that still deliver value in time, perhaps by approaching the problem differently.
+- **Development.** Build with the client's engineers and make sure there is **knowledge transfer**. Handle integrations, guardrails (covered in the next days), evals and observability, and implement the framework decisions made in R&D.
+- **Across discovery, R&D and development.** Help with **talent**: that the client has the right people in the right seats to support the build.
+- **Implementation.** Deployment, and handover: how will operations keep it running? And **adoption**: how do you make sure it is actually used?
+- **Maintenance.** The client's team often takes over here, but there is a part that matters to the FDE (below).
+
+### Adoption is part of your job, indirectly
+
+Big AI initiatives are often delivered with a declaration of victory, then not used as envisioned after go-live. Making sure the product is used after implementation is a big task for an FDE. It is the business sponsor's job to get people using it, but your role is to **influence**: make sure the right questions are asked, the right communication is in place and the right people are talking. If nobody uses it, the project was not a success, whoever's job that was. Think beyond your direct remit.
+
+### Feedback to your employer
+
+This applies when you are assigned to a client from an AI lab or a consulting house. At the end of the project, take your learnings back to your own employer:
+
+- to run future lifecycles better, and so your employer can run future implementations better for all its clients;
+- to propose **common components** (as far as the client contract allows) that can be reused across implementations.
+
+It applies to internal FDEs too: your internal teams are your customers. Take what you learned to management, for example a **common data layer** that other areas of the company could use later.
+
+A senior FDE also uses this moment to **suggest the next thing the client could work on**. That feeds the discovery phase of the next project (the "more ideation" arrow above).
+
+Why know this now: you will be involved throughout the lifecycle, and interviews ask things like "what matters early in a project?" and "how do you deal with uncertainty in an AI implementation?"
+
 ## Common pitfalls
 
 - **Skipping evals in discovery.** Without a baseline and success criteria, you cannot show the project worked.
 - **Leaving adoption to the end.** Plan who must use it, and how success is judged, in phase 1.
 - **Promising a date before R&D.** Commit only once the proof points are met, or state the risks with the date.
+- **Declaring victory at go-live.** A delivered system nobody uses is not a success; follow adoption through.
+- **Having only plan A.** Prepare plan B and C during R&D.
 - **Walking away at handover.** Maintenance (monitoring, drift, retiring) is part of the job.
 - **Treating the phases as a fixed standard.** They are common themes, not a rule book.
 
@@ -140,6 +186,7 @@ What helps: strong business leadership, governance, change management, communica
 
 - [The ADLC and the project brief](adlc-and-the-project-brief.md): the two meanings and the other (coding-agent) ADLC
 - [What is an FDE?](fde-role-and-roadmap.md)
+- [Prioritising AI use cases](prioritising-ai-use-cases.md): the discovery-phase step of choosing what to build first
 - [Evaluating agents](evaluating-agents.md)
 - [Observability with Langfuse](observability-with-langfuse.md)
 - [Best practices](best-practices.md)

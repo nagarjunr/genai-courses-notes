@@ -276,13 +276,18 @@ Source: [What is an FDE?](fde-role-and-roadmap.md).
 
 ## 10. Leading a client project
 
-Source: [The Agent Development Lifecycle](agent-development-lifecycle.md).
+Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prioritising AI use cases](prioritising-ai-use-cases.md).
 
 - **Set evals, a baseline and success criteria in discovery.** Agree how success is measured in business terms before building, and measure where the client is today.
 - **Plan adoption on day one.** Name who must use the solution and how adoption success will be judged.
 - **Curate the client's proprietary data early.** It is a main way the solution differentiates the client.
 - **Protect time for R&D, and say it is uncertain.** Align on a target date, but state the major risks and the proof points needed to commit to it.
 - **Plan maintenance before handover.** Monitoring, incident handling, human feedback, drift and bias tests, and a plan to upgrade, merge or retire systems.
+- **Prepare a plan B and plan C during R&D.** If experiments show plan A will not meet the goal or timeline, you already have alternatives that still deliver value.
+- **Drive adoption even when it is not your job.** Influence the sponsor: ask the right questions, set up communication, get the right people talking. An unused project is not a success.
+- **Transfer knowledge to the client's engineers** during development, and help make sure the client has the right people in the right seats.
+- **Before ranking use cases, ask three questions.** Does it avoid the Week 2 traps, does it use proprietary data, integrations and evals, and is it automation, acceleration or differentiation? Rank differentiation first. RICE (reach, impact, confidence, effort) can then order the shortlist.
+- **Feed learnings back to your employer** or your management: common components, a shared data layer, and the next project idea for the client's discovery.
 - **Keep ownership, governance and change management running through every phase.**
 
 ## Adding to this page

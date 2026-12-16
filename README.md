@@ -24,6 +24,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Reading AI benchmarks (Artificial Analysis, METR)
 - Working with coding agents, MCP and skills, the ADLC, hardening a repo
 - The Agent Development Lifecycle: five phases of a client project
+- Prioritising AI use cases: automation, acceleration, differentiation
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -82,6 +83,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── mcp-and-skills.md
 │   ├── adlc-and-the-project-brief.md
 │   ├── agent-development-lifecycle.md
+│   ├── prioritising-ai-use-cases.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
