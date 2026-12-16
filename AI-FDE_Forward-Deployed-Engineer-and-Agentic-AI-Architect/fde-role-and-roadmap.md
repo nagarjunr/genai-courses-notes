@@ -33,7 +33,7 @@ flowchart TD
 | **AI Architecture** | Designing large-scale AI systems that are accurate, scalable, secure and resilient. | 2 | Evals, observability, agentic RAG, memory, MCP, durable state, agent swarms, self-improvement (even recursive). LangGraph, Langfuse. |
 | **Forward Deployed Engineering** | Taking a customer's idea to a proven AI solution in production. The "AI solutions architecture" part. | 3 | Customer discovery, API and MCP gateways, the enterprise context layer, production deployment, cloud infrastructure, operational handover and adoption. AWS AgentCore and other cloud platforms. A mix of business and technical topics at a senior level. |
 
-For the topics and technologies in each week, see the [course overview](course-overview.md).
+For the topics and technologies in each week, see [what you learn in three weeks](README.md#what-you-learn-in-three-weeks).
 
 Skills alone are not enough. You also need two kinds of **experience**.
 
@@ -95,5 +95,4 @@ Note on the last two rows: the lecture said 41% needed all five and 48% "at leas
 
 - [Best practices for an AI FDE or architect](best-practices.md): section 9 on getting ready for the role.
 - [Comparing models: trade-offs, the Pareto frontier and plots](comparing-models-pareto-plots.md): the FDE habit of testing models on the customer's task.
-- [Course overview](course-overview.md): topics and technologies for each of the three weeks.
 - [Index of notes](README.md): the course roadmap by week.

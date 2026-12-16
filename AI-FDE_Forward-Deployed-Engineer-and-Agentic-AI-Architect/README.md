@@ -2,6 +2,37 @@
 
 Short, self-contained notes on how LLM agents work, one concept per file. Each note has its own explanation, code and diagrams (Mermaid, which GitHub and VS Code render), and can be read on its own.
 
+## What you learn in three weeks
+
+The course builds three skill sets, one per week (see [the role and the roadmap](fde-role-and-roadmap.md)). Each box lists the topics and technologies the course covers that week. The topic list in the [course roadmap](#course-roadmap) below links to the notes.
+
+```mermaid
+flowchart LR
+    subgraph W1["Week 1: AI Engineering"]
+        direction TB
+        T1["Agent loops and tools, frontier LLMs, model selection, agent frameworks,<br/>coding agents, the ADLC, open-source and local models, token cost,<br/>context engineering, harness engineering"]
+        K1["Tech: OpenAI SDK, OpenRouter, LangChain, Claude Code, Claude Agent SDK"]
+    end
+    subgraph W2["Week 2: AI Architecture"]
+        direction TB
+        T2["System design, agent architecture, evals and observability, cost and speed trade-offs,<br/>agentic RAG and memory, MCP, durable state, human in the loop, swarms, self-improvement"]
+        K2["Tech: Langfuse, Qdrant / vector db, MCP, LangGraph, Supabase"]
+    end
+    subgraph W3["Week 3: Forward Deployed Engineering"]
+        direction TB
+        T3["Customer discovery, governance and compliance, security and guardrails,<br/>API and MCP gateways, enterprise context layer, enterprise integrations,<br/>cloud infrastructure, production deployment, operational handover, adoption"]
+        K3["Tech: serverless, AWS AgentCore Gateway, Policy, Memory and Runtime"]
+    end
+    W1 --> W2 --> W3
+    style W1 fill:#e6f4ea,stroke:#9bc5a8
+    style W2 fill:#fff4d6,stroke:#e0c26a
+    style W3 fill:#fde8e0,stroke:#e3a592
+```
+
+Week 3 is the only week built on one cloud: its technologies are **serverless** and four **AWS AgentCore** services (Gateway, Policy, Memory, Runtime). The week 3 topics are about half business (discovery, governance, handover, adoption) and half technical (security, gateways, context layer, deployment).
+
+Week 3 is the only week built on one cloud: its technologies are **serverless** and four **AWS AgentCore** services (Gateway, Policy, Memory, Runtime). Its topics are about half business (discovery, governance, handover, adoption) and half technical (security, gateways, context layer, deployment).
+
 ## Index
 
 ### The role
@@ -75,7 +106,6 @@ Short, self-contained notes on how LLM agents work, one concept per file. Each n
 ### Quick reference
 
 - [Best practices for an AI FDE or architect](best-practices.md): one checklist of practical rules from all the notes, by topic, including how to evaluate and compare models.
-- [Course overview](course-overview.md): the topics and technologies of Weeks 1, 2 and 3 on one page.
 - [Course resources and further reading](course-resources.md): the course's links regrouped by topic, with course costs and a preview of Weeks 2 and 3.
 - [Week 1 summary sheet (PDF)](FDE+Week+1+Summary+Sheet.pdf): the course's own one-page cheat sheet, saved unchanged.
 - [Week 2 summary sheet (PDF)](FDE+Week+2+Summary+Sheet.pdf): the course's own cheat sheet for Week 2, saved unchanged.

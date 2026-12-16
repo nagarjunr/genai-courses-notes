@@ -76,7 +76,6 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 ├── AI-FDE_Forward-Deployed-Engineer-and-Agentic-AI-Architect/
 │   ├── README.md
 │   ├── fde-role-and-roadmap.md
-│   ├── course-overview.md
 │   ├── reading-ai-benchmarks.md
 │   ├── coding-agents-be-the-boss.md
 │   ├── mcp-and-skills.md
