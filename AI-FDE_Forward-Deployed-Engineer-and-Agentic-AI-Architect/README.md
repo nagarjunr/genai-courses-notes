@@ -29,8 +29,6 @@ flowchart LR
     style W3 fill:#fde8e0,stroke:#e3a592
 ```
 
-Week 3 is the only week built on one cloud: its technologies are **serverless** and four **AWS AgentCore** services (Gateway, Policy, Memory, Runtime). The week 3 topics are about half business (discovery, governance, handover, adoption) and half technical (security, gateways, context layer, deployment).
-
 Week 3 is the only week built on one cloud: its technologies are **serverless** and four **AWS AgentCore** services (Gateway, Policy, Memory, Runtime). Its topics are about half business (discovery, governance, handover, adoption) and half technical (security, gateways, context layer, deployment).
 
 ## Index
