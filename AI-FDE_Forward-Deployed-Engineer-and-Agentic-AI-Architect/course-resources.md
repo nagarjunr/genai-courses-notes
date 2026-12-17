@@ -167,7 +167,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | Microsoft Foundry agent lifecycle | https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle | [The Agent Development Lifecycle](agent-development-lifecycle.md) |
 | RICE prioritisation | https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/ | [Prioritising AI use cases](prioritising-ai-use-cases.md) |
 | EU AI Act | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |  |
-| AgentCore overview | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html |  |
+| AgentCore overview | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html | [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md) |
 | AWS IAM introduction | https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html |  |
 | Fly.io accident forgiveness | https://fly.io/blog/accident-forgiveness/ |  |
 | Reasoning models do not say what they think | https://www.anthropic.com/research/reasoning-models-dont-say-think |  |
@@ -181,9 +181,9 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | The lethal trifecta | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ || [Agent security: three risks](agent-security-three-risks.md) |
 | GitHub MCP vulnerability | https://invariantlabs.ai/blog/mcp-github-vulnerability || [Agent security: three risks](agent-security-three-risks.md) |
 | Supabase MCP and the lethal trifecta | https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/ || [Agent security: three risks](agent-security-three-risks.md) |
-| AgentCore Gateway, Policy and Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html |  |
+| AgentCore Gateway, Policy and Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html | [API, MCP and model gateways](api-mcp-and-model-gateways.md), [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md) |
 | Lambda function URLs | https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html |  |
-| LiteLLM proxy | https://docs.litellm.ai/docs/simple_proxy |  |
+| LiteLLM proxy | https://docs.litellm.ai/docs/simple_proxy | [API, MCP and model gateways](api-mcp-and-model-gateways.md) |
 | OpenAPI | https://www.openapis.org |  |
 | Mangum (ASGI on Lambda) | https://mangum.fastapiexpert.com |  |
 | LangChain custom middleware hooks | https://docs.langchain.com/oss/python/langchain/middleware/custom |  |

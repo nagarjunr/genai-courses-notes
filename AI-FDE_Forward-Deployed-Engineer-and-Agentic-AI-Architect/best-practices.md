@@ -308,7 +308,7 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 
 ## 11. Securing agents
 
-Source: [Agent security: three risks](agent-security-three-risks.md), [Safety guardrails](safety-guardrails.md).
+Source: [Agent security: three risks](agent-security-three-risks.md), [Safety guardrails](safety-guardrails.md), [API, MCP and model gateways](api-mcp-and-model-gateways.md), [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md).
 
 - **Think in three risks:** the runtime, the scope of the APIs, and prompt injection. The first two stop mistakes, the third stops attacks, and tight limits on 1 and 2 cap the damage of 3.
 - **Enforce limits in the API, not the prompt.** Use read-only scopes, a dedicated agent identity, and fine-grained permissions, so the agent cannot break them whatever it does.
@@ -318,6 +318,9 @@ Source: [Agent security: three risks](agent-security-three-risks.md), [Safety gu
 - **Check every agent for the lethal trifecta** (private data, untrusted content, external communication) at launch and again after any change. Remove or gate at least one property, and record in the handover which are absent and why.
 - **Treat a wide-scope API as two properties in one:** an agent that can move money and reads untrusted text is already high risk.
 - **Layer guardrails:** an LLM validator, coded checks as a last line (PII, API keys, banned content) on both input and output, a user flag button with a real review process, and golden test data for the validators.
+- **Agree the gateways up front.** An API gateway, an MCP gateway and a model gateway give one place for keys, limits, logs, tool permissions, budgets and fallbacks. Check whether the client's existing API platform (Azure API Management, Kong, AWS API Gateway) already does the job.
+- **Ask what migrating off the gateway would cost** before choosing. Lean lightweight unless the client wants the all-in package (AgentCore), and then accept the lock-in knowingly.
+- **Do not read "partial" as production-ready** in gateway comparison tables (preview, experimental or limited).
 - **Check AI-generated vulnerability reports** before sending them. A human is accountable for their quality.
 
 ## Adding to this page

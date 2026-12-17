@@ -33,6 +33,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Handover and adoption
 - Agent security: three risks and the lethal trifecta
 - Safety guardrails
+- API, MCP and model gateways
+- Amazon Bedrock AgentCore
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -96,6 +98,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── handover-and-adoption.md
 │   ├── agent-security-three-risks.md
 │   ├── safety-guardrails.md
+│   ├── api-mcp-and-model-gateways.md
+│   ├── amazon-bedrock-agentcore.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md
