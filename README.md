@@ -31,6 +31,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - How much autonomy to give an agent: a risk-based decision
 - Responsible AI: six pillars, privacy, accountability
 - Handover and adoption
+- Agent security: three risks
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -96,6 +97,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── how-much-autonomy-to-give-an-agent.md
 │   ├── responsible-ai.md
 │   ├── handover-and-adoption.md
+│   ├── agent-security-three-risks.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md

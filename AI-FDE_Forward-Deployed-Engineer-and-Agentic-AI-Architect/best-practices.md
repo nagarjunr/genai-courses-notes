@@ -306,6 +306,17 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 - **Drive adoption with transparency.** Training and support, top-down sponsorship, honest communication about job changes, provable accuracy, open usage and value numbers, and authentic champions. Avoid vanity metrics like tokens consumed.
 - **Keep ownership, governance and change management running through every phase.**
 
+## 11. Securing agents
+
+Source: [Agent security: three risks](agent-security-three-risks.md).
+
+- **Think in three risks:** the runtime, the scope of the APIs, and prompt injection. The first two stop mistakes, the third stops attacks, and tight limits on 1 and 2 cap the damage of 3.
+- **Enforce limits in the API, not the prompt.** Use read-only scopes, a dedicated agent identity, and fine-grained permissions, so the agent cannot break them whatever it does.
+- **Only grant access whose worst case you can monitor and reverse.** For sensitive mailboxes, draft but never send, or give the agent its own mailbox so mail is clearly from an AI.
+- **Use a ring-fenced runtime for production agents** (such as AgentCore) and sandbox anything experimental.
+- **Plan and sign off security in every phase** with the client's information security team.
+- **Check AI-generated vulnerability reports** before sending them. A human is accountable for their quality.
+
 ## Adding to this page
 
 Add a bullet in the closest section, with a link to the note that explains it. Keep each item to one or two sentences, and mark anything that does not come from the course.
