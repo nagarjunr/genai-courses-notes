@@ -308,7 +308,7 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 
 ## 11. Securing agents
 
-Source: [Agent security: three risks](agent-security-three-risks.md), [Safety guardrails](safety-guardrails.md), [API, MCP and model gateways](api-mcp-and-model-gateways.md), [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md).
+Source: [Agent security: three risks](agent-security-three-risks.md), [Safety guardrails](safety-guardrails.md), [API, MCP and model gateways](api-mcp-and-model-gateways.md), [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md), [AgentCore Gateway](agentcore-gateway.md), [Defence in depth with Cedar](defence-in-depth-guardrails-with-cedar.md).
 
 - **Think in three risks:** the runtime, the scope of the APIs, and prompt injection. The first two stop mistakes, the third stops attacks, and tight limits on 1 and 2 cap the damage of 3.
 - **Enforce limits in the API, not the prompt.** Use read-only scopes, a dedicated agent identity, and fine-grained permissions, so the agent cannot break them whatever it does.
@@ -321,6 +321,11 @@ Source: [Agent security: three risks](agent-security-three-risks.md), [Safety gu
 - **Agree the gateways up front.** An API gateway, an MCP gateway and a model gateway give one place for keys, limits, logs, tool permissions, budgets and fallbacks. Check whether the client's existing API platform (Azure API Management, Kong, AWS API Gateway) already does the job.
 - **Ask what migrating off the gateway would cost** before choosing. Lean lightweight unless the client wants the all-in package (AgentCore), and then accept the lock-in knowingly.
 - **Do not read "partial" as production-ready** in gateway comparison tables (preview, experimental or limited).
+- **Enforce each important control in layers:** a model check, a gateway policy, and a limit inside the app itself. Make the last one hold even if the gateway is bypassed.
+- **Let the gateway hold downstream credentials.** The agent should never see the API key. Authenticate the caller (SigV4 or OAuth), authorise with a policy, then attach outbound credentials.
+- **Write good operation IDs and docstrings** for every endpoint exposed as a tool. The model reads them as the tool description.
+- **Roll out policies in log-only mode first,** review what would have been blocked, then enforce.
+- **Do not rely on keyword filters for prompt injection.** Add a cheap model check that reads documents before the main agent, and refer flagged items to a person with the reason.
 - **Check AI-generated vulnerability reports** before sending them. A human is accountable for their quality.
 
 ## Adding to this page

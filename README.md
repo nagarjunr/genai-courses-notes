@@ -35,6 +35,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Safety guardrails
 - API, MCP and model gateways
 - Amazon Bedrock AgentCore
+- AgentCore Gateway
+- Defence in depth with Cedar
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -100,6 +102,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── safety-guardrails.md
 │   ├── api-mcp-and-model-gateways.md
 │   ├── amazon-bedrock-agentcore.md
+│   ├── agentcore-gateway.md
+│   ├── defence-in-depth-guardrails-with-cedar.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md

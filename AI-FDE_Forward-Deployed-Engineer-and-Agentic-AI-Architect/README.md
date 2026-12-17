@@ -61,6 +61,8 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 - [Agent security: three risks](agent-security-three-risks.md): constrain the runtime, limit API scope (enforce in the API, not the prompt), and prompt injection and the lethal trifecta (with a worked e-commerce example), plus why security is signed off in every phase.
 - [API, MCP and model gateways](api-mcp-and-model-gateways.md): the three gateway types, who offers them, a side-by-side capability table, and lightweight versus heavyweight.
 - [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md): the suite of services for building and deploying agents, and why it brings consistency and sharing as well as speed.
+- [AgentCore Gateway](agentcore-gateway.md): the agent sees one list of tools; inbound auth, Cedar policy, outbound auth; the three kinds of target; turning an endpoint into a tool; authentication versus authorization.
+- [Defence in depth with Cedar](defence-in-depth-guardrails-with-cedar.md): one control (no payout over $1,000) in three layers, a Cedar policy example, and log-only before enforcing.
 - [Safety guardrails](safety-guardrails.md): LLM validators, coded checks on input and output, user flagging, and testing the validators with golden data.
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
@@ -193,6 +195,8 @@ What the course covers, by week. Ticked items have notes.
 - [ ] Securing agents against prompt injection and the lethal trifecta, with guardrails, policies and AI gateways
   - [x] [Agent security: three risks](agent-security-three-risks.md)
   - [x] [Safety guardrails](safety-guardrails.md)
+  - [x] [AgentCore Gateway](agentcore-gateway.md)
+  - [x] [Defence in depth with Cedar](defence-in-depth-guardrails-with-cedar.md)
   - [x] [API, MCP and model gateways](api-mcp-and-model-gateways.md)
   - [x] [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md)
 - [ ] A data and integration architecture for agents: an enterprise context layer and an MCP gateway

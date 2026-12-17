@@ -184,10 +184,10 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | AgentCore Gateway, Policy and Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html | [API, MCP and model gateways](api-mcp-and-model-gateways.md), [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md) |
 | Lambda function URLs | https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html |  |
 | LiteLLM proxy | https://docs.litellm.ai/docs/simple_proxy | [API, MCP and model gateways](api-mcp-and-model-gateways.md) |
-| OpenAPI | https://www.openapis.org |  |
+| OpenAPI | https://www.openapis.org | [AgentCore Gateway](agentcore-gateway.md) |
 | Mangum (ASGI on Lambda) | https://mangum.fastapiexpert.com |  |
 | LangChain custom middleware hooks | https://docs.langchain.com/oss/python/langchain/middleware/custom |  |
-| Cedar policy syntax | https://docs.cedarpolicy.com/policies/syntax-policy.html |  |
+| Cedar policy syntax | https://docs.cedarpolicy.com/policies/syntax-policy.html | [Defence in depth with Cedar](defence-in-depth-guardrails-with-cedar.md) |
 | AgentCore natural-language policy | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html |  |
 | Air gap (NIST glossary) | https://csrc.nist.gov/glossary/term/air_gap |  |
 
