@@ -23,19 +23,24 @@ flowchart LR
     style RU fill:#f5d6e4,stroke:#c98aa8,color:#4a2035
 ```
 
-Bolt-on features keep arriving: a harness, evaluations, a code interpreter, a browser, web search and payments.
+The full suite is wider than those six. The first six are the core, the rest are newer bolt-on features, and more keep arriving.
 
 | Service | What it does |
 | --- | --- |
 | **Gateway** | Turns APIs into MCP tools, and does model routing (see [API, MCP and model gateways](api-mcp-and-model-gateways.md)). |
-| **Policy** | Checks rules every time an agent tries to make a tool call. |
-| **Identity** | Manages which agent is doing what, and which API keys each can access. |
-| **Observability** | Logging in AWS CloudWatch, set up so agents can be observed there. Langfuse remains an alternative (see [Observability with Langfuse](observability-with-langfuse.md)). |
-| **Memory** | Organises long-term memories for agents (see [Agent memory](agent-memory-with-agentic-rag-over-mcp.md)). |
-| **Runtime** | Runs your agent with serverless hosting. The lecturer calls it perhaps the most important. |
-| **Harness** | Like Claude Managed Agents: runs the Claude Agent SDK in the cloud as a managed agent. |
-| **Evaluations** | Built-in scoring of agents (Langfuse also does this). |
-| **Code interpreter, browser, web search, payments** | Sandboxed code execution, a cloud web browser, search, and agent payments. More arrive all the time. |
+| **Policy** | Checks rules on every tool call. |
+| **Identity** | Manages agents and API keys: which agent is doing what, and which keys each can access. |
+| **Observability** | Policy decisions and agent logs in AWS CloudWatch. Langfuse remains an alternative (see [Observability with Langfuse](observability-with-langfuse.md)). |
+| **Memory** | Long-term memory for agents (see [Agent memory](agent-memory-with-agentic-rag-over-mcp.md)). |
+| **Runtime** | Serverless hosting for the agent. The lecturer calls it perhaps the most important. |
+| Harness | A managed agent loop from config. Like Claude Managed Agents, running the Claude Agent SDK in the cloud. |
+| Evaluations | Scores agents from their traces (Langfuse also does this). |
+| Optimization | Tests suggested prompt changes. |
+| Registry | A catalog of agents and MCP servers. |
+| Code Interpreter | A sandbox where agents run code. |
+| Browser | A cloud browser for agents. |
+| Web Search | Web search as an MCP tool. |
+| Payments | Lets agents pay for APIs and content. |
 
 ## What you gain beyond productivity
 
