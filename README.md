@@ -31,8 +31,7 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - How much autonomy to give an agent: a risk-based decision
 - Responsible AI: six pillars, privacy, accountability
 - Handover and adoption
-- Agent security: three risks
-- The lethal trifecta
+- Agent security: three risks and the lethal trifecta
 - Safety guardrails
 - Tool calling
 - The agent loop
@@ -100,7 +99,6 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── responsible-ai.md
 │   ├── handover-and-adoption.md
 │   ├── agent-security-three-risks.md
-│   ├── the-lethal-trifecta.md
 │   ├── safety-guardrails.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md

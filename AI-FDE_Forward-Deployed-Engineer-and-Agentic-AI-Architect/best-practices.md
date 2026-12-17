@@ -308,7 +308,7 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 
 ## 11. Securing agents
 
-Source: [Agent security: three risks](agent-security-three-risks.md), [The lethal trifecta](the-lethal-trifecta.md), [Safety guardrails](safety-guardrails.md).
+Source: [Agent security: three risks](agent-security-three-risks.md), [Safety guardrails](safety-guardrails.md).
 
 - **Think in three risks:** the runtime, the scope of the APIs, and prompt injection. The first two stop mistakes, the third stops attacks, and tight limits on 1 and 2 cap the damage of 3.
 - **Enforce limits in the API, not the prompt.** Use read-only scopes, a dedicated agent identity, and fine-grained permissions, so the agent cannot break them whatever it does.

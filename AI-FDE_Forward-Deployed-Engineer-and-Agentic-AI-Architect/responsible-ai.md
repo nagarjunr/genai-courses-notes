@@ -48,7 +48,7 @@ Treat the context window like data sent to **any** third party, **but no worse**
 
 Some people worry illogically because LLMs feel human, as if they are learning and remembering what you say. They are stateless; you resend everything each call. If other teams push back, remind them it is a technical dependency like any other, as with Workday for HR and pay data, or Microsoft for email. Run the usual **information security review**: the third party, the contract, the vendor risk and the data sent, then make a **risk management decision**.
 
-The different worry, that agents might **leak private data from your own databases**, is a **security** issue (the "lethal trifecta"). See [The lethal trifecta](the-lethal-trifecta.md).
+The different worry, that agents might **leak private data from your own databases**, is a **security** issue (the "lethal trifecta"). See [Agent security](agent-security-three-risks.md).
 
 ## Accountability
 

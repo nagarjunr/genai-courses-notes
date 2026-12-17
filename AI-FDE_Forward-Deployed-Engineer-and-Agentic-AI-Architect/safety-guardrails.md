@@ -35,4 +35,4 @@ Checks are not only for what the user sees. Use the same checks on what goes **i
 
 ## Related
 
-[The lethal trifecta](the-lethal-trifecta.md) · [Agent security: three risks](agent-security-three-risks.md) · [Responsible AI](responsible-ai.md) · [Decision models (Jev)](jev-decision-models.md)
+[Agent security: three risks](agent-security-three-risks.md) · [Responsible AI](responsible-ai.md) · [Decision models (Jev)](jev-decision-models.md)
