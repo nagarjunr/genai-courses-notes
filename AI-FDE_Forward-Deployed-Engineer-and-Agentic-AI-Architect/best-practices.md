@@ -308,13 +308,16 @@ Source: [The Agent Development Lifecycle](agent-development-lifecycle.md), [Prio
 
 ## 11. Securing agents
 
-Source: [Agent security: three risks](agent-security-three-risks.md).
+Source: [Agent security: three risks](agent-security-three-risks.md), [The lethal trifecta](the-lethal-trifecta.md), [Safety guardrails](safety-guardrails.md).
 
 - **Think in three risks:** the runtime, the scope of the APIs, and prompt injection. The first two stop mistakes, the third stops attacks, and tight limits on 1 and 2 cap the damage of 3.
 - **Enforce limits in the API, not the prompt.** Use read-only scopes, a dedicated agent identity, and fine-grained permissions, so the agent cannot break them whatever it does.
 - **Only grant access whose worst case you can monitor and reverse.** For sensitive mailboxes, draft but never send, or give the agent its own mailbox so mail is clearly from an AI.
 - **Use a ring-fenced runtime for production agents** (such as AgentCore) and sandbox anything experimental.
 - **Plan and sign off security in every phase** with the client's information security team.
+- **Check every agent for the lethal trifecta** (private data, untrusted content, external communication) at launch and again after any change. Remove or gate at least one property, and record in the handover which are absent and why.
+- **Treat a wide-scope API as two properties in one:** an agent that can move money and reads untrusted text is already high risk.
+- **Layer guardrails:** an LLM validator, coded checks as a last line (PII, API keys, banned content) on both input and output, a user flag button with a real review process, and golden test data for the validators.
 - **Check AI-generated vulnerability reports** before sending them. A human is accountable for their quality.
 
 ## Adding to this page

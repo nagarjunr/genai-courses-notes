@@ -59,6 +59,8 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 ### Security
 
 - [Agent security: three risks](agent-security-three-risks.md): constrain the runtime, limit API scope (enforce in the API, not the prompt), and prompt injection, plus why security is signed off in every phase.
+- [The lethal trifecta](the-lethal-trifecta.md): private data, untrusted content and external communication, a worked e-commerce example where a later change adds the third property, and how to respond.
+- [Safety guardrails](safety-guardrails.md): LLM validators, coded checks on input and output, user flagging, and testing the validators with golden data.
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 - [Building your own harness, and reviewing it](building-your-own-harness.md): the to-do list, per-claim sub-agent, look-up tools and retries built by hand on `create_agent`, and why human code review and process updates matter.
@@ -197,6 +199,8 @@ What the course covers, by week. Ticked items have notes.
   - [x] [Handover and adoption](handover-and-adoption.md)
 - [ ] Securing agents against prompt injection and the lethal trifecta, with guardrails, policies and AI gateways
   - [x] [Agent security: three risks](agent-security-three-risks.md)
+  - [x] [The lethal trifecta](the-lethal-trifecta.md)
+  - [x] [Safety guardrails](safety-guardrails.md)
 - [ ] A data and integration architecture for agents: an enterprise context layer and an MCP gateway
 - [ ] Deploying LangGraph agents to production with AWS Bedrock AgentCore Runtime, Gateway, Policy and Memory
 

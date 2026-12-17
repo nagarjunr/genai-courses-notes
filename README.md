@@ -32,6 +32,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - Responsible AI: six pillars, privacy, accountability
 - Handover and adoption
 - Agent security: three risks
+- The lethal trifecta
+- Safety guardrails
 - Tool calling
 - The agent loop
 - Harness engineering
@@ -98,6 +100,8 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── responsible-ai.md
 │   ├── handover-and-adoption.md
 │   ├── agent-security-three-risks.md
+│   ├── the-lethal-trifecta.md
+│   ├── safety-guardrails.md
 │   ├── hardening-a-repo.md
 │   ├── tool-calling.md
 │   ├── agent-loop.md

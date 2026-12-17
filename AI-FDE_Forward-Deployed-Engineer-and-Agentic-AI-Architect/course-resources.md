@@ -178,9 +178,9 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 
 | Topic | Link | Note |
 | --- | --- | --- |
-| The lethal trifecta | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ |  |
-| GitHub MCP vulnerability | https://invariantlabs.ai/blog/mcp-github-vulnerability |  |
-| Supabase MCP and the lethal trifecta | https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/ |  |
+| The lethal trifecta | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ || [The lethal trifecta](the-lethal-trifecta.md) |
+| GitHub MCP vulnerability | https://invariantlabs.ai/blog/mcp-github-vulnerability || [The lethal trifecta](the-lethal-trifecta.md) |
+| Supabase MCP and the lethal trifecta | https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/ || [The lethal trifecta](the-lethal-trifecta.md) |
 | AgentCore Gateway, Policy and Identity | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html |  |
 | Lambda function URLs | https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html |  |
 | LiteLLM proxy | https://docs.litellm.ai/docs/simple_proxy |  |
