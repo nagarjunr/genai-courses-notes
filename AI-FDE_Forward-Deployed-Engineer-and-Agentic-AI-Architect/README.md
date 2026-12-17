@@ -56,7 +56,7 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 - [Responsible AI](responsible-ai.md): the six pillars, privacy when sending data to a provider (treat it as a technical dependency), and why a human is always accountable, including for hallucinations.
 - [Handover and adoption](handover-and-adoption.md): how the FDE walks away safely, and what drives real use of the delivered system.
 
-### Security (Week 3, Day 2)
+### Security
 
 - [Agent security: three risks](agent-security-three-risks.md): constrain the runtime, limit API scope (enforce in the API, not the prompt), and prompt injection, plus why security is signed off in every phase.
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
