@@ -1,14 +1,6 @@
 # Durable Execution and LangGraph
 
-Week 2 Day 3 is the move from pilot to production. This note explains **durable execution** (a run that can stop part way and carry on from where it left off) and introduces **LangGraph**, the framework and runtime built for it. Later notes cover its two main features in more depth: durable state and human in the loop.
-
-## What you should be able to do by the end of the day
-
-- Build agent workflows that are **durable**.
-- Build **stateful** agents with LangGraph and Supabase (a free, production-calibre database for this course; SQLite would also work).
-- Put a **human in the loop** for the bigger decisions.
-- **Recover from crashes** and keep the progress made so far.
-- Guarantee you do not do something twice, such as paying a claim twice.
+This note is about the move from pilot to production. It explains **durable execution** (a run that can stop part way and carry on from where it left off) and introduces **LangGraph**, the framework and runtime built for it. Later notes cover its two main features in more depth: durable state and human in the loop.
 
 ## What durable execution is
 
@@ -86,7 +78,7 @@ A graph here is a **dependency graph**, a very common structure in computer scie
 - **Similar frameworks:** OpenAI Agents SDK, Google ADK, CrewAI, Pydantic AI.
 - You can do anything in LangGraph in the others, and the reverse. Google ADK's latest version has some dependency-graph features, and CrewAI has **Flows**. You can also add a generic dependency-graph library to any framework. LangGraph simply builds this into its foundations.
 
-Today's two focus features are **durable execution** and **human in the loop**.
+The two focus features are **durable execution** and **human in the loop**.
 
 ## Common pitfalls
 

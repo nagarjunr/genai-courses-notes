@@ -8,9 +8,9 @@ Your agents, each with its own harness, reach the outside world through three sh
 
 ```mermaid
 flowchart LR
-    G["<b>LLM and MCP gateways</b><br/>One place to route model calls<br/>and control each agent's tools<br/><i>Week 3, Day 2</i>"]
-    I["<b>Common integrations</b><br/>Systems of record: CRM, claims, ERP,<br/>plus documents, email and tickets<br/><i>Week 3, Day 3</i>"]
-    C["<b>Context and data layer</b><br/>What the data means, which sources<br/>to trust, what the agent may see,<br/>and its memory<br/><i>Week 3, Day 3</i>"]
+    G["<b>LLM and MCP gateways</b><br/>One place to route model calls<br/>and control each agent's tools"]
+    I["<b>Common integrations</b><br/>Systems of record: CRM, claims, ERP,<br/>plus documents, email and tickets"]
+    C["<b>Context and data layer</b><br/>What the data means, which sources<br/>to trust, what the agent may see,<br/>and its memory"]
     G ~~~ I ~~~ C
     style G fill:#e6f4ea,stroke:#7fbf93
     style I fill:#fff4d6,stroke:#e0c26a

@@ -2,7 +2,7 @@
 
 Three buzzwords that are everywhere. This note says what each usually means, how they differ from sub-agents, why you would use them, and what the lecturer thinks of the hype. The terms are **evolving and hype-y**: people use "swarm" to mean almost anything, so there is no single strict definition. What follows is the generally understood meaning.
 
-Week 2 Day 4 aims to let you: distinguish teams, swarms and fleets, confidently run a swarm of agents with LangGraph (using its strengths to stay in control), handle rate limits, connection caps and retries at scale, and measure quality, cost and speed on an eval scoreboard.
+This note helps you: distinguish teams, swarms and fleets, confidently run a swarm of agents with LangGraph (using its strengths to stay in control), handle rate limits, connection caps and retries at scale, and measure quality, cost and speed on an eval scoreboard.
 
 ## The three terms at a glance
 

@@ -135,7 +135,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | Topic | Link | Note |
 | --- | --- | --- |
 | LangGraph overview, graph API, persistence, interrupts, time travel | https://docs.langchain.com/oss/python/langgraph/overview, https://docs.langchain.com/oss/python/langgraph/graph-api, https://docs.langchain.com/oss/python/langgraph/persistence, https://docs.langchain.com/oss/python/langgraph/interrupts, https://docs.langchain.com/oss/python/langgraph/use-time-travel | [Durable execution and LangGraph](durable-execution-and-langgraph.md) |
-| Supabase MCP guide | https://supabase.com/docs/guides/getting-started/mcp | [Supabase for agent state](supabase-for-agent-state.md) |
+| Supabase MCP guide | https://supabase.com/docs/guides/getting-started/mcp | [Supabase: Postgres, agent state and sign-in](supabase-database-and-auth.md) |
 
 ### Day 4: Agent teams, swarms and fleet
 
@@ -151,7 +151,7 @@ No notes yet. The Note column stays empty and gets filled in as each lecture is 
 | Topic | Link | Note |
 | --- | --- | --- |
 | Karpathy autoresearch | https://github.com/karpathy/autoresearch | [Self-improving agents](self-improving-agents.md) |
-| Supabase auth | https://supabase.com/docs/guides/auth | [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md) |
+| Supabase auth | https://supabase.com/docs/guides/auth | [Supabase: Postgres, agent state and sign-in](supabase-database-and-auth.md) |
 | HumanInTheLoopMiddleware | https://docs.langchain.com/oss/python/langchain/human-in-the-loop |  |
 | Langfuse sessions | https://langfuse.com/docs/observability/features/sessions |  |
 | Self-Taught Optimizer paper | https://arxiv.org/abs/2310.02304 |  |

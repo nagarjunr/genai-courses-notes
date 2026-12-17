@@ -79,7 +79,7 @@ The same word covers two quite different jobs. The course is mostly about the se
 | Goal | Allow an existing agent to do more | Build an agent to do more |
 | The agent | Claude Code, building the UnderCover agent for us | The UnderCover agent, deciding insurance claims |
 | Its harness | `AGENTS.md`, the docs it links to, hooks and tests | The loop, tools, to-do list and sub-agents |
-| In the course | Day 3, and each product change after it | From Day 4 and through Weeks 2 and 3 |
+| In the course | Introduced with the first product build, and extended with each product change | Used from the swarm and self-improvement work onward |
 
 - **User example:** adapting Claude Code with an `AGENTS.md`, progressive disclosure to other documents, hooks and tests, or giving it a Playwright MCP server so it can test its own work.
 - **Builder example:** adding scaffolding around an agent you made yourself (here with LangChain) so it can take on bigger tasks.

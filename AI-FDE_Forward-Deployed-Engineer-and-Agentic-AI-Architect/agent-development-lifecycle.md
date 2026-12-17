@@ -1,8 +1,8 @@
 # The Agent Development Lifecycle: Five Phases of a Client Project
 
-Week 3 turns an AI architect into an AI solutions architect and forward deployed engineer (FDE). This note sets the scene for the week, then covers the first big idea: the five phases that a client project to build and deploy an AI agent tends to pass through, and why the second phase (R&D) is the hardest one to sell.
+Leading client projects turns an AI architect into an AI solutions architect and forward deployed engineer (FDE). This note sets the scene, then covers the first big idea: the five phases that a client project to build and deploy an AI agent tends to pass through, and why the second phase (R&D) is the hardest one to sell.
 
-The first day is the only theory day of Week 3. A lot of it is management material rather than code, and the lecturer's point is that this is exactly what comes up in FDE interviews. It is based on real conversations with companies putting agents into production.
+A lot of this material is about management rather than code, and the lecturer's point is that it is exactly what comes up in FDE interviews. It is based on real conversations with companies putting agents into production.
 
 ## Where you stand at the start of Week 3
 
@@ -14,7 +14,7 @@ You can already:
 - Engineer an agent harness that can improve itself at a business task.
 - Choose between frontier, open-weight and local models (Week 1).
 
-By the end of Day 1 you should be able to:
+After reading this and the related notes you should be able to:
 
 - Detail the lifecycle for developing and deploying agents as an FDE (this note).
 - Outline the major systems architecture decisions for an FDE.
@@ -30,10 +30,10 @@ The last three are the topics of the next notes. These are the traits of an AI s
 | | 1. Building agents with code | 2. Building code with agents |
 | --- | --- | --- |
 | About | The emerging process for building AI agents, including risks and controls, evaluations, adoption, observability and maintenance | The emerging process for writing software with agents like Claude Code while staying accountable for the results |
-| In the course | **Today, and the whole of Week 3** | Week 1, Day 3 |
+| In the course | **The FDE material (this note)** | Week 1, Day 3 |
 | Published examples | LangChain's Agent Development Lifecycle, Microsoft Foundry's agent lifecycle | AWS's AI-Driven Development Life Cycle, GitHub's Spec Kit |
 
-Week 3 is about the first meaning: building and deploying agents at a client's site, and any generative AI application, with the focus on agents because that is where most attention is.
+The FDE material is about the first meaning: building and deploying agents at a client's site, and any generative AI application, with the focus on agents because that is where most attention is.
 
 Both meanings are still evolving, and neither has a settled standard. What follows is the **common thread** across the published methodologies and the client projects the lecturer has seen. It is not gospel, and there are pros and cons to each way of doing it.
 

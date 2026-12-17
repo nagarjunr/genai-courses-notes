@@ -73,16 +73,12 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 - [Durable execution and LangGraph](durable-execution-and-langgraph.md): why production agents need runs that can stop and resume, what LangGraph is, and how it differs from `create_agent`.
 - [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md): the three parts, fixed and conditional edges, building a claim graph by hand, and what immutable state means.
 - [LangGraph state management: reducers, checkpoints and threads](langgraph-checkpoints-and-threads.md): combining updates, super-steps, checkpoints, thread IDs, Postgres checkpointer, resuming after a crash, and never paying twice.
-- [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): `interrupt` and `Command(resume=...)`, why the node runs again, and how to design the human's step.
-- [Supabase: hosted Postgres for records and agent state](supabase-for-agent-state.md): the free tier, the session pooler, setup tips, and the plan for the Day 3 lab.
-- [Making the product durable: sign-off in the dashboard](durable-approvals-in-the-product.md): the dashboard, backend and agent design, the phased Claude Code build, and the five-claim run with three payments.
+- [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): `interrupt` and `Command(resume=...)`, why the node runs again, how to design the human's step, and the dashboard sign-off in the product.
+- [Supabase: Postgres, agent state and sign-in](supabase-database-and-auth.md): the free tier, the session pooler, setup tips, handler sign-in, and what goes in `.env`.
 - [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): what each term means, how teams differ from sub-agents, why use them, and the lecturer's caution about org-chart thinking.
-- [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): fan-out with `Send`, `max_concurrency`, `RetryPolicy`, a 25-agent swarm, scoring in Langfuse, and 5 versus 25 agents.
-- [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the dashboard dispatch with N agents, the evaluation scoreboard, results at 5 versus 25 agents, and why speed-up is not linear.
+- [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): fan-out with `Send`, `max_concurrency`, `RetryPolicy`, a 25-agent swarm, scoring in Langfuse, and 5 versus 25 agents, and the dashboard scoreboard.
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md): rubrics, the plausibility weak spot, grading A/B/C/F against a golden answer, and Jev as a fast cheap judge.
-- [Self-improving agents](self-improving-agents.md): the read, propose, approve, evaluate loop, the improver agent with its objectives, held-out set, recipe and four tools, and why recursive self-improvement tends to game the metric.
-- [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): handler sign-in, what goes in `.env`, other sign-on options, and the credit limit on the API key.
-- [Self-improvement in the product](self-improvement-in-the-product.md): versioned configs and recipes, the improvement page, Jev as judge, sign-in, and three rounds that took held-out accuracy to 96% with DeepSeek.
+- [Self-improving agents](self-improving-agents.md): the read, propose, approve, evaluate loop, the improver agent with its objectives, held-out set, recipe and four tools, how it runs in the product with three rounds of results, the credit limit on the API key, and why recursive self-improvement tends to game the metric.
 - [Agent memory with agentic RAG over MCP](agent-memory-with-agentic-rag-over-mcp.md): short-term and long-term memory, the four AgentCore kinds, a Qdrant MCP memory, and the experiment that took a claims agent from 60% to 100% decision accuracy.
 - [RAG and agentic RAG](rag-retrieval-augmented-generation.md): embeddings and semantic search, why RAG tricks are obsolete, a retrieve tool for an agent, a research sub-agent, A2A versus tool calls, retrieval evals (recall, MRR), and RAG versus agentic RAG versus fine-tuning.
 
@@ -174,16 +170,12 @@ What the course covers, by week. Ticked items have notes.
   - [x] [LangGraph basics: state, nodes and edges](langgraph-state-nodes-edges.md)
   - [x] [LangGraph state management](langgraph-checkpoints-and-threads.md)
   - [x] [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md)
-  - [x] [Supabase for agent state](supabase-for-agent-state.md)
-  - [x] [Making the product durable](durable-approvals-in-the-product.md)
+  - [x] [Supabase: Postgres, agent state and sign-in](supabase-database-and-auth.md)
 - [x] Scaling and optimizing with agent swarms, LLM as a judge and recursive self-improvement
   - [x] [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md)
   - [x] [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md)
-  - [x] [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md)
   - [x] [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
   - [x] [Self-improving agents](self-improving-agents.md) (the improver and its recipe)
-  - [x] [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)
-  - [x] [Self-improvement in the product](self-improvement-in-the-product.md)
 
 ### Week 3: AI FDE
 

@@ -102,6 +102,40 @@ Escalating is usually good, but trade it off against:
 - **Speed:** a simple $100 refund is quicker to pay right away.
 - **Decision fatigue:** if everything goes to a person, they click "yes, yes, yes" and may miss the one that matters. Use humans where human judgment is needed, so each decision that reaches them deserves their time.
 
+## In the product: sign-off in the dashboard
+
+The same pattern runs inside the UnderCover claims product. Claims over a $1,000 limit wait for a handler to sign off in the dashboard, then the agent carries on and pays. The backend records the sign-off and tells the agent to resume the claim from its interrupt.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart LR
+    D["Dashboard<br/>a handler signs off"] -->|"sign-off"| B["Backend<br/>records it and calls the agent"]
+    B -->|"resume"| A["Agent<br/>resumes the claim and pays"]
+    A -->|"pay"| B
+    B -.-> S[("Supabase<br/>records and checkpoints")]
+    A -.-> S
+    classDef d fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef b fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef a fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    classDef s fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    class D d
+    class B b
+    class A a
+    class S s
+```
+
+- **One database holds everything:** settings (the approval limit lives there), the to-do list, claims, decisions, documents, and the LangGraph checkpoints in their own schema. The backend writes its records and the agent writes its checkpoints (see [Supabase](supabase-database-and-auth.md)).
+- **A payout tool** lets the agent ask the backend to pay. The backend **refuses** a payment that is not allowed, so the safety rule lives in code, not in the prompt (see [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)).
+- **Result of a five-claim run:** three decided by the agent (one approved and paid $420, one referred, one declined) and two waiting for sign-off ($2,240 and $1,150, both over the limit). After a handler signed off each, three payments were made and the `payments` table held exactly three rows. The traces show the interrupt, the resume with the decision, then the payout approved.
+
+Lessons:
+
+- **Surface the agent's work in the product,** not only in Langfuse: the decision, rationale, policy sections read and messages for each claim, so handlers and operations staff can dig in without engineers.
+- **Prove durability by killing the process.** Kill the agent mid-run, bring it back, check it recovers.
+- **Check the system of record.** The way to confirm no double payment is to count rows in the payments table.
+- **Keep scope explicit.** Real payments, client messages and cloud hosting were out of scope.
+- **Give the coding agent that builds it read-only database access** through the Supabase MCP server. It is a remote server with sign-in: credentials go between you and Supabase, never to the coding agent (see [MCP architecture](mcp-architecture.md)).
+
 ## Common pitfalls
 
 - **Side effects before `interrupt()`.** The node reruns on resume, so they run twice. Put payments in their own node after the approval.
@@ -111,6 +145,8 @@ Escalating is usually good, but trade it off against:
 - **Sending everything for approval.** It causes decision fatigue and delay.
 - **Showing too little.** A handler with only the claim cannot decide well. Decide what context they need.
 - **Not recording the decision.** Keep who, when and what they saw.
+- **Putting the payment rule only in the prompt.** The backend must refuse unauthorised payments.
+- **Giving the coding agent write access to the database.** Keep it read-only.
 
 ## A framework trade-off
 

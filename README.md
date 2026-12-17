@@ -58,13 +58,9 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 - LangGraph basics: state, nodes, edges
 - Agent teams, swarms and fleets
 - Scaling with a LangGraph dispatcher: fan-out, concurrency cap, retries and a 25-agent swarm
-- Swarm dispatch and scoreboard in the product
 - LLM as a judge with a reference answer
 - Self-improving agents
-- Supabase Auth for the dashboard
-- Self-improvement in the product
-- Making the product durable: dashboard sign-off, backend and resumable agent
-- Supabase: hosted Postgres for agent state
+- Supabase: Postgres, agent state and sign-in
 - Human in the loop with LangGraph: interrupt and resume
 - LangGraph state management: reducers, checkpoints, threads, never pay twice
 - Durable execution and LangGraph: stateful, long-running agents
@@ -130,15 +126,11 @@ One concept per note, written to stand alone. Start with the [index](AI-FDE_Forw
 │   ├── langgraph-state-nodes-edges.md
 │   ├── langgraph-checkpoints-and-threads.md
 │   ├── human-in-the-loop-with-langgraph.md
-│   ├── supabase-for-agent-state.md
-│   ├── durable-approvals-in-the-product.md
+│   ├── supabase-database-and-auth.md
 │   ├── agent-teams-swarms-and-fleets.md
 │   ├── scaling-with-a-langgraph-dispatcher.md
-│   ├── swarm-dispatch-and-scoreboard-in-the-product.md
 │   ├── llm-as-a-judge-with-a-reference-answer.md
 │   ├── self-improving-agents.md
-│   ├── supabase-auth-for-the-dashboard.md
-│   ├── self-improvement-in-the-product.md
 │   ├── course-resources.md
 │   └── best-practices.md
 └── README.md

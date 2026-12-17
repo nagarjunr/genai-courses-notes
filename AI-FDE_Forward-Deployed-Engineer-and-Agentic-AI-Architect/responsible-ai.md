@@ -6,9 +6,9 @@ Responsible AI is another topic that could fill a course. For an FDE the key poi
 
 ```mermaid
 flowchart LR
-    S["<b>Safety</b><br/>Day 2"]
+    S["<b>Safety</b><br/>Guardrails on output"]
     F["<b>Fairness and bias</b><br/>Test at every stage, from evals<br/>and data curation onward"]
-    SE["<b>Security</b><br/>Day 2"]
+    SE["<b>Security</b><br/>Scoped access, injection"]
     P["<b>Privacy</b><br/>What you send to the provider"]
     T["<b>Transparency</b><br/>Explainability and observability"]
     A["<b>Accountability</b><br/>A human is always responsible"]
@@ -23,9 +23,9 @@ flowchart LR
 
 What matters is that **all six have been considered**. Where one affects your project, it needs an **owner**, its issues **identified up front and signed off**, so that it does not become a showstopper later. Budget and plan for these activities **during the project and after go-live**.
 
-- **Safety and alignment.** Covered in Week 3, Day 2.
+- **Safety and alignment.** See [Safety guardrails](safety-guardrails.md).
 - **Fairness and bias.** Depends on the project but is often very important. Have comprehensive plans to **test for and account for bias at every stage**, even up front in the evals and the data curation. It affects everything. Ask which teams in the firm are best placed to analyse the solution for bias and sign off the results.
-- **Security.** Goes hand in hand with safety and privacy; Day 2.
+- **Security.** Goes hand in hand with safety and privacy. See [Agent security](agent-security-three-risks.md).
 - **Privacy.** See below.
 - **Transparency.** Partly **explainability**, which used to be a bigger problem: LLMs now explain themselves well with reasoning traces. It still matters, and goes hand in hand with observability.
 - **Accountability.** See below.

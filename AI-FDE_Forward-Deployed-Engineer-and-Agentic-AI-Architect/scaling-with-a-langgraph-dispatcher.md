@@ -125,7 +125,7 @@ flowchart LR
 
 ## Scoring the run
 
-The Day 1 metrics carry over: **decision accuracy**, **cost of mistakes**, **straight-through rate** and cost. Two new time measures:
+The earlier metrics carry over (see [Evaluating agents](evaluating-agents.md)): **decision accuracy**, **cost of mistakes**, **straight-through rate** and cost. Two new time measures:
 
 | Metric | Meaning |
 | --- | --- |
@@ -162,12 +162,53 @@ If any claim may need a **human in the loop**, use a thread per claim. See [Huma
 
 Engineers spend a lot of effort on scalability: splitting work into batches, handling dependencies, retries, fan-out and a fixed worker count. Often this needs heavy frameworks or a lot of hand-written code. LangGraph does it in a few lines, even with no LLM involved. Think of any workload that fans out over a list, such as documents, tickets or sensor files, as a candidate.
 
+## In the product: swarm and scoreboard
+
+The dispatcher and swarm also run inside the dashboard. A user picks **N** (claims at once), starts a dispatch, watches claims flow through with live statuses (in progress, decided, waiting for sign-off), and reads a **scoreboard** comparing runs.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 380, "nodeSpacing": 25, "rankSpacing": 30}}}%%
+flowchart LR
+    D["Dashboard<br/>sets N and starts a run"] -- start --> B["Backend<br/>records every run"]
+    B -- dispatch --> S["Agent swarm<br/>works N claims at once"]
+    S -- results --> B
+    B -.-> SB["Scoreboard<br/>accuracy, cost and time for every run"]
+    classDef d fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef b fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    classDef s fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+    classDef k fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    class D d
+    class B b
+    class S s
+    class SB k
+    linkStyle default stroke:#64748b
+```
+
+- **Scoreboard inputs:** the data set (the evaluation set, or the held-out set not yet touched), how many claims, and how many agents at once. Results update live and every run is stored. Surfacing metrics in the product is often more powerful for the business than leaving them in Langfuse.
+- **Human sign-off still works:** claims that need approval wait, a handler signs off, and the claim becomes decided at once.
+- **Retries came free** thanks to `RetryPolicy`.
+- **In Langfuse,** filter to root observations to see one trace per LangGraph run. The thread ID is the claim, so each claim is its own trace (see [One thread ID or one per claim](#one-thread-id-or-one-per-claim)).
+
+Results on the 25-claim evaluation set:
+
+| | 5 agents at once | 25 agents at once |
+| --- | --- | --- |
+| Total time | 1 min 33 s | Less, but **not 5 times less** (about two-thirds of the time) |
+| Model cost per claim | about 0.1 of a cent | very similar |
+| Quality | cost of mistakes $456, 84% straight through | very similar |
+
+- Quality and cost stay the same, as expected: more workers do not change the agent.
+- **Likely cause of the sub-linear speed-up: database contention.** Every agent writes checkpoints at every step to Postgres on a small instance, on top of claim and policy reads. This is a guess, not a measurement. Scaling out moves the bottleneck, so measure before assuming N agents means N times faster.
+- **Record which model ran.** A product left on a different default model from the labs was only noticed from model names in Langfuse traces. Set a default in code, allow an override in `.env`, and check traces.
+
 ## Common pitfalls
 
 - **Forgetting the reducer.** Parallel results overwrite each other unless `results` has one such as `operator.add`.
 - **Unbounded fan-out.** With no `max_concurrency` you can hit 429 errors and the database connection cap.
 - **Retrying a side effect.** A retry after a timeout may repeat a payment. Make the action idempotent with the claim ID.
 - **Expecting a swarm to improve accuracy.** It improves time, not quality. Treat small score differences between runs as noise until repeated (my addition: repeat runs before drawing a conclusion).
+- **Assuming linear speed-up.** Shared resources such as the database cap it.
+- **Not recording which model ran.** A default in code can differ from the lab's. Verify in traces.
 - **Sharing one thread ID when claims need a human.** One paused claim then holds up the whole graph.
 
 ## Vocabulary
@@ -188,5 +229,4 @@ Engineers spend a lot of effort on scalability: splitting work into batches, han
 - [Checkpoints and threads](langgraph-checkpoints-and-threads.md): why a crashed run only repeats unfinished work.
 - [Agent teams, swarms and fleets](agent-teams-swarms-and-fleets.md): the buzzwords behind a swarm.
 - [Evaluating agents](evaluating-agents.md) and [Observability with Langfuse](observability-with-langfuse.md): metrics and scores.
-- [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the same swarm in the dashboard.
-- [Supabase for agent state](supabase-for-agent-state.md): the connection limits.
+- [Supabase](supabase-database-and-auth.md): the connection limits.

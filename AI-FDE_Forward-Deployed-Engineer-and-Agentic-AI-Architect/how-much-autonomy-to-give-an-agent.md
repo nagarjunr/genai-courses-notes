@@ -41,7 +41,7 @@ For the human in the loop, a decision often turns into concrete product features
 | **An audit trail** | Every step and who approved each payout (observability surfaced in the product) |
 | **A plan for delays** | Timeouts, escalation and no double payments; for example, payments over a set amount go out after a delay, giving a control point |
 
-See [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md) and [Making the product durable](durable-approvals-in-the-product.md) for how these were built.
+See [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md) and the product section there for how these were built.
 
 ## Common pitfalls
 

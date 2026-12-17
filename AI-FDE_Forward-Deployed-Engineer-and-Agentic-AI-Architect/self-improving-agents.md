@@ -4,7 +4,7 @@ A **self-improving** agent loop reads how an agent performed, proposes a change,
 
 ## The loop
 
-The slide shows the manual loop from day 1, which the improver now automates.
+The manual loop that the improver now automates.
 
 ```mermaid
 flowchart LR
@@ -18,10 +18,10 @@ flowchart LR
 | --- | --- |
 | Read the results | Look at the scores and the specific cases the agent got wrong. |
 | Propose a change | Edit the prompt, switch the model or change the reasoning level. |
-| Approve it | On day 1 a human checks the proposal. |
+| Approve it | A human checks the proposal. |
 | Evaluate again | Run on the **evaluation set** and the **held-out set**, then keep the change or roll it back. |
 
-Today a new agent called the improver runs this loop, and the improver can improve itself.
+A new agent called the improver runs this loop, and the improver can improve itself.
 
 ## Where it comes from
 
@@ -169,6 +169,44 @@ In Langfuse the **Sessions** menu groups the traces of one improvement run toget
 - **Recursive self-improvement is still a frontier idea,** less likely to go into a business solution tomorrow than the improver itself.
 - **More config means more power.** The more the config controls what the agent does, and the more flexible the recipe, the more the improver can do. Assignment ideas from the lecturer: offer a concise policy wording as a choice the improver can flip to, or a two-step model, or anything that takes it in a different direction.
 
+## In the product
+
+The improver, the judge and sign-in also run in the UnderCover claims dashboard. Configuration versions are stored in the database, the improver proposes changes, a handler approves them on an improvement page, and each approved change is measured against the held-out set before it is kept.
+
+```mermaid
+flowchart LR
+    DASH["Dashboard<br/>sign in, versions and diffs, approve"] <--> BE["Backend<br/>stores versions, runs rounds"]
+    BE --> IMP["Improver agent<br/>proposes changes and recipes"]
+    BE --> SW["Agent swarm<br/>evaluation and held-out runs"]
+    SW --> JEV["Jev judge<br/>grades each explanation"]
+    DB[("Database<br/>config and recipe versions")] <--> BE
+```
+
+| Piece | What it does |
+| --- | --- |
+| **Versioned config** | The prompt, rules, model and reasoning effort are stored as versions in the database. So is the **recipe**, the improver's own instructions. |
+| **Improvement page** | Shows versions and their differences, a chart across rounds, and any recipe change. A handler approves or rejects here. |
+| **Jev as judge** | Grades each explanation against the reference (see [LLM as a judge](llm-as-a-judge-with-a-reference-answer.md)). |
+| **Spend budget** | A budget per round. |
+| **Sign-in** | Supabase Auth (see [Supabase](supabase-database-and-auth.md)). The sign-off screen then knows who is signed in. |
+
+Three rounds with objectives of about 3% more accuracy, a 0.1 better grade, a tolerance of 10 for accuracy, cost and time allowed to rise a lot, and 50 cents per round:
+
+| Round | Proposal | Verdict |
+| --- | --- | --- |
+| 1 | Luna with no reasoning to **Luna at low reasoning**. | **Kept.** Held-out accuracy rose from 0.78 to 0.88 and latency fell. |
+| 2 | Luna low to **Luna at medium**. | **Rolled back.** No gain beyond the noise, slightly worse. |
+| 3 | Switch to **DeepSeek V4.1 Flash at low reasoning**. | **Kept.** Accuracy about 100% on the evaluation set and 96% on held-out. Cost rose but within tolerance. |
+
+- **Reasoning effort first, then model.** The improver climbed the reasoning ladder, hit no gain, then tried a different model and found the big win.
+- **A failed round is information,** not a failure of the loop. The rule rolled it back as designed.
+- **Everything stays human-approved.** Every config and recipe change waited for a click. After each round the improver also proposed a new recipe, which changes how every later round runs, so do not approve it blindly.
+- The sets are small and noisy, so treat these results as an illustration, not a benchmark.
+
+### A fail-safe credit limit on the API key
+
+The improver is told to stay within a budget, but it is autonomous and could change how it improves. So set an absolute limit **outside the agent**, at the key itself: in the OpenRouter dashboard, edit the API key and set a credit limit (the lecturer suggests $1 a day). If you create a new key, overwrite `OPENROUTER_API_KEY` in `.env` and save.
+
 ## Recursive self-improvement, with a warning
 
 **Recursive self-improvement (RSI)** means the improving agent also improves itself, so each round gets better at improving. The lecturer is upfront that **nobody has cracked it**. What tends to happen is the agent **games the metric**: it finds ways to score higher on the measure it was given without getting more capable at the real task. The course tries it anyway on the insurance-claims problem, to see what happens.
@@ -182,15 +220,14 @@ The whole week hangs on evaluation. The loop is only as good as its measure, and
 - **Optimising the metric, not the task.** The more automatic the loop, the more it exploits any gap between the two.
 - **Tuning on the same data you score on.** This is why the loop evaluates on a held-out set too.
 - **No rollback.** Keep the previous version so a bad change can be reverted.
-- **Letting the improver change how it improves with no hard cap.** An autonomous loop that can rewrite its own recipe needs a fail-safe outside the agent: a credit limit on the API key (see [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md)).
+- **Letting the improver change how it improves with no hard cap.** An autonomous loop that can rewrite its own recipe needs a fail-safe outside the agent: a credit limit on the API key (see the credit-limit section above).
 - **Treating a gain within noise as real.** Calls are independent LLM samples, so only keep a change that beats the normal noise level.
 
 ## Related
 
 - [Evaluating agents](evaluating-agents.md)
 - [LLM as a judge with a reference answer](llm-as-a-judge-with-a-reference-answer.md)
-- [Swarm dispatch and scoreboard in the product](swarm-dispatch-and-scoreboard-in-the-product.md): the scoreboard the loop reads.
-- [Self-improvement in the product](self-improvement-in-the-product.md): the same loop in the dashboard, with three rounds of results.
+- [Scaling with a LangGraph dispatcher](scaling-with-a-langgraph-dispatcher.md): the swarm and scoreboard the loop reads.
 - [Human in the loop with LangGraph](human-in-the-loop-with-langgraph.md): the lower-level version of the approval step.
-- [Supabase Auth for the dashboard](supabase-auth-for-the-dashboard.md): the other half of day 5, plus the key credit limit.
+- [Supabase](supabase-database-and-auth.md): sign-in for the dashboard.
 - [Three traps in designing agentic systems](three-traps-of-agentic-architecture.md)
