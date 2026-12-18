@@ -63,7 +63,7 @@ Week 3 is the only week built on one cloud: its technologies are **serverless** 
 - [Amazon Bedrock AgentCore](amazon-bedrock-agentcore.md): the suite of services for building and deploying agents, and why it brings consistency and sharing as well as speed.
 - [AgentCore Gateway](agentcore-gateway.md): the agent sees one list of tools; inbound auth, Cedar policy, outbound auth; the three kinds of target; turning an endpoint into a tool; authentication versus authorization.
 - [Defence in depth with Cedar](defence-in-depth-guardrails-with-cedar.md): one control (no payout over $1,000) in three layers, a Cedar policy example, and log-only before enforcing.
-- [Safety guardrails](safety-guardrails.md): LLM validators, coded checks on input and output, user flagging, and testing the validators with golden data.
+- [Safety guardrails](safety-guardrails.md): LLM validators, coded checks on input and output, user flagging, testing with golden data, and an injected-instruction example with keyword and model checks, framework hooks and false positives.
 - [Ready-made harnesses: Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md): configuring a batteries-included harness to work a queue, and when not to use an agent.
 - [Building an agent with LangChain create_agent](langchain-create-agent.md): model, `@tool` and `create_agent`, with a flow of one run.
 - [Building your own harness, and reviewing it](building-your-own-harness.md): the to-do list, per-claim sub-agent, look-up tools and retries built by hand on `create_agent`, and why human code review and process updates matter.

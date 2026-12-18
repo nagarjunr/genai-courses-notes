@@ -325,7 +325,10 @@ Source: [Agent security: three risks](agent-security-three-risks.md), [Safety gu
 - **Let the gateway hold downstream credentials.** The agent should never see the API key. Authenticate the caller (SigV4 or OAuth), authorise with a policy, then attach outbound credentials.
 - **Write good operation IDs and docstrings** for every endpoint exposed as a tool. The model reads them as the tool description.
 - **Roll out policies in log-only mode first,** review what would have been blocked, then enforce.
-- **Do not rely on keyword filters for prompt injection.** Add a cheap model check that reads documents before the main agent, and refer flagged items to a person with the reason.
+- **Do not rely on keyword filters for prompt injection.** Add a separate screening model (structured output, reason before verdict) that reads documents before the main agent, and refer flagged items to a person with the reason.
+- **Test the screener for false positives as well as catches,** on your ordinary data. A weaker model can flag many normal items, and a stronger small model may flag none. Keep attack examples as golden data.
+- **Do not assume a model resists injection.** Test each model you deploy, because an older or cheaper one may follow a hidden instruction a newer one ignores.
+- **Use framework hooks (before and after the model) for guardrails.** Add checks before the agent runs, before each model call, and on the reply, such as an approval-too-high stop.
 - **Check AI-generated vulnerability reports** before sending them. A human is accountable for their quality.
 
 ## Adding to this page
